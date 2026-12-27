@@ -107,20 +107,23 @@ public partial class CnClockPanel : IAsyncDisposable
         return (index * 30.0, outer ? OuterRing : InnerRing);
     }
 
-    private double HandRadius => Place(Current).RingRadius;
-
-    private double HandAngle => Place(Current).Angle - 90;
-
-    private double Left(Mark mark)
+    // CSS only reads a decimal point, also where the host writes a decimal comma.
+    private string HandStyle
     {
-        var (angle, ring) = Place(mark.Value);
-        return Radius + Math.Cos((angle - 90) * Math.PI / 180) * ring;
+        get
+        {
+            var (angle, ring) = Place(Current);
+            return string.Create(CultureInfo.InvariantCulture, $"width:{ring}px; transform: rotate({angle - 90}deg);");
+        }
     }
 
-    private double Top(Mark mark)
+    private string PositionStyle(Mark mark)
     {
         var (angle, ring) = Place(mark.Value);
-        return Radius + Math.Sin((angle - 90) * Math.PI / 180) * ring;
+        var radians = (angle - 90) * Math.PI / 180;
+        var left = Radius + Math.Cos(radians) * ring;
+        var top = Radius + Math.Sin(radians) * ring;
+        return string.Create(CultureInfo.InvariantCulture, $"left:{left:0.##}px; top:{top:0.##}px;");
     }
 
     /// <summary>Restarts at the hour with a fresh value — called when the

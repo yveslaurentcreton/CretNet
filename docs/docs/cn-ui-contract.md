@@ -393,12 +393,37 @@ Run from the repository root:
 dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample   # http://localhost:5199 (launchSettings)
 ```
 
-The sample is the control catalogue: every public Cn control, grouped, with one API line each. It provides nullable numbers, dates/times, a picker, expandable grid,
+The sample is the control catalogue: every public Cn control, grouped, with one API line each. It provides nullable numbers, dates/times, a picker, a complete list page,
 rich-text editor, confirmation dialogs, toasts and a notification bell with
 Dutch/English and theme switches. Notification actions use an in-memory client
 scoped to the sample circuit. It supplements consumer component and browser tests.
 Static styles use `MapStaticAssets` and fingerprinted `Assets` paths so a rebuild
 and reload selects the updated CSS.
+
+### The static catalogue
+
+[`docs/control-catalogue.html`](https://github.com/yveslaurentcreton/CretNet/blob/main/docs/control-catalogue.html)
+is the sample page as one HTML file that needs no server: every control with its
+real markup and styles, and beside it what opens on a click. Design mocks start
+from it, so a mock shows the controls that exist instead of drawing them again.
+
+- Copy the file, keep its style blocks and take the markup of a control from its
+  section. The id of a section is the name of the control in lower case, for
+  example `cndatagrid`.
+- To improve a control, change the control, not a copy of it.
+
+Whoever adds or changes a control updates its example in `Demo.razor` in the same
+change and renews the file:
+
+```sh
+CN_UPDATE_CATALOGUE=1 dotnet test src/CretNet.Tests.Component --filter ControlCatalogueTests
+```
+
+In PowerShell, set `$env:CN_UPDATE_CATALOGUE = "1"` first and remove it afterwards.
+Two tests guard this: one fails when a public control has no example, the other
+when the file no longer matches the controls, their examples or their styles. A
+control that only shows after a click also needs an entry in
+`ControlCatalogue.OpenStates`.
 
 ## Feature validation
 

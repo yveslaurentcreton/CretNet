@@ -12,9 +12,13 @@
     <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
     <Using Include="Xunit" />
     <ProjectReference Include="../CretNet.Platform.Blazor.Ui/CretNet.Platform.Blazor.Ui.csproj" />
+    <ProjectReference Include="../CretNet.Platform.Blazor.Ui.Sample/CretNet.Platform.Blazor.Ui.Sample.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Include="../CretNet.Platform.Blazor.Ui/wwwroot/cn-ui.css" Link="cn-ui.css" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../CretNet.Platform.Blazor.Ui/wwwroot/cn-shell.css" Link="cn-shell.css" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The scoped styles, as the build of the two referenced projects bundles them. -->
+    <None Include="../CretNet.Platform.Blazor.Ui/obj/$(Configuration)/$(TargetFramework)/scopedcss/projectbundle/CretNet.Platform.Blazor.Ui.bundle.scp.css" Link="cn-ui.scoped.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../CretNet.Platform.Blazor.Ui.Sample/obj/$(Configuration)/$(TargetFramework)/scopedcss/projectbundle/CretNet.Platform.Blazor.Ui.Sample.bundle.scp.css" Link="sample.scoped.css" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

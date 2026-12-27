@@ -40,13 +40,16 @@ Highlights:
 
 ## See the controls
 
-[`docs/gallery.html`](docs/gallery.html) explains every `Cn` control of CretNet.Platform.Blazor.Ui, in Dutch and English: what it can do, with an example to click through, and all its options. Download it and open it in a browser, or run the same page with live controls:
+The [gallery](https://yveslaurentcreton.github.io/CretNet/) explains every `Cn` control of CretNet.Platform.Blazor.Ui, in Dutch and English: what it can do, with a live example, and all its options. It runs in the browser, in Blazor WebAssembly. On your own machine:
 
 ```sh
-dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample
+dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample   # http://localhost:5199
 ```
 
-[`docs/control-catalogue.html`](docs/control-catalogue.html) holds the markup and styles alone, as a starting point for design mocks.
+Two pages hold the same controls as one HTML file each, without Blazor and without a server:
+
+- [`docs/gallery.html`](docs/gallery.html), the gallery with stored steps ([open it](https://yveslaurentcreton.github.io/CretNet/gallery.html)).
+- [`docs/control-catalogue.html`](docs/control-catalogue.html), the markup and styles alone, as a starting point for design mocks ([open it](https://yveslaurentcreton.github.io/CretNet/control-catalogue.html)).
 
 ## Contributing
 

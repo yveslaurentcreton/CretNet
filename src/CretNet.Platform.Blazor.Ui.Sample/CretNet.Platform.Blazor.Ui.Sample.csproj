@@ -1,8 +1,17 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
   <PropertyGroup>
     <IsPackable>false</IsPackable>
+    <OverrideHtmlAssetPlaceholders>true</OverrideHtmlAssetPlaceholders>
+    <!-- The options in the gallery show which parameters accept null. -->
+    <NullabilityInfoContextSupport>true</NullabilityInfoContextSupport>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" PrivateAssets="all" />
     <ProjectReference Include="../CretNet.Platform.Blazor.Ui/CretNet.Platform.Blazor.Ui.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The explanation of every option, as the build of the library writes it. -->
+    <EmbeddedResource Include="../CretNet.Platform.Blazor.Ui/obj/$(Configuration)/$(TargetFramework)/CretNet.Platform.Blazor.Ui.xml" LogicalName="options.xml" />
   </ItemGroup>
 </Project>

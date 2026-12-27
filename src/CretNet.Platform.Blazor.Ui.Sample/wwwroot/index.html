@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="./" />
+    <title>CretNet · Cn</title>
+    <link rel="preload" id="webassembly" />
+    <link rel="stylesheet" href="_content/CretNet.Platform.Blazor.Ui/cn-ui.css" />
+    <link rel="stylesheet" href="_content/CretNet.Platform.Blazor.Ui/cn-shell.css" />
+    <link rel="stylesheet" href="CretNet.Platform.Blazor.Ui.Sample.styles.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <script type="importmap"></script>
+</head>
+<body style="margin:0;background:var(--cn-ground);color:var(--cn-text);font:14px/1.45 var(--cn-font)">
+    <div id="app"><p class="gallery-loading">CretNet · Cn</p></div>
+    <script src="_content/CretNet.Platform.Blazor.Ui/cn-theme.js"></script>
+    <script src="gallery.js"></script>
+    <script src="_framework/blazor.webassembly#[.{fingerprint}].js" autostart="false"></script>
+    <script>
+        // The controls speak Dutch and write numbers and dates as in Belgium, whatever the browser prefers.
+        // Another culture: add ?culture=en-GB to the address.
+        Blazor.start({ applicationCulture: new URLSearchParams(location.search).get('culture') ?? 'nl-BE' });
+    </script>
+</body>
+</html>

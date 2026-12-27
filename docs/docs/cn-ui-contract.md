@@ -384,15 +384,22 @@ whose host allocated a fixed/grid width.
 
 ### The gallery
 
-[`docs/gallery.html`](https://github.com/yveslaurentcreton/CretNet/blob/main/docs/gallery.html)
-explains every control, in Dutch and in English: what it is for, an example, what
-it can do and its options. Download it and open it in a browser; it needs no
-server. A click on a feature, or on the same part of the example, shows what
-happens. That state is the real control after the real steps, stored when the
-page was made. Only the clock of a time field really works there: nobody can
-store every time a person may point out.
+The gallery explains every control, in Dutch and in English: what it is for, an
+example, what it can do and its options. It exists twice.
 
-The same page runs with live controls, for typing, dragging and the keyboard:
+- With live controls, on <https://yveslaurentcreton.github.io/CretNet/>. It is the
+  sample project in Blazor WebAssembly: static files, no server. The workflow
+  *Gallery online* renews it for every change on `main`. The controls speak Dutch
+  and write numbers and dates as in Belgium; add `?culture=en-GB` to the address
+  for another culture.
+- As one HTML file without Blazor,
+  [`docs/gallery.html`](https://github.com/yveslaurentcreton/CretNet/blob/main/docs/gallery.html).
+  A click on a feature, or on the same part of the example, shows what happens.
+  That state is the real control after the real steps, stored when the page was
+  made. Only the clock of a time field really works there: nobody can store every
+  time a person may point out.
+
+On your own machine, with the changes you are making:
 
 ```sh
 dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample   # http://localhost:5199

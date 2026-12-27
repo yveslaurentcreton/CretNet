@@ -6398,6 +6398,10 @@ html[lang="en"] .gallery span[lang="nl"] { display: none; }
 .gallery-type { max-width: 260px; color: var(--cn-text-2); font: 12px/1.45 ui-monospace, "Cascadia Code", Consolas, monospace; overflow-wrap: anywhere; }
 .gallery-required { color: var(--cn-danger); }
 
+/* While the running gallery loads; Blazor keeps the percentage. */
+.gallery-loading { display: grid; place-content: center; gap: 14px; min-height: 80vh; margin: 0; font: 600 17px/1.3 var(--cn-font); text-align: center; }
+.gallery-loading::after { content: ""; width: 200px; height: 3px; border-radius: 2px; background: linear-gradient(var(--cn-accent) 0 0) 0 0 / var(--blazor-load-percentage, 0%) 100% no-repeat var(--cn-stroke-soft); }
+
 /* Layout inside an example. */
 .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .demo-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; min-width: 0; }
@@ -30488,8 +30492,15 @@ Contact tijdens de werken</p>
         if (event.target.matches('[data-search]')) search(event.target.value);
     });
 
-    setLanguage(recall('language') ?? (navigator.language?.toLowerCase().startsWith('nl') ? 'nl' : 'en'));
-    setTheme(recall('theme') ?? 'system');
+    // The running gallery calls this once more when its buttons and entries are there.
+    function ready() {
+        setLanguage(recall('language') ?? (navigator.language?.toLowerCase().startsWith('nl') ? 'nl' : 'en'));
+        setTheme(recall('theme') ?? 'system');
+        if (!isStatic && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+
+    globalThis.cnGallery = { ready };
+    ready();
 })();
 </script>
 <script type="module">

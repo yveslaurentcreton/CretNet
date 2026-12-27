@@ -1,4 +1,16 @@
 @* The running gallery: the page with one dialog host and one toast host, as in an application. *@
+@inject IJSRuntime Browser
+
 <GalleryPage />
 <CnDialogHost />
 <CnToastHost />
+
+@code {
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await Browser.InvokeVoidAsync("cnGallery.ready");
+        }
+    }
+}

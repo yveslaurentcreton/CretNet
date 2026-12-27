@@ -27,7 +27,11 @@
 </label>
 
 @code {
+    /// <summary>How ambiguous separators are interpreted. Unlike an amount,
+    /// a percentage reads a single comma or dot as decimal by default:
+    /// 1.500 is one and a half.</summary>
     [Parameter] public CnNumberParsingMode ParsingMode { get; set; } = CnNumberParsingMode.Decimal;
+
     /// <summary>The dense variant for a dialog's header row and the cells of
     /// its line list: the label before the field instead of above it, a 26px
     /// input with 13px text. Combines with Subtle; off, the field is unchanged.</summary>

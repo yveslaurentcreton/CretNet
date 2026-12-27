@@ -11,11 +11,15 @@ namespace CretNet.Platform.Blazor.Ui.Components;
 /// </summary>
 public partial class CnStatusPicker<TStatus> where TStatus : struct, Enum
 {
+    /// <summary>The current status. One that is not in <see cref="Options"/> shows its
+    /// name from the code, in the neutral tone.</summary>
     [Parameter, EditorRequired] public TStatus Value { get; set; }
 
     /// <summary>The destinations to offer, in the order they should read.</summary>
     [Parameter, EditorRequired] public IReadOnlyList<CnStatusOption<TStatus>> Options { get; set; } = [];
 
+    /// <summary>Raised with the status a person picks. The pill keeps showing the old
+    /// one until the host passes the new <see cref="Value"/>.</summary>
     [Parameter] public EventCallback<TStatus> ValueChanged { get; set; }
 
     /// <summary>False renders the same pill as a plain, unclickable badge.</summary>
@@ -28,10 +32,15 @@ public partial class CnStatusPicker<TStatus> where TStatus : struct, Enum
     [Parameter] public string? Prefix { get; set; }
 
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader calls the pill and its menu. By default "Status".</summary>
     [Parameter] public string AriaLabel { get => field ?? CnLabels.Status; set; } = null!;
+    /// <summary>The heading of the menu. By default "Change status".</summary>
     [Parameter] public string MenuLabel { get => field ?? CnLabels.ChangeStatus; set; } = null!;
+    /// <summary>What a screen reader calls the area around the open menu; a click there
+    /// closes it. By default "Close".</summary>
     [Parameter] public string CloseLabel { get => field ?? CnLabels.Close; set; } = null!;
     #pragma warning restore BL0007
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
 
     private readonly string _menuId = $"cn-status-{Guid.NewGuid():N}";

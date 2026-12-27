@@ -20,8 +20,14 @@
 </label>
 
 @code {
+    /// <summary>Grey hint in an empty field. It goes away with the first letter
+    /// and is never part of the value.</summary>
     [Parameter] public string? Placeholder { get; set; }
+
+    /// <summary>An extra CSS class on the input itself; <c>Class</c> goes on
+    /// the element around it.</summary>
     [Parameter] public string? InputClass { get; set; }
+
     /// <summary>The dense variant for a dialog's header row and the cells of
     /// its line list: the label before the field instead of above it, a 26px
     /// input with 13px text. Combines with Subtle; off, the field is unchanged.</summary>

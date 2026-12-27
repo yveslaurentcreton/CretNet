@@ -25,6 +25,7 @@
 
 @code {
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The tooltip of the cross in the title bar. Defaults to "Cancel".</summary>
     [Parameter] public string CancelTitle { get => field ?? CnLabels.Cancel; set; } = null!;
     #pragma warning restore BL0007
 

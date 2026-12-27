@@ -1,0 +1,17 @@
+@* The example itself. A static page has no page around it, so its dialogs and
+   toasts then open inside the stage. *@
+<DynamicComponent Type="Entry.Example" Parameters="Parameters" />
+@if (WithHosts)
+{
+    <CnDialogHost />
+    <CnToastHost />
+}
+
+@code {
+    [Parameter, EditorRequired] public GalleryEntry Entry { get; set; } = default!;
+    [Parameter] public string? Variant { get; set; }
+    [Parameter] public bool WithHosts { get; set; }
+
+    private Dictionary<string, object?> Parameters =>
+        Entry.Example.GetProperty(nameof(Variant)) is null ? [] : new() { [nameof(Variant)] = Variant };
+}

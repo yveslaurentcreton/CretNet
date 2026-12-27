@@ -1,0 +1,143 @@
+/* The gallery page. Tokens only, so light and dark follow cn-ui.css. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: 76px; }
+html[lang="nl"] .gallery span[lang="en"],
+html[lang="en"] .gallery span[lang="nl"] { display: none; }
+
+.gallery {
+    display: grid;
+    grid-template: "head head" auto "nav main" 1fr / 216px minmax(0, 1fr);
+    column-gap: 28px;
+    max-width: 1280px;
+    margin: auto;
+    padding: 0 20px 64px;
+}
+
+.gallery [hidden] { display: none !important; }
+.gallery code { font: 600 12px ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+.gallery-head {
+    grid-area: head;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--cn-stroke-soft);
+    background: var(--cn-ground);
+}
+
+.gallery-head h1 { flex: 1; margin: 0; font: 600 19px/1.2 var(--cn-font); white-space: nowrap; }
+.gallery-search { width: min(280px, 100%); }
+
+.gallery-nav {
+    grid-area: nav;
+    position: sticky;
+    top: 62px;
+    align-self: start;
+    display: grid;
+    gap: 14px;
+    max-height: calc(100vh - 62px);
+    overflow: auto;
+    padding: 18px 4px 18px 0;
+}
+
+.gallery-nav-group { display: grid; gap: 1px; }
+.gallery-nav a {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px;
+    border-radius: var(--cn-radius-s);
+    color: var(--cn-text-2);
+    font: 13px/1.35 var(--cn-font);
+    text-decoration: none;
+}
+.gallery-nav a:hover { background: var(--cn-row-hover); color: var(--cn-text); }
+.gallery-nav .gallery-nav-title { color: var(--cn-text); font: 700 11px/1.4 var(--cn-font); letter-spacing: .06em; text-transform: uppercase; }
+
+.gallery-main { grid-area: main; display: grid; gap: 16px; align-content: start; min-width: 0; padding-top: 18px; }
+.gallery-intro { margin: 0; max-width: 72ch; color: var(--cn-text-2); font: 14px/1.5 var(--cn-font); }
+.gallery-group { margin: 16px 0 -4px; color: var(--cn-text-2); font: 700 11px var(--cn-font); letter-spacing: .07em; text-transform: uppercase; }
+
+.gallery-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 18px;
+    border: 1px solid var(--cn-stroke-soft);
+    border-radius: var(--cn-radius);
+    background: var(--cn-card);
+}
+.gallery-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.gallery-entry-head h3 { margin: 0; font: 600 17px/1.3 var(--cn-font); }
+.gallery-entry-head code { color: var(--cn-text-3); overflow-wrap: anywhere; }
+.gallery-purpose { margin: -6px 0 0; max-width: 76ch; color: var(--cn-text-2); font: 14px/1.5 var(--cn-font); }
+
+.gallery-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--cn-stroke-soft);
+    border-radius: var(--cn-radius);
+}
+
+/* In the static page a dialog, a toast and a backdrop stay inside the example:
+   the transform makes a fixed position relative to it. */
+[data-static] .gallery-stage { position: relative; z-index: 1; transform: translateZ(0); }
+.gallery-pointed { outline: 2px solid var(--cn-accent); outline-offset: 3px; }
+
+.gallery-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.gallery-features li { position: relative; padding: 8px 10px 9px 12px; border-left: 2px solid var(--cn-stroke-soft); }
+.gallery-features li:hover { border-left-color: var(--cn-stroke); background: var(--cn-row-hover); }
+.gallery-features li:has([aria-pressed="true"]) { border-left-color: var(--cn-accent); background: var(--cn-accent-tint); }
+.gallery-features button { padding: 0; border: 0; background: none; color: var(--cn-text); font: 600 13.5px/1.4 var(--cn-font); text-align: left; cursor: pointer; }
+.gallery-features button::after { content: ""; position: absolute; inset: 0; }
+.gallery-features button:focus-visible { outline: none; }
+.gallery-features li:has(button:focus-visible) { outline: 2px solid var(--cn-accent); }
+.gallery-features p { margin: 2px 0 0; color: var(--cn-text-2); font: 13px/1.5 var(--cn-font); }
+
+.gallery-options { border-top: 1px solid var(--cn-stroke-soft); padding-top: 10px; }
+.gallery-options summary { display: flex; gap: 10px; align-items: baseline; color: var(--cn-text-2); font: 13px/1.4 var(--cn-font); cursor: pointer; }
+.gallery-options summary::before { content: "▸"; color: var(--cn-text-3); }
+.gallery-options[open] summary::before { content: "▾"; }
+.gallery-options summary code { color: var(--cn-text); }
+.gallery-options p { margin: 8px 0 0; font: 13px var(--cn-font); }
+.gallery-options a { color: var(--cn-accent-hover); }
+.gallery-options .cn-grid-table { margin-top: 8px; }
+.gallery-options .cn-grid-table td { vertical-align: top; }
+.gallery-options--shared { padding: 14px 18px; border: 1px solid var(--cn-stroke-soft); border-radius: var(--cn-radius); background: var(--cn-card); }
+.gallery-type { max-width: 260px; color: var(--cn-text-2); font: 12px/1.45 ui-monospace, "Cascadia Code", Consolas, monospace; overflow-wrap: anywhere; }
+.gallery-required { color: var(--cn-danger); }
+
+/* Layout inside an example. */
+.demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.demo-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 14px; min-width: 0; }
+.demo-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.demo-narrow { max-width: 420px; }
+.demo-scroll { overflow-x: auto; min-width: 0; }
+.demo-caption { margin: 0; color: var(--cn-text-3); font: 12px/1.4 var(--cn-font); }
+.demo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; }
+.demo-card-item { display: grid; gap: 3px; padding: 12px; border: 1px solid var(--cn-stroke-soft); border-radius: var(--cn-radius-s); background: var(--cn-ground); font: 13px/1.4 var(--cn-font); }
+
+@media (max-width: 860px) {
+    html { scroll-padding-top: 12px; }
+    .gallery { grid-template: "head" auto "nav" auto "main" 1fr / minmax(0, 1fr); padding: 0 14px 48px; }
+    .gallery-head { position: static; }
+    .gallery-nav { position: static; max-height: none; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .gallery-entry, .gallery-stage { padding: 14px; }
+}

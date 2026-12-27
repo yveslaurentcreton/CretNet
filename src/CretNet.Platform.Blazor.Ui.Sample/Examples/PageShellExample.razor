@@ -1,0 +1,83 @@
+@implements IGalleryExample
+
+@* The shell of an application is as high as the screen. Here it is an impression in a frame, so the styles below
+   take away that height and keep what is fixed to the screen inside the frame. *@
+<CnIconScope Appearance="new(CnIconStyle.Line)">
+    <div class="cn-shell @(IsCollapsed ? "rail" : null) @(_menuOpen ? "nav-open" : null)"
+         style="min-height:0;overflow:hidden;transform:translateZ(0);border:1px solid var(--cn-stroke-soft);border-radius:var(--cn-radius);@Phone("grid-template-columns:1fr;max-width:360px")">
+        <aside class="cn-sidebar" style="height:auto;@Phone(MenuOnPhone)">
+            <div class="cn-brand">
+                <span class="cn-brand-mark" style="display:grid;place-items:center;background:var(--cn-accent);color:#fff;font-weight:700">C</span>
+                <span class="cn-brand-name">Contoso</span>
+            </div>
+            @foreach (var (group, screens) in Menu)
+            {
+                @if (group is not null)
+                {
+                    <div class="cn-nav-group">@group</div>
+                }
+                @foreach (var (name, icon) in screens)
+                {
+                    <a class="cn-nav-item @(name == "Klanten" ? "active" : null)" style="box-sizing:border-box" title="@name">
+                        <CnIcon Kind="icon" Role="CnIconRole.Entity" /><span class="cn-nav-label">@name</span>
+                    </a>
+                }
+            }
+            <div class="cn-sidebar-foot">
+                <button type="button" class="cn-nav-item example-rail" title="@(IsCollapsed ? "Menu openen" : "Menu inklappen")" @onclick="() => _isCollapsed = !_isCollapsed">
+                    <CnIcon Kind="CnIconKind.PanelLeft" /><span class="cn-nav-label">Menu inklappen</span>
+                </button>
+            </div>
+        </aside>
+        @if (_menuOpen)
+        {
+            <button type="button" class="cn-nav-overlay" style="@Phone("position:absolute;inset:0;z-index:45;border:0;padding:0;background:rgba(0,0,0,.32)")"
+                    aria-label="Menu sluiten" @onclick="() => _menuOpen = false"></button>
+        }
+        <div class="cn-main">
+            <header class="cn-topbar">
+                <button type="button" class="cn-icon-btn cn-hamburger" style="@Phone("display:grid")" title="Menu" @onclick="() => _menuOpen = true">
+                    <CnIcon Kind="CnIconKind.Menu" />
+                </button>
+                <CnBreadcrumb Items="Trail" />
+                <div class="cn-topbar-search" style="position:static;transform:none;width:auto;margin:0 auto;@Phone("display:none")">
+                    <CnTextField Placeholder="Zoeken" />
+                </div>
+                <div class="cn-topbar-right">
+                    <button type="button" class="cn-icon-btn" title="Rekenmachine"><CnIcon Kind="CnIconKind.Calculator" /></button>
+                    <span class="cn-tb-divider"></span>
+                    <button type="button" class="cn-icon-btn" title="Meldingen"><CnIcon Kind="CnIconKind.Bell" /><span class="cn-tb-badge">3</span></button>
+                </div>
+            </header>
+            <div class="cn-content">
+                <div class="cn-page">
+                    <div class="cn-page-head">
+                        <div>
+                            <h4 class="cn-page-title cn-page-title--with-icon"><CnIcon Kind="CnIconKind.People" Role="CnIconRole.Entity" /><span>Fabrikam</span></h4>
+                            <span class="cn-page-sub">Klant sinds 2024</span>
+                        </div>
+                        <span class="cn-card-spacer"></span>
+                        <CnButton Label="Bewerken" Icon="CnIconKind.Edit" />
+                        <CnButton Label="Factuur" Icon="CnIconKind.Add" Role="CnButtonRole.Accent" />
+                    </div>
+                    <div class="cn-two-col" style="@Phone("grid-template-columns:1fr")">
+                        <CnCard Title="Gegevens" Style="box-sizing:border-box">
+                            <dl class="cn-kv">
+                                <dt>Taal</dt><dd>Nederlands</dd>
+                                <dt>Betaaltermijn</dt><dd>30 dagen</dd>
+                                <dt>Openstaand</dt><dd>€ 484,00</dd>
+                            </dl>
+                        </CnCard>
+                        <CnCard Title="Laatste stappen" Style="box-sizing:border-box">
+                            <div class="cn-timeline">
+                                <div class="cn-tl"><span class="d">17/09/2026</span><span>Factuur 2026-011 verstuurd</span></div>
+                                <div class="cn-tl"><span class="d">02/09/2026</span><span>Order bevestigd</span></div>
+                                <div class="cn-tl"><span class="d">28/08/2026</span><span>Offerte verstuurd</span></div>
+                            </div>
+                        </CnCard>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</CnIconScope>

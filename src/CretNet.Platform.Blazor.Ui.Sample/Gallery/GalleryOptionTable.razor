@@ -1,0 +1,27 @@
+<div class="cn-grid-scroll">
+    <table class="cn-grid-table">
+        <thead>
+            <tr>
+                <th><GalleryWords Text="@(new("Optie", "Option"))" /></th>
+                <th><GalleryWords Text="@(new("Waarde", "Value"))" /></th>
+                <th><GalleryWords Text="@(new("Standaard", "Default"))" /></th>
+                <th><GalleryWords Text="@(new("Wat ze doet (uit de code)", "What it does (from the code)"))" /></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var option in Options)
+            {
+                <tr>
+                    <td><code>@option.Name</code>@if (option.Required) { <span class="gallery-required" title="Verplicht · Required">*</span> }</td>
+                    <td class="gallery-type">@option.Type</td>
+                    <td>@option.Default</td>
+                    <td lang="en">@option.Explanation</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<GalleryOption> Options { get; set; } = [];
+}

@@ -1,0 +1,30 @@
+@implements IGalleryExample
+
+<div style="@(Variant == "narrow" ? "max-width:240px" : null)">
+    <CnTabs @ref="_tabs" @key="Variant" InitialActiveIndex="@(Variant == "linked" ? Documents : 0)">
+        <ChildContent>
+            <CnTab Label="Overzicht">
+                <div class="demo-row">
+                    <p class="demo-caption">De offerte wacht op een ondertekend document.</p>
+                    <CnButton Label="Naar de documenten" IconEnd="CnIconKind.ArrowRight" Role="CnButtonRole.Subtle"
+                              OnClick="() => _tabs.ActivateAsync(Documents)" Class="example-goto" />
+                </div>
+            </CnTab>
+            <CnTab Label="Lijnen" Count="3">
+                <table class="cn-grid-table">
+                    <tbody>
+                        <tr><td>Fietsenrek</td><td>3 stuks</td></tr>
+                        <tr><td>Laadpunt</td><td>2 stuks</td></tr>
+                        <tr><td>Plaatsing</td><td>6 uur</td></tr>
+                    </tbody>
+                </table>
+            </CnTab>
+            <CnTab Label="Documenten" Count="0">
+                <p class="demo-caption">Nog geen documenten.</p>
+            </CnTab>
+        </ChildContent>
+        <RightContent>
+            <CnButton Label="Bewerken" Icon="CnIconKind.Edit" />
+        </RightContent>
+    </CnTabs>
+</div>

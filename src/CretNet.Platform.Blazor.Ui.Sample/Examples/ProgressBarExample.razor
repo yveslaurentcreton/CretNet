@@ -1,0 +1,33 @@
+@implements IGalleryExample
+
+<div class="demo-stack">
+    <div class="demo-cards">
+        <div class="demo-card-item">
+            <strong>Ontwerp</strong>
+            <span>@_hours van 40 uur</span>
+            <CnProgressBar Value="_hours" Maximum="40" Title="@($"{_hours} van 40 uur")" Class="example-design" />
+        </div>
+        <div class="demo-card-item">
+            <strong>Levering</strong>
+            <span>24 van 24 uur</span>
+            <CnProgressBar Value="24" Maximum="24" Title="24 van 24 uur" />
+        </div>
+        <div class="demo-card-item">
+            <strong>Montage</strong>
+            <span>78 van 60 uur</span>
+            <CnProgressBar Value="78" Maximum="60" Title="78 van 60 uur" />
+        </div>
+        <div class="demo-card-item">
+            <strong>Opleiding</strong>
+            <span>0 van 8 uur</span>
+            <CnProgressBar Value="0" Maximum="8" Title="0 van 8 uur" Class="example-empty" />
+        </div>
+    </div>
+    <div>
+        <p class="demo-caption">Hele project: @(_hours + 102) van 132 uur</p>
+        <CnProgressBar Value="_hours + 102" Maximum="132" Title="@($"{_hours + 102} van 132 uur")" Large />
+    </div>
+    <div class="demo-row">
+        <CnButton Label="8 uur ontwerp boeken" Icon="CnIconKind.Add" OnClick="() => _hours += 8" Class="example-book" />
+    </div>
+</div>

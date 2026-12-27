@@ -40,13 +40,17 @@
 </div>
 
 @code {
+    /// <summary>The tabs, each a <see cref="CnTab"/>, from left to right.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
-    /// <summary>Right-aligned content on the tab row itself (mock P3: the
+    /// <summary>Right-aligned content on the tab row itself (the
     /// period chip lives beside the tabs, valid for every tab).</summary>
     [Parameter] public RenderFragment? RightContent { get; set; }
 
+    /// <summary>Extra CSS classes on the element around the tabs and their content.</summary>
     [Parameter] public string? Class { get; set; }
+    /// <summary>The tab that is open at first, counted from zero. A later change has no effect;
+    /// <c>ActivateAsync</c> opens another tab.</summary>
     [Parameter] public int InitialActiveIndex { get; set; }
 
     /// <summary>

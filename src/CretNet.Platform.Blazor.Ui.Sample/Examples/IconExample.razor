@@ -1,0 +1,36 @@
+@implements IGalleryExample
+
+<div class="demo-row" style="gap:12px 28px">
+    <div class="demo-row example-sizes">
+        @foreach (var size in (int[])[16, 20, 28, 40])
+        {
+            <CnIcon Kind="CnIconKind.Home" Appearance="Natural" Style="@($"width:{size}px;height:{size}px")" />
+        }
+    </div>
+    @foreach (var (name, style) in Drawings)
+    {
+        <div class="demo-row example-drawing">
+            <CnIcon Kind="CnIconKind.Truck" Appearance="new(style)" Style="@Large" />
+            <span class="demo-caption">@name</span>
+        </div>
+    }
+</div>
+<div class="demo-row" style="gap:12px 28px;font-size:14px">
+    <div class="demo-row example-coloured"><CnIcon Kind="CnIconKind.Clock" /> Gepland</div>
+    <div class="demo-row example-coloured" style="color:var(--cn-warn)"><CnIcon Kind="CnIconKind.Clock" /> Vandaag</div>
+    <div class="demo-row example-coloured" style="color:var(--cn-danger)"><CnIcon Kind="CnIconKind.Clock" /> Te laat</div>
+    <div class="demo-row example-buttons">
+        <CnButton Label="Zoeken" Icon="CnIconKind.Search" />
+        <CnButton Icon="CnIconKind.Edit" Title="Bewerken" />
+    </div>
+</div>
+<CnTextField @bind-Value="_search" Placeholder="Zoek een icoon" Class="demo-narrow example-search" />
+<div class="demo-cards example-all" style="grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:4px">
+    @foreach (var kind in Found)
+    {
+        <div class="demo-row" style="flex-wrap:nowrap;font-size:12.5px">
+            <CnIcon Kind="kind" Appearance="Natural" Style="@Large" />
+            <span>@kind</span>
+        </div>
+    }
+</div>

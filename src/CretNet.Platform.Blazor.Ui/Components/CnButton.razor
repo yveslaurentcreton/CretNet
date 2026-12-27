@@ -30,24 +30,49 @@
 </CascadingValue>
 
 @code {
-    // Busy labels follow the CretNet convention: "{0:Saving|Save}" formatted
-    // with the loading flag. Async OnClick handlers set the flag themselves.
+    /// <summary>The text. It can hold two forms, <c>{0:Saving|Save}</c>: the first shows while the button is busy.</summary>
     [Parameter] public string? Label { get; set; }
+
+    /// <summary>Content of your own, after the icon and the text.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    /// <summary>The icon before the text. A button with only an icon becomes square; give it a title.</summary>
     [Parameter] public CnIconKind? Icon { get; set; }
+
+    /// <summary>The icon after the text, for example an arrow.</summary>
     [Parameter] public CnIconKind? IconEnd { get; set; }
+
     /// <summary>Optional override for button icons. Accent buttons default to
     /// foreground outlines; other roles inherit the surrounding icon appearance.</summary>
     [Parameter] public CnIconAppearance? IconAppearance { get; set; }
+
+    /// <summary>How important or how risky the action is; it decides the colours.</summary>
     [Parameter] public CnButtonRole Role { get; set; } = CnButtonRole.Neutral;
+
+    /// <summary>Submits the form around the button. <see cref="OnClick"/> is then not called.</summary>
     [Parameter] public bool Submit { get; set; }
+
+    /// <summary>Shows the button but does not let anyone press it.</summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Marks the button as busy from outside: it is off and shows the busy form of its texts.</summary>
     [Parameter] public bool Loading { get; set; }
+
+    /// <summary>Draws a dashed border, for adding something below a list.</summary>
     [Parameter] public bool Dashed { get; set; }
+
+    /// <summary>The tooltip, and the name for a screen reader. It can hold two forms, like the label.</summary>
     [Parameter] public string? Title { get; set; }
+
+    /// <summary>Extra CSS classes on the button.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>Extra CSS on the button.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>What happens on a click. The button is busy until the task is done and ignores clicks in the meantime.</summary>
     [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+
     /// <summary>Extra attributes (e.g. aria-haspopup/aria-expanded for a menu
     /// trigger). The button's own attributes win on a name clash.</summary>
     [Parameter(CaptureUnmatchedValues = true)] public IReadOnlyDictionary<string, object>? AdditionalAttributes { get; set; }

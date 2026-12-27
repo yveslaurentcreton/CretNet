@@ -1,0 +1,29 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <div class="demo-stack">
+        <CnTextField Label="Naam" Placeholder="Bijvoorbeeld Contoso" @bind-Value="_name" Class="example-name" />
+        <p class="demo-caption example-echo">Op de factuur: @(string.IsNullOrWhiteSpace(_name) ? "nog geen naam" : _name)</p>
+    </div>
+    <CnTextField Label="Klantnummer" Value="K-2026-014" ReadOnly />
+    <CnTextField Label="Webshop" Value="Nog niet actief" Disabled />
+</div>
+<CnTextArea Label="Notitie" Rows="3" @bind-Value="_note" />
+<div class="demo-row">
+    <CnTextField Label="Referentie" Compact @bind-Value="_reference" />
+    <CnTextField Label="Contact" Placeholder="Voornaam en naam" Compact @bind-Value="_contact" />
+</div>
+<div class="demo-scroll">
+    <table class="cn-grid-table">
+        <thead><tr><th>Artikel</th><th>Omschrijving op het document</th></tr></thead>
+        <tbody>
+            @foreach (var line in _lines)
+            {
+                <tr>
+                    <td>@line.Article</td>
+                    <td><CnTextField Subtle aria-label="Omschrijving" @bind-Value="line.Description" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

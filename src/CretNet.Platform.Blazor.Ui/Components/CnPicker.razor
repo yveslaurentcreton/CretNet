@@ -150,6 +150,7 @@
     /// </summary>
     [Parameter] public Func<Task<CnPickerItem?>>? AdvancedSearch { get; set; }
 
+    /// <summary>The hint in the empty field. By default "Select…".</summary>
     [Parameter] public string? Placeholder { get; set; }
 
     /// <summary>
@@ -168,10 +169,18 @@
 
     // CretNet resources supply control chrome; hosts can override for their context.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The text of the button below the results that <see cref="OnAdd"/>
+    /// brings. By default "New…".</summary>
     [Parameter] public string AddLabel { get => field ?? CnLabels.NewItem; set; } = null!;
+    /// <summary>The line shown when a search has no results. By default "Nothing found".</summary>
     [Parameter] public string NothingFoundLabel { get => field ?? CnLabels.NothingFound; set; } = null!;
+    /// <summary>The heading above the results marked as recent. By default "Recent".</summary>
     [Parameter] public string RecentGroupLabel { get => field ?? CnLabels.Recent; set; } = null!;
+    /// <summary>The heading above the other results when there are recent ones. By
+    /// default "All".</summary>
     [Parameter] public string AllGroupLabel { get => field ?? CnLabels.All; set; } = null!;
+    /// <summary>The text of the button below the results that <see cref="AdvancedSearch"/>
+    /// brings. By default "Advanced search…".</summary>
     [Parameter] public string AdvancedSearchLabel { get => field ?? CnLabels.AdvancedSearch; set; } = null!;
     #pragma warning restore BL0007
 

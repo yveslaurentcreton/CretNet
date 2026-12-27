@@ -1,0 +1,6 @@
+@* Both languages are on the page; gallery.css shows the one of the document. *@
+<span lang="nl">@Text.Dutch</span><span lang="en">@Text.English</span>
+
+@code {
+    [Parameter, EditorRequired] public GalleryText Text { get; set; } = default!;
+}

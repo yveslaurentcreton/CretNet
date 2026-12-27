@@ -10,15 +10,39 @@ public partial class CnDateRangeField : IAsyncDisposable
 {
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The first day of the period, or null while there is none.</summary>
     [Parameter] public DateTime? From { get; set; }
+
+    /// <summary>Raised with the new first day, or null while it is incomplete.
+    /// Leaving a date while the two are in the wrong order swaps them, which
+    /// raises both.</summary>
     [Parameter] public EventCallback<DateTime?> FromChanged { get; set; }
+
+    /// <summary>The last day of the period, or null for a period without an end.</summary>
     [Parameter] public DateTime? To { get; set; }
+
+    /// <summary>Raised with the new last day, or null while it is
+    /// incomplete. The first click in the calendar gives null: the last day
+    /// is then still to come.</summary>
     [Parameter] public EventCallback<DateTime?> ToChanged { get; set; }
 
+    /// <summary>The text above the field. Empty leaves it out.</summary>
     [Parameter] public string? Label { get; set; }
+
+    /// <summary>An extra CSS class on the outer element, around the label and the
+    /// field.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>An inline style on the outer element. Without a width the field
+    /// fills the room it gets.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>Shows the period without letting a person change it: no
+    /// calendar and no clear button.</summary>
     [Parameter] public bool ReadOnly { get; set; }
+
+    /// <summary>Dims the field and turns it off: it cannot be clicked into
+    /// and Tab skips it.</summary>
     [Parameter] public bool Disabled { get; set; }
 
     /// <summary>Borderless until hover or focus — the in-grid variant, the
@@ -27,8 +51,16 @@ public partial class CnDateRangeField : IAsyncDisposable
 
     private string? SubtleClass => Subtle ? "cn-input--subtle" : null;
 
+    /// <summary>The number of months side by side in the calendar. On a narrow
+    /// screen they go below each other.</summary>
     [Parameter] public int MonthCount { get; set; } = 2;
+
+    /// <summary>The first day that can be clicked in the calendar; earlier days are
+    /// greyed out. It does not limit what a person types, nor the presets.</summary>
     [Parameter] public DateTime? MinDate { get; set; }
+
+    /// <summary>The last day that can be clicked in the calendar; later days are
+    /// greyed out. It does not limit what a person types, nor the presets.</summary>
     [Parameter] public DateTime? MaxDate { get; set; }
 
     /// <summary>Quick picks down the left of the calendar. Empty hides the column.</summary>
@@ -36,15 +68,40 @@ public partial class CnDateRangeField : IAsyncDisposable
 
     // Resource-backed defaults; hosts may override wording.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader says for the first date. Defaults to "From".</summary>
     [Parameter] public string FromLabel { get => field ?? CnLabels.From; set; } = null!;
+
+    /// <summary>What a screen reader says for the last date. Defaults to "To".</summary>
     [Parameter] public string ToLabel { get => field ?? CnLabels.To; set; } = null!;
+
+    /// <summary>The button below the calendar that empties both dates, and the
+    /// tooltip of the cross in the field. Defaults to "Clear".</summary>
     [Parameter] public string ClearLabel { get => field ?? CnLabels.Clear; set; } = null!;
+
+    /// <summary>The line below the calendar while there is no date yet.
+    /// Defaults to "Pick a first day".</summary>
     [Parameter] public string PickStartHint { get => field ?? CnLabels.PickAFirstDay; set; } = null!;
+
+    /// <summary>The words behind the period after the first click, until the
+    /// last day is chosen. Defaults to "(pick the last day)".</summary>
     [Parameter] public string PickEndHint { get => field ?? CnLabels.PickTheLastDay; set; } = null!;
+
+    /// <summary>The word behind the length of a period of one day. Defaults to "day".</summary>
     [Parameter] public string DayLabel { get => field ?? CnLabels.Day; set; } = null!;
+
+    /// <summary>The word behind the length of a longer period, as in "12 days".
+    /// Defaults to "days".</summary>
     [Parameter] public string DaysLabel { get => field ?? CnLabels.Days; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow back above the
+    /// calendar. Defaults to "Previous month".</summary>
     [Parameter] public string PreviousMonthLabel { get => field ?? CnLabels.PreviousMonth; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow forward above the
+    /// calendar. Defaults to "Next month".</summary>
     [Parameter] public string NextMonthLabel { get => field ?? CnLabels.NextMonth; set; } = null!;
+
+    /// <summary>The hint in a date that is still empty. Defaults to dd/mm/yyyy.</summary>
     [Parameter] public string DateFormatHint { get => field ?? CnLabels.DateFormatHint; set; } = null!;
     #pragma warning restore BL0007
 

@@ -1,0 +1,58 @@
+<section id="@Entry.Id" class="gallery-entry" data-controls="@string.Join(' ', Entry.Controls.Select(GalleryEntry.NameOf))">
+    <header class="gallery-entry-head">
+        <h3><GalleryWords Text="Entry.Title" /></h3>
+        <code>@Entry.Names</code>
+    </header>
+    <p class="gallery-purpose"><GalleryWords Text="Entry.Purpose" /></p>
+
+    <div class="gallery-stage">
+        <GalleryStage Entry="Entry" Variant="@_shown?.Variant" />
+    </div>
+
+    <ul class="gallery-features">
+        @foreach (var feature in Entry.Features)
+        {
+            var current = feature;
+            <li>
+                <button type="button" data-feature="@current.Id" data-trigger="@TriggerOf(current)" data-points="@current.PointsAt"
+                        aria-pressed="@(current == _shown ? "true" : "false")" @onclick="() => Show(current)">
+                    <GalleryWords Text="current.Title" />
+                </button>
+                <p><GalleryWords Text="current.Explanation" /></p>
+            </li>
+        }
+    </ul>
+
+    @foreach (var control in Entry.Controls)
+    {
+        var options = GalleryOptions.Of(control);
+        if (options.Count == 0)
+        {
+            continue;
+        }
+
+        <details class="gallery-options">
+            <summary>
+                <code>@GalleryEntry.NameOf(control)</code>
+                <GalleryWords Text="@(new($"{options.Count} opties", $"{options.Count} options"))" />
+            </summary>
+            <GalleryOptionTable Options="options" />
+            @if (GalleryOptions.IsInput(control))
+            {
+                <p><a href="#every-input"><GalleryWords Text="@(new("En de opties van elk invoerveld", "And the options of every input"))" /></a></p>
+            }
+        </details>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public GalleryEntry Entry { get; set; } = default!;
+
+    private GalleryFeature? _shown;
+
+    private void Show(GalleryFeature feature) => _shown = _shown == feature ? null : feature;
+
+    // A click on the same part of the example shows the feature too.
+    private static string? TriggerOf(GalleryFeature feature) =>
+        feature.Steps is [{ Action: GalleryAction.Click } first, ..] ? first.Selector : null;
+}

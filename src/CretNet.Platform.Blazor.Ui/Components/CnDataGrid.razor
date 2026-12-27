@@ -120,25 +120,37 @@
     // component cannot depend on its host's resource class. Hosts pass
     // localized strings when they care.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The hint in the search field. By default "Search".</summary>
     [Parameter] public string SearchPlaceholder { get => field ?? CnLabels.Search; set; } = null!;
+    /// <summary>The tooltip of the button to the previous page.</summary>
     [Parameter] public string PreviousPageTitle { get => field ?? CnLabels.MoveLeft; set; } = null!;
+    /// <summary>The tooltip of the button to the next page.</summary>
     [Parameter] public string NextPageTitle { get => field ?? CnLabels.MoveRight; set; } = null!;
+    /// <summary>The line shown when there are no rows. By default "Nothing found".</summary>
     [Parameter] public string EmptyText { get => field ?? CnLabels.NothingFound; set; } = null!;
     #pragma warning restore BL0007
 
+    /// <summary>Delivers a page of rows and the total number for a search text, a sort
+    /// order and a page number. The grid asks again whenever one of them changes.</summary>
     [Parameter, EditorRequired] public Func<CnGridRequest, Task<CnGridPage<TItem>>> Provider { get; set; } = default!;
+    /// <summary>The columns, each a <c>CnGridColumn</c>.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Filters beside the search field, such as a row of chips. The host keeps
+    /// what is chosen and calls <see cref="ResetAsync"/> after a change.</summary>
     [Parameter] public RenderFragment? FilterContent { get; set; }
+    /// <summary>Buttons at the right of the toolbar. They stay together when the
+    /// toolbar wraps.</summary>
     [Parameter] public RenderFragment? ToolbarActions { get; set; }
 
-    /// <summary>S-263: optional footer summary (totals) left of the pager.</summary>
+    /// <summary>Optional summary, such as a total, left of the pager.</summary>
     [Parameter] public RenderFragment? FooterSummary { get; set; }
 
-    /// <summary>S-263: optional per-row class — hosts dim done rows with
+    /// <summary>Optional per-row class — hosts dim done rows with
     /// "cn-grid-row--done" instead of filtering them away.</summary>
     [Parameter] public Func<TItem, string?>? RowClass { get; set; }
     /// <summary>Optional expanded detail; the host owns which rows are open.</summary>
     [Parameter] public RenderFragment<TItem>? RowDetail { get; set; }
+    /// <summary>Says which rows show their <see cref="RowDetail"/>. Without it none do.</summary>
     [Parameter] public Func<TItem, bool>? RowExpanded { get; set; }
 
     /// <summary>Optional alternative presentation (cards, tiles) of the current
@@ -146,9 +158,14 @@
     /// the provider stay the same; declared columns are simply not rendered.</summary>
     [Parameter] public RenderFragment<IReadOnlyList<TItem>>? ItemsTemplate { get; set; }
 
+    /// <summary>Raised with the row a person clicks. Without it a row does not respond
+    /// to a click.</summary>
     [Parameter] public EventCallback<TItem> OnRowClick { get; set; }
+    /// <summary>Shows the search field. On by default.</summary>
     [Parameter] public bool ShowSearch { get; set; } = true;
+    /// <summary>The number of rows on a page, 20 by default.</summary>
     [Parameter] public int PageSize { get; set; } = 20;
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
 
     private readonly List<CnGridColumn<TItem>> _columns = [];

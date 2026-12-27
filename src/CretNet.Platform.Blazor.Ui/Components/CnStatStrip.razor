@@ -6,7 +6,10 @@
 </div>
 
 @code {
+    /// <summary>The tiles, each a <c>CnStat</c>.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
+    /// <summary>Inline CSS on the outer element, such as a width.</summary>
     [Parameter] public string? Style { get; set; }
 }

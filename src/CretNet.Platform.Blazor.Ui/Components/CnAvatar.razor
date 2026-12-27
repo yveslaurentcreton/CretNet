@@ -18,8 +18,14 @@ else
 @code {
     [Inject] private IServiceProvider ServiceProvider { get; set; } = default!;
 
+    /// <summary>The person or company whose photo to ask the host for, through
+    /// <see cref="ICnAvatarSource"/>. Without it, or without a photo, the
+    /// initials show.</summary>
     [Parameter] public Guid? PartyId { get; set; }
+    /// <summary>The full name: it gives the initials and the tooltip. Without a name
+    /// there is a question mark.</summary>
     [Parameter] public string? Name { get; set; }
+    /// <summary>The width and height in pixels, 30 by default. The initials grow with it.</summary>
     [Parameter] public int Size { get; set; } = 30;
 
     private ICnAvatarSource? _source;

@@ -1,0 +1,12 @@
+@implements IGalleryExample
+
+<div class="demo-stack">
+    @foreach (var message in _messages)
+    {
+        <div class="demo-card-item">
+            <strong>Fabrikam</strong>
+            <div class="cn-md-doc">@((MarkupString)message)</div>
+        </div>
+    }
+    <CnRichTextBox Placeholder="Schrijf een bericht" PostLabel="{0:Bezig…|Plaatsen}" Posted="PostAsync" Posting="@(_posting || Variant == "posting")" />
+</div>

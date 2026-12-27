@@ -1,0 +1,37 @@
+@implements IGalleryExample
+
+<div class="demo-row">
+    <CnActionMenu Label="Nieuw" Icon="CnIconKind.Add" Role="CnButtonRole.Accent" AlignStart Class="example-new">
+        <CnActionMenuItem Label="Factuur" Icon="CnIconKind.Document" OnClick="@(() => Show("Nieuwe factuur"))" />
+        <CnActionMenuItem Label="Project" Icon="CnIconKind.Briefcase" OnClick="@(() => Show("Nieuw project"))" />
+        <CnActionMenuItem Label="Klant" Icon="CnIconKind.People" OnClick="@(() => Show("Nieuwe klant"))" />
+    </CnActionMenu>
+    <span class="cn-card-spacer"></span>
+    <CnActionMenu Class="example-more">
+        <CnActionMenuItem Label="Dupliceren" Icon="CnIconKind.Copy" OnClick="@(() => Show("Factuur gedupliceerd"))" />
+        <CnActionMenuItem Label="Downloaden" Icon="CnIconKind.ArrowDownload" OnClick="@(() => Show("Factuur gedownload"))" />
+        <CnActionMenuItem Label="Crediteren" Icon="CnIconKind.ArrowUndo" Disabled DisabledReason="Nog niet verstuurd" />
+        <CnActionMenuItem Label="Versturen" Icon="CnIconKind.Send" Loading />
+        <CnActionMenuSeparator />
+        <CnActionMenuItem Label="Verwijderen" Icon="CnIconKind.Delete" Danger OnClick="@(() => Show("Factuur verwijderd"))" />
+    </CnActionMenu>
+</div>
+
+@* The browser lifts an open menu out of a list that scrolls. The static page
+   has no script for that, so the list of that feature does not scroll. *@
+<div class="demo-card-item @(Variant == "row" ? null : "demo-scroll")" style="box-sizing:border-box;height:118px">
+    @foreach (var invoice in Variant == "row" ? Invoices.Take(2) : Invoices)
+    {
+        <div class="cn-attn">
+            <span>@invoice.Number</span>
+            <span>@invoice.Customer</span>
+            <span class="cn-card-spacer"></span>
+            <CnActionMenu IconOnly Role="CnButtonRole.Subtle" Disabled="@(invoice == Invoices[1])">
+                <CnActionMenuItem Label="Openen" Icon="CnIconKind.ArrowRight" OnClick="@(() => Show($"{invoice.Number} geopend"))" />
+                <CnActionMenuItem Label="Dupliceren" Icon="CnIconKind.Copy" OnClick="@(() => Show($"{invoice.Number} gedupliceerd"))" />
+                <CnActionMenuSeparator />
+                <CnActionMenuItem Label="Verwijderen" Icon="CnIconKind.Delete" Danger OnClick="@(() => Show($"{invoice.Number} verwijderd"))" />
+            </CnActionMenu>
+        </div>
+    }
+</div>

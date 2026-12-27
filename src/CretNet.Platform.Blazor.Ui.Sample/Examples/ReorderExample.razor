@@ -1,0 +1,66 @@
+@using Microsoft.JSInterop
+@implements IGalleryExample
+@implements IAsyncDisposable
+@inject IJSRuntime JavaScript
+
+@if (Variant == "board")
+{
+    <div class="demo-cards" @ref="_board">
+        @foreach (var column in Columns)
+        {
+            <div class="cn-board-col" style="min-height:0">
+                <div class="cn-board-col-head"><span class="cn-board-col-title">@column</span></div>
+                <div class="cn-board-col-body" data-sort-key="@column">
+                    @foreach (var card in _cards.Where(card => card.Column == column))
+                    {
+                        <div class="cn-board-card cn-sort-item" data-sort-id="@card.Name" @key="card.Name">
+                            <span class="cn-board-card-name">@card.Name</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    @* The five pixels keep the outline of a feature from being cut off. *@
+    <div class="demo-scroll" style="margin:-5px;padding:5px">
+        <table class="cn-grid-table">
+            <thead>
+                <tr><th style="width:1rem"></th><th>Omschrijving</th><th class="cn-grid-cell--right">Bedrag</th></tr>
+            </thead>
+            @if (Variant == "older")
+            {
+                <tbody>
+                    @for (var index = 0; index < _lines.Count; index++)
+                    {
+                        var at = index;
+                        <tr class="cn-line-row @_drag.RowClass(at)" draggable="true" @key="_lines[at]"
+                            @ondragstart="() => _drag.StartDrag(at)" @ondragover="() => _drag.DragOver(at)" @ondragover:preventDefault
+                            @ondrop="() => _drag.Drop(_lines, at)" @ondrop:preventDefault @ondragend="_drag.Reset">
+                            @Cells(_lines[at])
+                        </tr>
+                    }
+                </tbody>
+            }
+            else
+            {
+                <tbody @ref="_list">
+                    @foreach (var line in _lines)
+                    {
+                        <tr class="cn-line-row cn-sort-item" @key="line">@Cells(line)</tr>
+                    }
+                </tbody>
+            }
+        </table>
+    </div>
+}
+
+@code {
+    private static RenderFragment Cells(Line line) => @<text>
+        <td><span class="cn-drag-handle" style="opacity:.9" title="Versleep om de volgorde te wijzigen">⋮⋮</span></td>
+        <td>@line.Description</td>
+        <td class="cn-grid-cell--right">@SampleInvoices.Money(line.Amount)</td>
+    </text>;
+}

@@ -23,16 +23,24 @@
 </div>
 
 @code {
+    /// <summary>The option that is on. With a value that is not among the options, none is.</summary>
     [Parameter] public TValue? Value { get; set; }
+    /// <summary>Raised with the option a person picks. Picking the one that is already
+    /// on raises nothing.</summary>
     [Parameter] public EventCallback<TValue> ValueChanged { get; set; }
+    /// <summary>The options, from left to right.</summary>
     [Parameter, EditorRequired] public IEnumerable<TValue> Options { get; set; } = [];
+    /// <summary>The text on the button of an option. By default the value's own
+    /// <c>ToString</c>.</summary>
     [Parameter] public Func<TValue, string> OptionText { get; set; } = value => value?.ToString() ?? string.Empty;
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader calls the switch. By default "View".</summary>
     [Parameter] public string AriaLabel { get => field ?? CnLabels.View; set; } = null!;
     #pragma warning restore BL0007
 
     /// <summary>Optional id of the panel the views control (aria-controls).</summary>
     [Parameter] public string? ControlsId { get; set; }
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
 
     private readonly string _id = $"cn-view-switch-{Guid.NewGuid():N}";

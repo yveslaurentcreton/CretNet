@@ -1,0 +1,10 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnDateTimeField Label="Afspraak" @bind-Value="_appointment" Class="example-appointment" />
+    <CnDateTimeField Label="Herinnering" @bind-Value="_reminder" Class="example-reminder" />
+    <CnDateTimeField Label="Gemeten op" Seconds MinDate="new DateTime(2026, 9, 14)" MaxDate="new DateTime(2026, 9, 25)"
+                     @bind-Value="_measured" Class="example-measured" />
+    <CnDateTimeField Label="Aangemaakt op" Value="new DateTime(2026, 9, 1, 8, 30, 0)" ReadOnly Class="example-locked" />
+    <CnDateTimeField Label="Verstuurd op" Value="new DateTime(2026, 9, 2, 16, 5, 0)" Disabled Class="example-locked" />
+</div>

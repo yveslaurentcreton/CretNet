@@ -10,16 +10,40 @@ public partial class CnDateInput : IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The date, shown as dd/mm/yyyy. The text is only written again
+    /// when the date changes from outside, so typing is left alone.</summary>
     [Parameter] public DateTime? Value { get; set; }
+
+    /// <summary>Raised on every keystroke, with the date once eight digits form one
+    /// that exists and null until then, and once more when the field is left.</summary>
     [Parameter] public EventCallback<DateTime?> ValueChanged { get; set; }
 
+    /// <summary>The hint while the field is empty, usually the date format.</summary>
     [Parameter] public string? Placeholder { get; set; }
+
+    /// <summary>The accessible name. The visible label belongs to the control
+    /// around this input.</summary>
     [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Shows the date without letting a person change it; the text can
+    /// still be selected and copied.</summary>
     [Parameter] public bool ReadOnly { get; set; }
+
+    /// <summary>Turns the input off: it cannot be clicked into and Tab skips it.</summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>Tells assistive technology that the date is wrong
+    /// (<c>aria-invalid</c>). It changes nothing about how the input looks.</summary>
     [Parameter] public bool Invalid { get; set; }
+
+    /// <summary>An extra CSS class on the input.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>An inline style on the input.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>Any other attribute, such as <c>autofocus</c> or <c>data-*</c>.
+    /// It goes on the input itself.</summary>
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     /// <summary>Raised while typing: the date so far (null while it is still
@@ -47,8 +71,17 @@ public partial class CnDateInput : IAsyncDisposable
     /// <summary>Raised after the field lost focus, so the host can decide
     /// whether the whole control was left (and its popover should close).</summary>
     [Parameter] public EventCallback OnBlurred { get; set; }
+
+    /// <summary>Raised after Enter has completed the date, so a host can close
+    /// its calendar or move on.</summary>
     [Parameter] public EventCallback OnEnter { get; set; }
+
+    /// <summary>Raised on Escape. The input itself changes nothing; putting
+    /// back the old date is up to the host.</summary>
     [Parameter] public EventCallback OnEscape { get; set; }
+
+    /// <summary>Raised on the arrow down. The input itself does nothing with that
+    /// key.</summary>
     [Parameter] public EventCallback OnArrowDown { get; set; }
 
     /// <summary>Backspace at the very start of an empty field: the caller can

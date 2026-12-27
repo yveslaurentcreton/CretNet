@@ -1,0 +1,11 @@
+@implements IGalleryExample
+
+<div class="example-short">
+    <CnBreadcrumb Items="Short" />
+</div>
+<div class="example-deep @(Variant == "all" ? "demo-scroll" : null)">
+    <CnBreadcrumb Items="Deep" MaxAncestors="@(Variant == "all" ? 4 : 2)" />
+</div>
+<div class="example-long demo-narrow">
+    <CnBreadcrumb Items="Long" />
+</div>

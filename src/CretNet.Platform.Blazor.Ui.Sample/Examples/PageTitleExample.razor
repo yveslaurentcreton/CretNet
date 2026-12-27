@@ -1,0 +1,27 @@
+@implements IGalleryExample
+@implements IDisposable
+
+@* In an application the layout draws the breadcrumb; here it stands above the title. *@
+<CnBreadcrumb Items="Breadcrumbs.Items" />
+
+@if (Variant == "main")
+{
+    <CnPageTitle Title="Offertes" Icon="CnIconKind.Document" IsMain />
+}
+else if (Variant == "own-head")
+{
+    <CnPageTitle Title="@_name" Hide />
+    <div class="cn-page-head">
+        <h1 class="cn-page-title">@_name</h1>
+        <CnBadge Accent>Verstuurd</CnBadge>
+        <span class="cn-card-spacer"></span>
+        <CnButton Label="Bewerken" Icon="CnIconKind.Edit" />
+    </div>
+}
+else
+{
+    <CnPageTitle Title="@_name" Icon="CnIconKind.Document" />
+    <div class="demo-narrow">
+        <CnTextField Label="Naam van de offerte" @bind-Value="_name" />
+    </div>
+}

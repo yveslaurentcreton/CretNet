@@ -1,0 +1,13 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnDateField Label="Factuurdatum" @bind-Value="_invoiced" Class="example-date" />
+    <CnDateField Label="Levering" MinDate="new DateTime(2026, 9, 10)" MaxDate="new DateTime(2026, 9, 25)" @bind-Value="_delivered" Class="example-limited" />
+    <CnDateField Label="Klant sinds" @bind-Value="_since" Class="example-old" />
+    <CnDateField Label="Herinnering" @bind-Value="_reminded" Class="example-empty" />
+    <CnDateField Label="Aangemaakt op" Value="new DateTime(2026, 9, 1)" ReadOnly Class="example-readonly" />
+    <CnDateField Label="Betaald op" Value="new DateTime(2026, 9, 21)" Disabled Class="example-disabled" />
+</div>
+<div class="demo-row">
+    <CnDateField Label="Ontvangen op" Compact @bind-Value="_received" />
+</div>

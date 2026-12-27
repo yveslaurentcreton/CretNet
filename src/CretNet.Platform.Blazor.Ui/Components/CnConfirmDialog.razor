@@ -17,9 +17,12 @@
 
 @code {
     [CascadingParameter] public CnDialogInstance Dialog { get; set; } = default!;
+    /// <summary>The question or explanation below the title, as plain text.</summary>
     [Parameter] public string Message { get; set; } = string.Empty;
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The text of the button that confirms. Defaults to "Yes".</summary>
     [Parameter] public string YesLabel { get => field ?? CnLabels.Yes; set; } = null!;
+    /// <summary>The text of the button that declines. Defaults to "No".</summary>
     [Parameter] public string NoLabel { get => field ?? CnLabels.No; set; } = null!;
     #pragma warning restore BL0007
     /// <summary>Confirms an irreversible action: the yes button becomes a solid red danger button.</summary>

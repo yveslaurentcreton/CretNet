@@ -7,19 +7,41 @@ public partial class CnDateTimeField : IAsyncDisposable
 {
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The moment. Null as long as the date or the time is missing.</summary>
     [Parameter] public DateTime? Value { get; set; }
+
+    /// <summary>Raised when the date and the time together form another moment,
+    /// with null when one of them is missing.</summary>
     [Parameter] public EventCallback<DateTime?> ValueChanged { get; set; }
 
     /// <summary>Ask for seconds and the time half becomes hh:mm:ss.</summary>
     [Parameter] public bool Seconds { get; set; }
 
+    /// <summary>The text above the field. Empty leaves it out.</summary>
     [Parameter] public string? Label { get; set; }
+
+    /// <summary>An extra CSS class on the outer element, around the label and the
+    /// field.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>An inline style on the outer element. Without a width the field
+    /// fills the room it gets.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>Shows the moment without letting a person change it: no
+    /// calendar, no clock and no clear button.</summary>
     [Parameter] public bool ReadOnly { get; set; }
+
+    /// <summary>Dims the field and turns it off: it cannot be clicked into
+    /// and Tab skips it.</summary>
     [Parameter] public bool Disabled { get; set; }
 
+    /// <summary>The first day that can be clicked in the calendar; its time of day does
+    /// not count. It does not limit what a person types, nor the Now button.</summary>
     [Parameter] public DateTime? MinDate { get; set; }
+
+    /// <summary>The last day that can be clicked in the calendar; its time of day does
+    /// not count. It does not limit what a person types, nor the Now button.</summary>
     [Parameter] public DateTime? MaxDate { get; set; }
 
     /// <summary>Time used when a date is picked before any time was given.</summary>
@@ -27,16 +49,46 @@ public partial class CnDateTimeField : IAsyncDisposable
 
     // Resource-backed defaults; hosts may override wording.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The button below the clock that goes back to the calendar, and
+    /// what a screen reader says for the date. Defaults to "Date".</summary>
     [Parameter] public string DateLabel { get => field ?? CnLabels.Date; set; } = null!;
+
+    /// <summary>What a screen reader says for the time. Defaults to "Time".</summary>
     [Parameter] public string TimeLabel { get => field ?? CnLabels.Time; set; } = null!;
+
+    /// <summary>The button below the calendar that fills in the current date
+    /// and time. Defaults to "Now".</summary>
     [Parameter] public string NowLabel { get => field ?? CnLabels.Now; set; } = null!;
+
+    /// <summary>The tooltip of the cross that empties the date and the time.
+    /// Defaults to "Clear".</summary>
     [Parameter] public string ClearLabel { get => field ?? CnLabels.Clear; set; } = null!;
+
+    /// <summary>The line below the calendar while there is no moment yet.
+    /// Defaults to "Pick a day".</summary>
     [Parameter] public string PickHint { get => field ?? CnLabels.PickADay; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the hour. Defaults
+    /// to "Pick the hour".</summary>
     [Parameter] public string HourHint { get => field ?? CnLabels.PickTheHour; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the minutes.
+    /// Defaults to "Pick the minutes".</summary>
     [Parameter] public string MinuteHint { get => field ?? CnLabels.PickTheMinutes; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the seconds.
+    /// Defaults to "Pick the seconds".</summary>
     [Parameter] public string SecondHint { get => field ?? CnLabels.PickTheSeconds; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow back above the
+    /// calendar. Defaults to "Previous month".</summary>
     [Parameter] public string PreviousMonthLabel { get => field ?? CnLabels.PreviousMonth; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow forward above the
+    /// calendar. Defaults to "Next month".</summary>
     [Parameter] public string NextMonthLabel { get => field ?? CnLabels.NextMonth; set; } = null!;
+
+    /// <summary>The hint while there is no date. Defaults to dd/mm/yyyy.</summary>
     [Parameter] public string DateFormatHint { get => field ?? CnLabels.DateFormatHint; set; } = null!;
     #pragma warning restore BL0007
 

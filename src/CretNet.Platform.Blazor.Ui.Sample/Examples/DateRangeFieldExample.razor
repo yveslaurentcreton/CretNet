@@ -1,0 +1,21 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnDateRangeField Label="Periode" Presets="Presets" @bind-From="_from" @bind-To="_to" Class="example-period" />
+    <CnDateRangeField Label="Verlof" MonthCount="1" MinDate="new DateTime(2026, 9, 7)" MaxDate="new DateTime(2026, 9, 25)"
+                      @bind-From="_leaveFrom" @bind-To="_leaveTo" Class="example-leave" />
+    <CnDateRangeField Label="Contract" @bind-From="_contractFrom" @bind-To="_contractTo" Class="example-open" />
+    <CnDateRangeField Label="Boekjaar" From="new DateTime(2026, 1, 1)" To="new DateTime(2026, 12, 31)" ReadOnly Class="example-locked" />
+    <CnDateRangeField Label="Vorig boekjaar" From="new DateTime(2025, 1, 1)" To="new DateTime(2025, 12, 31)" Disabled Class="example-locked" />
+</div>
+<div class="demo-scroll">
+    <table class="cn-grid-table">
+        <thead><tr><th>Dienst</th><th>Periode</th></tr></thead>
+        <tbody>
+            <tr>
+                <td>Onderhoud</td>
+                <td><CnDateRangeField Subtle @bind-From="_serviceFrom" @bind-To="_serviceTo" /></td>
+            </tr>
+        </tbody>
+    </table>
+</div>

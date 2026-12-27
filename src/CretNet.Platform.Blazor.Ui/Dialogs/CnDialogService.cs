@@ -21,8 +21,8 @@ public sealed class CnDialogInstance
 }
 
 /// <summary>
-/// Own dialog service (ADR-011, S-075): replaces FluentUI's IDialogService for
-/// the Cn screens. <see cref="CnDialogHost"/> (in the main layout) renders the
+/// Own dialog service: replaces FluentUI's IDialogService for
+/// the Cn screens. <see cref="Components.CnDialogHost"/> (in the main layout) renders the
 /// stack; ShowAsync completes when the content closes or cancels.
 /// </summary>
 public class CnDialogService

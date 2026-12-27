@@ -28,12 +28,14 @@
     /// <summary>Label of the accent action (e.g. "Plaats").</summary>
     [Parameter, EditorRequired] public string PostLabel { get; set; } = string.Empty;
 
-    /// <summary>Receives the HTML body; the host clears/awaits persistence.</summary>
+    /// <summary>Receives the message as HTML. The box waits until the host is done,
+    /// then closes and forgets the text.</summary>
     [Parameter] public EventCallback<string> Posted { get; set; }
 
     /// <summary>The host flips this while persisting.</summary>
     [Parameter] public bool Posting { get; set; }
 
+    /// <summary>Extra CSS classes on the frame.</summary>
     [Parameter] public string? Class { get; set; }
 
     private bool _open;

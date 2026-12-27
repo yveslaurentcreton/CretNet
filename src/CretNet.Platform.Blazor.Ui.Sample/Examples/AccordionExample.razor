@@ -1,0 +1,28 @@
+@implements IGalleryExample
+
+<div class="demo-row">
+    <CnButton Label="Alles openen" OnClick="() => _accordion.ExpandAllAsync()" Class="example-expand" />
+    <CnButton Label="Alles sluiten" OnClick="() => _accordion.CollapseAllAsync()" Class="example-collapse" />
+</div>
+<CnAccordion @ref="_accordion">
+    @foreach (var section in Sections)
+    {
+        <CnAccordionItem Title="@section.Title" Count="section.Lines.Length" Open="section == Sections[0]" Dimmed="section.Lines.Length == 0">
+            @if (section.Lines.Length == 0)
+            {
+                <p class="demo-caption">Niets gevonden.</p>
+            }
+            else
+            {
+                <table class="cn-grid-table">
+                    <tbody>
+                        @foreach (var (name, quantity) in section.Lines)
+                        {
+                            <tr><td>@name</td><td>@quantity</td></tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </CnAccordionItem>
+    }
+</CnAccordion>

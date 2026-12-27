@@ -1,0 +1,9 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnTimeField Label="Start" @bind-Value="_start" Class="example-start" />
+    <CnTimeField Label="Einde" @bind-Value="_end" Class="example-end" />
+    <CnTimeField Label="Gemeten om" Seconds @bind-Value="_measured" Class="example-measured" />
+    <CnTimeField Label="Openingsuur" Value="new TimeOnly(8, 30)" ReadOnly Class="example-locked" />
+    <CnTimeField Label="Sluitingsuur" Value="new TimeOnly(18, 0)" Disabled Class="example-locked" />
+</div>

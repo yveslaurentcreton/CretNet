@@ -38,7 +38,10 @@
 </div>
 
 @code {
+    /// <summary>The steps from first to last, each with a name, an optional detail, a state and what
+    /// a click does. A step without a click action does not respond.</summary>
     [Parameter, EditorRequired] public List<CnFlowStep> Steps { get; set; } = [];
+    /// <summary>Extra CSS classes on the row of steps. <c>cn-flowrail--lg</c> makes the steps larger.</summary>
     [Parameter] public string? Class { get; set; }
 
     private static string StateClass(CnFlowState state) => state switch

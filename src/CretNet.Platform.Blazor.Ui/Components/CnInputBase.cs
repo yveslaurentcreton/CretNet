@@ -14,15 +14,48 @@ public abstract class CnInputBase<TValue> : ComponentBase, IDisposable
 {
     [CascadingParameter] protected EditContext? EditContext { get; set; }
 
+    /// <summary>What the field holds, for <c>@bind-Value</c>. Null is an
+    /// empty field, which is not the same as zero. A text that a person
+    /// cleared is an empty string.</summary>
     [Parameter] public TValue? Value { get; set; }
+
+    /// <summary>Raised with the new value. A text reports every letter, a
+    /// number when the field is left or Enter is pressed, a date or time as
+    /// soon as it is complete, with null until then.</summary>
     [Parameter] public EventCallback<TValue?> ValueChanged { get; set; }
+
+    /// <summary>The model property behind the field, such as
+    /// <c>() =&gt; order.Amount</c>. Inside an EditForm the field then gets a
+    /// red border and shows the messages of that property below it.</summary>
     [Parameter] public Expression<Func<TValue?>>? For { get; set; }
+
+    /// <summary>The text above the field, which is also its accessible name.
+    /// Empty leaves it out.</summary>
     [Parameter] public string? Label { get; set; }
+
+    /// <summary>Shows the value without letting a person change it: a calendar,
+    /// clock or list does not open and there is no clear button. Text can still
+    /// be selected and copied.</summary>
     [Parameter] public bool ReadOnly { get; set; }
+
+    /// <summary>Turns the field off: it cannot be clicked into and Tab skips it.</summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>No border until the pointer is over the field or the field is
+    /// in use, for the cells of a list.</summary>
     [Parameter] public bool Subtle { get; set; }
+
+    /// <summary>An extra CSS class on the outer element, around the label and the
+    /// input.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>An inline style on the outer element, such as <c>width:240px</c>.
+    /// Without a width the field fills the room it gets.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>Any other attribute, such as <c>maxlength</c> or <c>data-*</c>.
+    /// It goes on the input itself and wins from the field's own.
+    /// <c>CnTimeField</c> does not pass it on.</summary>
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
     private FieldIdentifier _field;

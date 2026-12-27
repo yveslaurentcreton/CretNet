@@ -23,5 +23,6 @@
     /// <summary>The icon's look; the quiet line style by default, so it never competes with the title.</summary>
     [Parameter] public CnIconAppearance? Appearance { get; set; } = new(CnIconStyle.Line, CnIconIntensity.Quiet);
 
+    /// <summary>Extra CSS classes on the link.</summary>
     [Parameter] public string? Class { get; set; }
 }

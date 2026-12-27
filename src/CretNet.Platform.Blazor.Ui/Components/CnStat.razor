@@ -9,12 +9,22 @@
 </div>
 
 @code {
+    /// <summary>The name of the figure, in small capitals above it.</summary>
     [Parameter, EditorRequired] public string Label { get; set; } = default!;
+    /// <summary>The figure as it should read, with its currency or unit.</summary>
     [Parameter, EditorRequired] public string Value { get; set; } = default!;
+    /// <summary>A small line below the figure, such as a number of documents or a
+    /// period. Without it there is no line.</summary>
     [Parameter] public string? Sub { get; set; }
+    /// <summary>The colour of the figure: red for <c>Danger</c>, amber for <c>Warn</c>
+    /// and the text colour by default.</summary>
     [Parameter] public CnStatIntent Intent { get; set; } = CnStatIntent.Default;
+    /// <summary>Makes the whole tile clickable, for example to filter the list below
+    /// it. Without it the tile only shows a figure.</summary>
     [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
+    /// <summary>Inline CSS on the outer element, such as a width.</summary>
     [Parameter] public string? Style { get; set; }
 
     private string? IntentClass => Intent switch

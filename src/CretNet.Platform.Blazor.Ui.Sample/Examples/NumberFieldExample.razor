@@ -1,0 +1,21 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnNumberField Label="Aantal" @bind-Value="_count" Class="example-count" />
+    <div class="demo-stack">
+        <CnCurrencyField Label="Bedrag" @bind-Value="_amount" Class="example-amount" />
+        <p class="demo-caption example-echo">Het scherm krijgt: @(_amount?.ToString("0.####") ?? "niets")</p>
+    </div>
+    <CnPercentField Label="Korting" @bind-Value="_discount" Class="example-discount" />
+    <CnNumberField Label="Betaaltermijn" Unit="dagen" Min="0" Max="90" MaxDecimals="0" @bind-Value="_term" Class="example-term" />
+    <CnCurrencyField Label="Uurtarief" Unit="/u" @bind-Value="_rate" />
+    <CnCurrencyField Label="Bedrag in dollar" Currency="USD" @bind-Value="_dollars" Class="example-currency" />
+    <CnCurrencyField Label="Bedrag in frank" Currency="CHF" @bind-Value="_francs" Class="example-currency" />
+    <CnCurrencyField Label="Totaal" Value="1512.5m" ReadOnly />
+    <CnPercentField Label="Btw" Value="21" Disabled />
+</div>
+<div class="demo-row">
+    <CnNumberField Label="Aantal" Compact @bind-Value="_count" />
+    <CnCurrencyField Label="Prijs" Compact @bind-Value="_amount" />
+    <CnPercentField Label="Korting" Compact @bind-Value="_discount" />
+</div>

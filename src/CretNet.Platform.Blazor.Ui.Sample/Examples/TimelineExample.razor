@@ -1,0 +1,18 @@
+@implements IGalleryExample
+
+@* The five pixels around a timeline keep the outline of a feature from being cut off. *@
+<div class="demo-stack">
+    <div class="demo-scroll" style="margin:-5px;padding:5px">
+        <CnTimeline Rows="SampleTimelines.Phases" From="new DateOnly(2026, 1, 1)" To="new DateOnly(2026, 12, 31)"
+                    Today="SampleTimelines.Today" MonthNames="SampleTimelines.Months"
+                    LabelHeader="Fase" ValueHeader="Uren" SecondValueHeader="Bedrag" Class="example-phases" />
+    </div>
+    <div class="demo-scroll" style="margin:-5px;padding:5px">
+        <CnTimeline Rows="SampleTimelines.Services" From="new DateOnly(2025, 10, 1)" To="new DateOnly(2027, 3, 31)"
+                    Today="SampleTimelines.Today" MonthNames="SampleTimelines.Months"
+                    LabelHeader="Dienst" ValueHeader="Volgende" SecondValueHeader="Per jaar"
+                    OnRowClick="row => _chosen = row.Key" OnSegmentClick="click => _chosen = click.Segment.Key" SelectedKey="_chosen"
+                    Class="example-services" />
+    </div>
+    <p class="demo-caption">Gekozen: @(_chosen ?? "niets")</p>
+</div>

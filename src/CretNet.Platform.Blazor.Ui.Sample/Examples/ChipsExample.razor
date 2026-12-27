@@ -1,0 +1,24 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <div class="demo-stack" style="align-content:start">
+        <p class="demo-caption">Status</p>
+        <div class="cn-chip-row example-one" role="group" aria-label="Status">
+            @foreach (var status in Statuses)
+            {
+                <button type="button" class="@ClassOf(status == _status)" aria-pressed="@Pressed(status == _status)"
+                        @onclick="() => _status = status">@status</button>
+            }
+        </div>
+    </div>
+    <div class="demo-stack" style="align-content:start">
+        <p class="demo-caption">Soort document</p>
+        <div class="cn-chip-row example-several" role="group" aria-label="Soort document" style="max-width:300px">
+            @foreach (var kind in Kinds)
+            {
+                <button type="button" class="@ClassOf(_kinds.Contains(kind))" aria-pressed="@Pressed(_kinds.Contains(kind))"
+                        @onclick="() => Toggle(kind)">@kind</button>
+            }
+        </div>
+    </div>
+</div>

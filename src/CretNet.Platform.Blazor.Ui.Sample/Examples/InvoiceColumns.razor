@@ -1,0 +1,9 @@
+@* The columns of the sample list. The list and the search dialog of the
+   picker share them, so the dialog shows the list people know. *@
+<CnGridColumn TItem="SampleInvoice" Title="Nummer" SortField="@nameof(SampleInvoice.Number)" Width="7rem" Value="row => row.Number" />
+<CnGridColumn TItem="SampleInvoice" Title="Klant" SortField="@nameof(SampleInvoice.Customer)" Value="row => row.Customer" />
+<CnGridColumn TItem="SampleInvoice" Title="Datum" SortField="@nameof(SampleInvoice.Date)" Width="8rem" Value="row => row.DateText" />
+<CnGridColumn TItem="SampleInvoice" Title="Status" Width="8rem">
+    <CellTemplate Context="row"><CnBadge Accent="@(row.Status == SampleStatus.Sent)">@row.StatusText</CnBadge></CellTemplate>
+</CnGridColumn>
+<CnGridColumn TItem="SampleInvoice" Title="Bedrag" SortField="@nameof(SampleInvoice.Amount)" Width="8rem" Align="CnGridAlign.Right" Value="row => row.AmountText" />

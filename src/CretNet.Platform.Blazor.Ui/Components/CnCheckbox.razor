@@ -17,11 +17,29 @@
 </label>
 
 @code {
+    /// <summary>Whether the box is checked, for <c>@bind-Value</c>. There is no
+    /// third, undecided state.</summary>
     [Parameter] public bool Value { get; set; }
+
+    /// <summary>Raised with the new state as soon as a person clicks the box or
+    /// presses the space bar.</summary>
     [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+
+    /// <summary>The text beside the box; a click on it counts as a click on the
+    /// box. Without it, pass an <c>aria-label</c>.</summary>
     [Parameter] public string? Label { get; set; }
+
+    /// <summary>Dims the box and stops it from responding. It keeps showing
+    /// whether it is on or off.</summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>An extra CSS class on the outer element, around the box and its text.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>An inline style on the outer element, around the box and its text.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>Any other attribute, such as <c>aria-label</c> or
+    /// <c>data-*</c>. It goes on the input itself.</summary>
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

@@ -4,8 +4,11 @@
 @code {
     [CascadingParameter] public CnTabs Tabs { get; set; } = default!;
 
+    /// <summary>The name on the tab.</summary>
     [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    /// <summary>A number in a pill after the name. Zero shows as well; null shows no pill.</summary>
     [Parameter] public int? Count { get; set; }
+    /// <summary>What the tab shows. It only exists while the tab is open.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     internal ElementReference ButtonReference { get; set; }

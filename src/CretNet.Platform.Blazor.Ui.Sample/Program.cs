@@ -1,5 +1,6 @@
 using CretNet.Platform.Blazor.Ui.Extensions;
 using CretNet.Platform.Blazor.Ui.Sample;
+using CretNet.Platform.Blazor.Ui.Sample.Examples;
 using Microsoft.AspNetCore.Localization;
 
 var builder = WebApplication.CreateBuilder(args);

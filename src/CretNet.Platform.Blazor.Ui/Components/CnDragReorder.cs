@@ -1,8 +1,8 @@
 namespace CretNet.Platform.Blazor.Ui.Components;
 
 /// <summary>
-/// Reusable, JS-free HTML5 drag-and-drop reorder helper for &lt;tr draggable="true"&gt; rows
-/// (M-018/F2, mirrors the docflow-editors mock's drag-handle/drop-indicator). Wire it up as:
+/// Reusable, JS-free HTML5 drag-and-drop reorder helper for &lt;tr draggable="true"&gt; rows,
+/// with a drag handle and a drop indicator. Wire it up as:
 ///
 /// <code>
 /// &lt;tr draggable="true"

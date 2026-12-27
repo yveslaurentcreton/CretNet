@@ -7,7 +7,7 @@ using Microsoft.JSInterop;
 namespace CretNet.Platform.Blazor.Ui.Components;
 
 /// <summary>
-/// Markdown editor with toolbar and live preview (CretNet S-349). The value is
+/// Markdown editor with toolbar and live preview. The value is
 /// Markdown in <see cref="CnMarkdown"/> syntax; the preview renders it with the
 /// same pipeline as server-side documents. Toolbar commands and shortcuts
 /// (Ctrl+B, Ctrl+I, Ctrl+K) run <see cref="CnMarkdownTextCommands"/> on the
@@ -22,6 +22,7 @@ public partial class CnMarkdownEditor : IAsyncDisposable
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
     [Inject] private IServiceProvider Services { get; set; } = default!;
 
+    /// <summary>The light text in the writing field while it is empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
 
     /// <summary>Shows a character counter against this length. The editor does

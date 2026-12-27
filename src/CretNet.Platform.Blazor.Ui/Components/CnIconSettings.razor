@@ -83,9 +83,16 @@
 </div>
 
 @code {
+    /// <summary>The chosen look: drawing, colour, intensity, size in the navigation and depth.</summary>
     [Parameter] public CnIconAppearance Value { get; set; } = new(CnIconStyle.Natural);
+
+    /// <summary>Raised with the complete new look at every choice; the host stores and applies it.</summary>
     [Parameter] public EventCallback<CnIconAppearance> ValueChanged { get; set; }
+
+    /// <summary>The chosen look of action icons, such as edit and delete. Without it the panel leaves that part out.</summary>
     [Parameter] public CnActionIconAppearance? ActionValue { get; set; }
+
+    /// <summary>Raised with the complete new look of action icons at every choice in that part.</summary>
     [Parameter] public EventCallback<CnActionIconAppearance> ActionValueChanged { get; set; }
 
     private static readonly CnIconFamily[] Families = [CnIconFamily.Natural, CnIconFamily.Porcelain, CnIconFamily.Line];

@@ -20,6 +20,8 @@
 }
 
 @code {
+    /// <summary>The name of the page: the heading, the browser tab and the last step of the
+    /// breadcrumb. While it is empty the breadcrumb stays as it was.</summary>
     [Parameter, EditorRequired] public string Title { get; set; } = "";
 
     /// <summary>Optional decorative entity icon; inherits the host's icon appearance.</summary>

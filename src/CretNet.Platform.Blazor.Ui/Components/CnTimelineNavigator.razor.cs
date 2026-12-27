@@ -19,8 +19,11 @@ public partial class CnTimelineNavigator
     /// <summary>"jun 2026 – mei 2027" for a view.</summary>
     [Parameter, EditorRequired] public Func<CnTimelineView, string> Range { get; set; } = _ => string.Empty;
 
+    /// <summary>The chosen zoom: the months in view, or 0 for the whole timeline.</summary>
     [Parameter] public int Zoom { get; set; }
+    /// <summary>The zooms to choose from, in months; 0 is the whole timeline.</summary>
     [Parameter] public IReadOnlyList<int> Zooms { get; set; } = [];
+    /// <summary>Raised with the zoom a person picks, in months.</summary>
     [Parameter] public EventCallback<int> OnZoom { get; set; }
 
     /// <summary>-1 half a view earlier, 0 today, 1 half a view later.</summary>

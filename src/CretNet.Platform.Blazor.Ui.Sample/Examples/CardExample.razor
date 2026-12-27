@@ -1,0 +1,26 @@
+@implements IGalleryExample
+
+@* A card adds its padding to its full width, so without a global reset it needs border-box to fit. *@
+<div class="demo-fields">
+    <CnCard Title="Klant" Hint="sinds 2019" Style="box-sizing:border-box" Class="example-customer">
+        <CardHeaderActions>
+            <CnButton Role="CnButtonRole.Subtle" Icon="CnIconKind.Edit" Title="Bewerken" />
+        </CardHeaderActions>
+        <ChildContent>
+            <dl class="cn-kv">
+                <dt>Naam</dt><dd>Northwind Traders</dd>
+                <dt>Contactpersoon</dt><dd>Adele Vance</dd>
+            </dl>
+        </ChildContent>
+    </CnCard>
+    <CnCard Title="Factuur 2026-010" Style="box-sizing:border-box" Class="example-invoice">
+        <CardHeaderContent><CnBadge Accent>Verstuurd</CnBadge></CardHeaderContent>
+        <ChildContent>
+            <p class="demo-caption">@SampleInvoices.Money(1331) van @SampleInvoices.Money(2662) betaald</p>
+            <CnProgressBar Value="1331" Maximum="2662" />
+        </ChildContent>
+    </CnCard>
+    <CnCard Style="box-sizing:border-box" Class="example-plain">
+        <p class="demo-caption">Nog geen documenten voor deze klant.</p>
+    </CnCard>
+</div>

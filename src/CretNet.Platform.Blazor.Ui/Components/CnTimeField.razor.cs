@@ -10,14 +10,29 @@ public partial class CnTimeField : IAsyncDisposable
     /// <summary>Ask for seconds and the whole control becomes hh:mm:ss.</summary>
     [Parameter] public bool Seconds { get; set; }
 
+    /// <summary>The accessible name when there is no <c>Label</c>, for a field
+    /// in the cell of a list.</summary>
     [Parameter] public string? AriaLabel { get; set; }
 
     // Resource-backed defaults; hosts may override wording.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The button below the clock that fills in the current time.
+    /// Defaults to "Now".</summary>
     [Parameter] public string NowLabel { get => field ?? CnLabels.Now; set; } = null!;
+
+    /// <summary>The tooltip of the cross that empties the field. Defaults to "Clear".</summary>
     [Parameter] public string ClearLabel { get => field ?? CnLabels.Clear; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the hour. Defaults
+    /// to "Pick the hour".</summary>
     [Parameter] public string HourHint { get => field ?? CnLabels.PickTheHour; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the minutes.
+    /// Defaults to "Pick the minutes".</summary>
     [Parameter] public string MinuteHint { get => field ?? CnLabels.PickTheMinutes; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the seconds.
+    /// Defaults to "Pick the seconds".</summary>
     [Parameter] public string SecondHint { get => field ?? CnLabels.PickTheSeconds; set; } = null!;
     #pragma warning restore BL0007
 

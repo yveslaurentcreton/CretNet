@@ -18,13 +18,18 @@ public partial class CnPickerGridDialog<TRow>
     /// <summary>Optional filter row above the grid (status chips and the like).</summary>
     [Parameter] public RenderFragment? FilterContent { get; set; }
 
+    /// <summary>The number of rows on a page, 10 by default.</summary>
     [Parameter] public int PageSize { get; set; } = 10;
 
     // Resource-backed defaults; hosts may override wording with their own resources.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The hint in the search field. By default "Search".</summary>
     [Parameter] public string SearchPlaceholder { get => field ?? CnLabels.Search; set; } = null!;
+    /// <summary>The tooltip of the button to the previous page.</summary>
     [Parameter] public string PreviousPageTitle { get => field ?? CnLabels.MoveLeft; set; } = null!;
+    /// <summary>The tooltip of the button to the next page.</summary>
     [Parameter] public string NextPageTitle { get => field ?? CnLabels.MoveRight; set; } = null!;
+    /// <summary>The line shown when no row matches. By default "Nothing found".</summary>
     [Parameter] public string EmptyText { get => field ?? CnLabels.NothingFound; set; } = null!;
     #pragma warning restore BL0007
 

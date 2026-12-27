@@ -1,0 +1,20 @@
+@implements IGalleryExample
+
+@if (Variant is "paste" or "required")
+{
+    <CascadingValue Value="_form">
+        <CnMarkdownEditor @ref="_empty" Label="Inleiding" Placeholder="Schrijf hier de inleiding" @bind-Value="_text" For="() => _text" />
+    </CascadingValue>
+}
+else
+{
+    <CnMarkdownEditor Label="Inleiding" @bind-Value="_introduction" MaxLength="2000" Hint="voorbeeld = PDF"
+                      ReadOnly="@(Variant == "readonly")" Class="example-introduction" rows="20" />
+    <div class="demo-fields">
+        <div class="demo-card-item">
+            <strong>Contoso</strong>
+            <CnMarkdownView Value="@Comment" />
+        </div>
+        <CnMarkdownEditor @bind-Value="_comment" Compact Placeholder="Schrijf een opmerking" MaxLength="120" Class="example-comment" />
+    </div>
+}

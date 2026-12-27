@@ -7,12 +7,19 @@
 @code {
     [CascadingParameter] public CnDataGrid<TItem> Grid { get; set; } = default!;
 
+    /// <summary>The header of the column.</summary>
     [Parameter] public string? Title { get; set; }
     /// <summary>Server sort key (allow-listed server-side); omit for an unsortable column.</summary>
     [Parameter] public string? SortField { get; set; }
+    /// <summary>The text of a cell. Not used when there is a <see cref="CellTemplate"/>.</summary>
     [Parameter] public Func<TItem, object?>? Value { get; set; }
+    /// <summary>A cell with more than text, such as a badge or a button.</summary>
     [Parameter] public RenderFragment<TItem>? CellTemplate { get; set; }
+    /// <summary>The side on which the header and the cells line up, left by default.
+    /// Right also gives every digit the same width, for amounts.</summary>
     [Parameter] public CnGridAlign Align { get; set; } = CnGridAlign.Left;
+    /// <summary>The width of the column in CSS, such as "8rem". Without it the column
+    /// shares the space that is left.</summary>
     [Parameter] public string? Width { get; set; }
 
     /// <summary>

@@ -1,0 +1,23 @@
+@implements IGalleryExample
+
+<div class="demo-row">
+    <CnCheckbox Label="Actief" @bind-Value="_active" Class="example-active" />
+    <CnCheckbox Label="Nieuwsbrief" @bind-Value="_newsletter" />
+    <CnCheckbox Label="Btw-plichtig" Value="true" Disabled />
+    <CnCheckbox Label="Geblokkeerd" Disabled />
+</div>
+<div class="demo-narrow">
+    <CnCheckbox Label="Ik heb de voorwaarden gelezen en ga ermee akkoord dat de offerte dertig dagen geldig blijft." @bind-Value="_agreed" Class="example-agreed" />
+</div>
+<table class="cn-grid-table demo-narrow">
+    <tbody>
+        @foreach (var invoice in Invoices)
+        {
+            <tr>
+                <td><CnCheckbox Value="_chosen.Contains(invoice.Id)" ValueChanged="on => Choose(invoice.Id, on)" aria-label="@($"Factuur {invoice.Label} kiezen")" /></td>
+                <td>@invoice.Label</td>
+                <td>@invoice.Context</td>
+            </tr>
+        }
+    </tbody>
+</table>

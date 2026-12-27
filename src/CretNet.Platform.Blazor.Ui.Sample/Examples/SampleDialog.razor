@@ -1,0 +1,50 @@
+@* Example create/edit dialog body for the control catalogue: fields plus the
+   shared CnDialogFooter. *@
+@inject CnDialogService Dialogs
+
+<div class="cn-dialog-body" style="display:grid;gap:12px">
+    <CnTextField Label="Naam" @bind-Value="_name" />
+    <CnCheckbox Label="Actief" @bind-Value="_active" />
+    @if (!IsNew)
+    {
+        <div class="demo-row">
+            <CnButton Label="Verwijderen" Role="CnButtonRole.Danger" Icon="CnIconKind.Delete" OnClick="DeleteAsync" />
+        </div>
+    }
+</div>
+<CnDialogFooter OnSave="SaveAsync"
+                OnCancel="() => Dialog.Cancel()"
+                OnSaveAndOpen="SaveAsync"
+                ShowSaveAndOpen="IsNew"
+                CanSave="@(!string.IsNullOrWhiteSpace(_name))"
+                Saving="_saving"
+                SaveLabel="{0:Bezig…|Opslaan}" />
+
+@code {
+    [CascadingParameter] public CnDialogInstance Dialog { get; set; } = default!;
+
+    /// <summary>False for something that exists already: it can be deleted, and there is no page to open after saving.</summary>
+    [Parameter] public bool IsNew { get; set; } = true;
+
+    /// <summary>How long saving takes, as with a server behind it.</summary>
+    [Parameter] public TimeSpan SaveTime { get; set; }
+
+    private string? _name = "Offerte 2026-014";
+    private bool _active = true;
+    private bool _saving;
+
+    private async Task SaveAsync()
+    {
+        _saving = true;
+        await Task.Delay(SaveTime);
+        Dialog.Close(true);
+    }
+
+    private async Task DeleteAsync()
+    {
+        if (await Dialogs.ConfirmAsync("Offerte verwijderen", "De offerte verdwijnt voorgoed.", "Verwijderen", "Behouden", destructive: true))
+        {
+            Dialog.Cancel();
+        }
+    }
+}

@@ -7,8 +7,10 @@
 </CascadingValue>
 
 @code {
+    /// <summary>The look of every icon inside, and the size of those in the navigation.</summary>
     [Parameter, EditorRequired] public CnIconAppearance Appearance { get; set; } = new();
     /// <summary>Opt into independent action icons. Null preserves the original shared appearance.</summary>
     [Parameter] public CnActionIconAppearance? ActionAppearance { get; set; }
+    /// <summary>The part of the application whose icons follow this look, usually all of it.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 }

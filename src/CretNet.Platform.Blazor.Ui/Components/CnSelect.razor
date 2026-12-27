@@ -28,8 +28,14 @@
 
 @code {
     // Options are index-mapped so TValue never round-trips through strings.
+    /// <summary>The values to choose from, in the order they are listed.</summary>
     [Parameter, EditorRequired] public IEnumerable<TValue> Options { get; set; } = [];
+    /// <summary>The text that stands for a value. By default the value's own
+    /// <c>ToString</c>.</summary>
     [Parameter] public Func<TValue, string> OptionText { get; set; } = value => value?.ToString() ?? string.Empty;
+    /// <summary>A first line without a value, such as "Choose a language…". Picking it
+    /// sets the value back to its default, so use a nullable type. Without it
+    /// an empty line shows only while the value is not among the options.</summary>
     [Parameter] public string? Placeholder { get; set; }
 
     private List<TValue> _options = [];

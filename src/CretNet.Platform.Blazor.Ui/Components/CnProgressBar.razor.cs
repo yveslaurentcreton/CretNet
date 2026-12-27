@@ -30,6 +30,7 @@ public partial class CnProgressBar
     /// without a budget there is nothing to be a percentage of.</summary>
     [Parameter, EditorRequired] public double Maximum { get; set; }
 
+    /// <summary>A thicker bar: 16 pixels high instead of 10.</summary>
     [Parameter] public bool Large { get; set; }
 
     /// <summary>Screen-reader label. Resource-backed default, per the ownership
@@ -38,7 +39,9 @@ public partial class CnProgressBar
     [Parameter] public string AriaLabel { get => field ?? CnLabels.Progress; set; } = null!;
     #pragma warning restore BL0007
 
+    /// <summary>The tooltip, for the figures behind the bar. The bar itself shows none.</summary>
     [Parameter] public string? Title { get; set; }
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
 
     private double Percentage =>

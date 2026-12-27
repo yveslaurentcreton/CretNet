@@ -12,6 +12,9 @@ public partial class CnCalendarPanel
     /// <summary>Both ends of the band to paint. A single date passes the same
     /// day twice; <c>null</c> paints nothing.</summary>
     [Parameter] public DateTime? From { get; set; }
+
+    /// <summary>The other end of the band. The two may come in either order;
+    /// without one of them there is no band.</summary>
     [Parameter] public DateTime? To { get; set; }
 
     /// <summary>A day to bring into view on opening when it is not the start
@@ -19,20 +22,41 @@ public partial class CnCalendarPanel
     /// opened. <c>null</c> opens on the band alone.</summary>
     [Parameter] public DateTime? Focus { get; set; }
 
+    /// <summary>The number of months side by side. On a narrow screen they go
+    /// below each other.</summary>
     [Parameter] public int MonthCount { get; set; } = 1;
+
+    /// <summary>The first day that can be clicked; earlier days are greyed out.
+    /// Browsing to other months stays possible.</summary>
     [Parameter] public DateTime? MinDate { get; set; }
+
+    /// <summary>The last day that can be clicked; later days are greyed out.
+    /// Browsing to other months stays possible.</summary>
     [Parameter] public DateTime? MaxDate { get; set; }
 
+    /// <summary>Raised with the day that is clicked. The calendar does not change
+    /// <c>From</c> and <c>To</c> itself; that is up to the host.</summary>
     [Parameter] public EventCallback<DateTime> OnPick { get; set; }
+
+    /// <summary>Raised with the day under the pointer, so a host can show the
+    /// period that a click would give.</summary>
     [Parameter] public EventCallback<DateTime> OnHover { get; set; }
 
     /// <summary>Line under the calendar: the resolved range, a hint, whatever
     /// the host wants to say.</summary>
     [Parameter] public RenderFragment? Readout { get; set; }
+
+    /// <summary>Buttons at the right end of the line below the calendar, such
+    /// as Today and Clear.</summary>
     [Parameter] public RenderFragment? FooterActions { get; set; }
 
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader says for the arrow back. Defaults to
+    /// "Previous", because it steps by a month, a year or twelve years.</summary>
     [Parameter] public string PreviousLabel { get => field ?? CnLabels.Previous; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow forward. Defaults to
+    /// "Next", because it steps by a month, a year or twelve years.</summary>
     [Parameter] public string NextLabel { get => field ?? CnLabels.Next; set; } = null!;
     #pragma warning restore BL0007
 

@@ -21,6 +21,8 @@ public partial class CnQuantityField<TUnit>
     /// <typeparamref name="TUnit"/> (records compare by value).</summary>
     [Parameter] public TUnit? Unit { get; set; }
 
+    /// <summary>Raised with the unit a person chooses. The quantity stays as it
+    /// is; nothing is converted.</summary>
     [Parameter] public EventCallback<TUnit?> UnitChanged { get; set; }
 
     /// <summary>The units to choose from, in display order.</summary>
@@ -44,8 +46,12 @@ public partial class CnQuantityField<TUnit>
     /// <summary>Clamped on commit; <c>Min="0"</c> keeps a quantity positive.</summary>
     [Parameter] public decimal? Min { get; set; }
 
+    /// <summary>The highest quantity. A higher one becomes this when the field
+    /// is left or Enter is pressed.</summary>
     [Parameter] public decimal? Max { get; set; }
 
+    /// <summary>Grey hint while there is no quantity. It is not a value: the
+    /// quantity still counts as empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
 
     /// <summary>The number input's id, for a host label elsewhere.</summary>

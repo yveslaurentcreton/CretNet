@@ -1,0 +1,13 @@
+@implements IGalleryExample
+
+<div class="demo-row">
+    <h2 class="cn-card-title">Overzicht</h2>
+    <span class="cn-card-spacer"></span>
+    <CnNotificationBell OnOpen="Open" FormatWhen="When" />
+</div>
+@if (Variant != "panel")
+{
+    <div class="demo-narrow">
+        <CnNotificationCenter @key="Variant" OnOpen="Open" FormatWhen="When" />
+    </div>
+}

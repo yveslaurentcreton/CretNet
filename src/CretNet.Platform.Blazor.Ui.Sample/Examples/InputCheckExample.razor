@@ -1,0 +1,17 @@
+@using Microsoft.AspNetCore.Components.Forms
+@implements IGalleryExample
+
+<EditForm EditContext="_form" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <div class="demo-stack demo-narrow">
+        <CnTextField Label="Naam" @bind-Value="_customer.Name" For="() => _customer.Name" Class="example-name" />
+        <CnCurrencyField Label="Kredietlimiet" @bind-Value="_customer.Limit" For="() => _customer.Limit" Class="example-limit" />
+        <div class="demo-row">
+            <CnButton Label="Bewaren" Role="CnButtonRole.Accent" Submit Class="example-save" />
+            @if (_saved)
+            {
+                <CnBadge Accent>Bewaard</CnBadge>
+            }
+        </div>
+    </div>
+</EditForm>

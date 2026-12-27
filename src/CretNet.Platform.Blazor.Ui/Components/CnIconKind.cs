@@ -1,6 +1,6 @@
 namespace CretNet.Platform.Blazor.Ui.Components;
 
-/// <summary>Inline SVG icon set for the Cn components (S-073, shell icons S-083).</summary>
+/// <summary>Inline SVG icon set for the Cn components.</summary>
 public enum CnIconKind
 {
     Add,

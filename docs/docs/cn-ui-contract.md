@@ -115,7 +115,7 @@ Date/time mask, completion, keyboard navigation and popup placement continue to
 come from the existing `CnDateField`/`CnTimeField` family. A host that binds `DateOnly?`
 adapts it at its form boundary. Calendar chrome now uses the library resources.
 
-## Browser sample
+## Icons, menus and other details
 
 ### Configurable icon appearance
 
@@ -382,48 +382,58 @@ Inline flex toolbars keep natural compact sizing. For a compact field in block
 flow, use `Style="width:fit-content"`. Clearing a value must not shrink a field
 whose host allocated a fixed/grid width.
 
-### Running the sample
+### The gallery
 
-The sample includes all four date/time variants plus explicit 240px and
-fit-content fields for checking allocated widths before/after typing and clearing.
+[`docs/gallery.html`](https://github.com/yveslaurentcreton/CretNet/blob/main/docs/gallery.html)
+explains every control, in Dutch and in English: what it is for, an example, what
+it can do and its options. Download it and open it in a browser; it needs no
+server. A click on a feature, or on the same part of the example, shows what
+happens. That state is the real control after the real steps, stored when the
+page was made.
 
-Run from the repository root:
+The same page runs with live controls, for typing, dragging and the keyboard:
 
-```powershell
-dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample   # http://localhost:5199 (launchSettings)
+```sh
+dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample   # http://localhost:5199
 ```
 
-The sample is the control catalogue: every public Cn control, grouped, with one API line each. It provides nullable numbers, dates/times, a picker, a complete list page,
-rich-text editor, confirmation dialogs, toasts and a notification bell with
-Dutch/English and theme switches. Notification actions use an in-memory client
-scoped to the sample circuit. It supplements consumer component and browser tests.
-Static styles use `MapStaticAssets` and fingerprinted `Assets` paths so a rebuild
-and reload selects the updated CSS.
+The options come from the code: the name, the type, the default and the
+documentation comment of every `[Parameter]`. The same comments show in the
+editor of whoever uses the package.
 
 ### The static catalogue
 
 [`docs/control-catalogue.html`](https://github.com/yveslaurentcreton/CretNet/blob/main/docs/control-catalogue.html)
-is the sample page as one HTML file that needs no server: every control with its
-real markup and styles, and beside it what opens on a click. Design mocks start
-from it, so a mock shows the controls that exist instead of drawing them again.
+holds only the markup and the styles of every control, with what opens on a click
+beside it. Design mocks start from it, so a mock shows the controls that exist
+instead of drawing them again.
 
 - Copy the file, keep its style blocks and take the markup of a control from its
   section. The id of a section is the name of the control in lower case, for
   example `cndatagrid`.
 - To improve a control, change the control, not a copy of it.
 
-Whoever adds or changes a control updates its example in `Demo.razor` in the same
-change and renews the file:
+### Keeping both pages current
+
+Whoever adds or changes a control updates its entry in the same change:
+
+1. The example and its explanation stand together in
+   `src/CretNet.Platform.Blazor.Ui.Sample/Examples/<Name>Example.razor` and its
+   code-behind file. A new entry is listed in its group under `Gallery/Groups`.
+2. A feature that shows after an action has `Steps`. `ForMocks` puts an open menu,
+   dialog or panel in the static catalogue too.
+3. Every option has a documentation comment.
+4. Renew both pages, look at them in a browser and commit them:
 
 ```sh
-CN_UPDATE_CATALOGUE=1 dotnet test src/CretNet.Tests.Component --filter ControlCatalogueTests
+CN_UPDATE_GALLERY=1 dotnet test src/CretNet.Tests.Component --filter GalleryTests
 ```
 
-In PowerShell, set `$env:CN_UPDATE_CATALOGUE = "1"` first and remove it afterwards.
-Two tests guard this: one fails when a public control has no example, the other
-when the file no longer matches the controls, their examples or their styles. A
-control that only shows after a click also needs an entry in
-`ControlCatalogue.OpenStates`.
+In PowerShell, set `$env:CN_UPDATE_GALLERY = "1"` first and remove it afterwards.
+The component tests fail when a public control has no entry, when an option has no
+explanation, and when a page no longer matches the controls, their examples or
+their styles. Use invented names and data, such as Microsoft's fictional
+companies.
 
 ## Feature validation
 

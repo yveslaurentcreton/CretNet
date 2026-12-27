@@ -15,6 +15,7 @@ public partial class CnCurrencyField
 
     /// <summary>A suffix inside the field — "/h" for a rate, say.</summary>
     [Parameter] public string? Unit { get; set; }
+
     /// <summary>The dense variant for a dialog's header row and the cells of
     /// its line list: the label before the field instead of above it, a 26px
     /// input with 13px text. Combines with Subtle; off, the field is unchanged.</summary>
@@ -23,10 +24,16 @@ public partial class CnCurrencyField
     private string? CompactClass => Compact ? "cn-field--compact" : null;
 
 
+    /// <summary>Grey hint in an empty field. It is not a value: the field still
+    /// counts as empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
 
+    /// <summary>The accessible name when there is no <c>Label</c>, for a field
+    /// in the cell of a list.</summary>
     [Parameter] public string? AriaLabel { get; set; }
 
+    /// <summary>Decimals shown, always this many: 5 shows as 5.00. An amount
+    /// with more keeps them; the display rounds.</summary>
     [Parameter] public int Decimals { get; set; } = 2;
 
     /// <summary>How ambiguous separators are interpreted; independent of currency and display precision.</summary>

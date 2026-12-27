@@ -17,6 +17,7 @@ public partial class CnNumberField
 {
     /// <summary>A suffix inside the field — "%", "h".</summary>
     [Parameter] public string? Unit { get; set; }
+
     /// <summary>The dense variant for a dialog's header row and the cells of
     /// its line list: the label before the field instead of above it, a 26px
     /// input with 13px text. Combines with Subtle; off, the field is unchanged.</summary>
@@ -29,6 +30,8 @@ public partial class CnNumberField
     /// without a spinner to say so.</summary>
     [Parameter] public decimal? Min { get; set; }
 
+    /// <summary>The highest number. A higher one becomes this when the field is
+    /// left or Enter is pressed.</summary>
     [Parameter] public decimal? Max { get; set; }
 
     /// <summary>Decimals shown. A value with more keeps them; the display
@@ -38,8 +41,12 @@ public partial class CnNumberField
     /// <summary>How ambiguous separators are interpreted, independently of display precision.</summary>
     [Parameter] public CnNumberParsingMode ParsingMode { get; set; } = CnNumberParsingMode.Flexible;
 
+    /// <summary>Grey hint in an empty field. It is not a value: the field still
+    /// counts as empty.</summary>
     [Parameter] public string? Placeholder { get; set; }
 
+    /// <summary>The accessible name when there is no <c>Label</c>, for a field
+    /// in the cell of a list.</summary>
     [Parameter] public string? AriaLabel { get; set; }
 
     private string? UnitClass => string.IsNullOrEmpty(Unit) ? null : "cn-money-input--unit";

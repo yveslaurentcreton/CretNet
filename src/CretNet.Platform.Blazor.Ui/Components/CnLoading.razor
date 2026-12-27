@@ -14,9 +14,12 @@ else
 }
 
 @code {
+    /// <summary>Shows the bar while true and the content once it is false.</summary>
     [Parameter, EditorRequired] public bool IsLoading { get; set; }
+    /// <summary>What takes the place of the bar. It does not exist while loading.</summary>
     [Parameter, EditorRequired] public RenderFragment? ChildContent { get; set; }
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader calls the bar. Defaults to "Loading".</summary>
     [Parameter] public string AriaLabel { get => field ?? CnLabels.Loading; set; } = null!;
     #pragma warning restore BL0007
 }

@@ -42,7 +42,10 @@
     /// <summary>Receives the chosen colour; null is "no colour" (<see cref="IncludeNone"/>).</summary>
     [Parameter] public EventCallback<CnPaletteColor?> OnPick { get; set; }
 
+    /// <summary>Adds "No colour" at the end of the menu, to take a colour away again.</summary>
     [Parameter] public bool IncludeNone { get; set; }
+
+    /// <summary>Turns the button off, so the menu cannot be opened.</summary>
     [Parameter] public bool Disabled { get; set; }
 
     /// <summary>Shows "Colour" next to the swatch on the trigger.</summary>
@@ -51,6 +54,8 @@
     /// <summary>Shows the Markdown class (<c>.accent</c>) beside each colour.</summary>
     [Parameter] public bool ShowSyntax { get; set; }
 
+    /// <summary>The CSS classes of the button, so it looks like the others in its toolbar.
+    /// It has no style of its own.</summary>
     [Parameter] public string? ButtonClass { get; set; }
 
     private bool _open;

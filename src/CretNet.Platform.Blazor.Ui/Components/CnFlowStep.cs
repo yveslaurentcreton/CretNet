@@ -1,6 +1,6 @@
 namespace CretNet.Platform.Blazor.Ui.Components;
 
-/// <summary>Lifecycle state of one <see cref="CnFlowRail"/> step (S-093/M-018 flow-rail per REQ-004 #7).</summary>
+/// <summary>Lifecycle state of one <see cref="CnFlowRail"/> step.</summary>
 public enum CnFlowState
 {
     Pending,

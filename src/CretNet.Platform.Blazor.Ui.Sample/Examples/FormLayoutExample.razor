@@ -1,0 +1,63 @@
+@implements IGalleryExample
+
+<p class="demo-caption">Op een pagina</p>
+<div class="cn-form-grid example-page">
+    <CnTextField Label="Klant" Value="Northwind Traders" />
+    <CnTextField Label="Referentie" Value="PO-118" />
+    <CnDateField Label="Datum" Value="new DateTime(2026, 9, 14)" />
+    <CnDateField Label="Vervaldag" Value="new DateTime(2026, 10, 14)" />
+    <CnTextArea Label="Opmerking" Rows="2" Value="Leveren aan de achterdeur." Style="grid-column:1/-1" Class="example-wide" />
+</div>
+<div class="cn-totals-strip">
+    <span><span class="cn-totals-label">Excl. btw</span>€&nbsp;2.200,00</span>
+    <span><span class="cn-totals-label">Btw</span>€&nbsp;462,00</span>
+    <span class="cn-totals-total"><span class="cn-totals-label">Totaal</span>€&nbsp;2.662,00</span>
+</div>
+<div class="cn-toolbar">
+    <CnButton Label="Annuleren" />
+    <CnButton Label="Bewaren" Role="CnButtonRole.Accent" />
+</div>
+
+<p class="demo-caption">In een dialoog</p>
+<div class="cn-dialog" style="max-width:480px">
+    <div class="cn-dialog-header"><h2 class="cn-dialog-title">Nieuwe klant</h2></div>
+    <div class="cn-dialog-body">
+        <div class="cn-dialog-toprow">
+            <div class="cn-seg" role="radiogroup" aria-label="Soort klant">
+                <button type="button" role="radio" class="@(_isPerson ? null : "on")" aria-checked="@(_isPerson ? "false" : "true")" @onclick="() => _isPerson = false">Bedrijf</button>
+                <button type="button" role="radio" class="@(_isPerson ? "on" : null)" aria-checked="@(_isPerson ? "true" : "false")" @onclick="() => _isPerson = true">Particulier</button>
+            </div>
+        </div>
+        @if (_isPerson)
+        {
+            <div class="cn-form-row2">
+                <CnTextField Label="Voornaam" />
+                <CnTextField Label="Naam" />
+            </div>
+        }
+        else
+        {
+            <div class="cn-vat-row">
+                <CnTextField Label="Ondernemingsnummer" @bind-Value="_number" />
+                <CnButton Label="Opzoeken" OnClick="LookUp" Class="example-lookup" />
+            </div>
+            @if (_company is not null)
+            {
+                <span class="cn-vat-status cn-vat-status--ok">✓ Gevonden · @_company</span>
+            }
+        }
+        <div class="cn-form-grid cn-form-grid--stack example-stack">
+            <CnTextField Label="E-mail" />
+            <CnTextField Label="Telefoon" />
+        </div>
+        <div class="cn-addr-line1">
+            <CnTextField Label="Straat" />
+            <CnTextField Label="Nr" />
+            <CnTextField Label="Bus" />
+        </div>
+        <div class="cn-addr-line2">
+            <CnTextField Label="Postcode" />
+            <CnTextField Label="Gemeente" />
+        </div>
+    </div>
+</div>

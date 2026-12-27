@@ -12,11 +12,18 @@
 @code {
     // Two usages: a dismissable bound error bar (Message + MessageChanged,
     // the composer pattern) or a static informational bar (ChildContent).
+    /// <summary>The text of the bar. Without a text and without other content there is no bar.</summary>
     [Parameter] public string? Message { get; set; }
+    /// <summary>Raised with null when a person closes the bar. The cross only shows when this is
+    /// set, usually by binding the message.</summary>
     [Parameter] public EventCallback<string?> MessageChanged { get; set; }
+    /// <summary>Content after the text, such as a link or a button.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>What kind of message it is, which decides the colour. An error by default.</summary>
     [Parameter] public CnMessageIntent Intent { get; set; } = CnMessageIntent.Danger;
+    /// <summary>Extra CSS classes on the bar.</summary>
     [Parameter] public string? Class { get; set; }
+    /// <summary>Inline CSS on the bar.</summary>
     [Parameter] public string? Style { get; set; }
 
     private Task Dismiss() => MessageChanged.InvokeAsync(null);

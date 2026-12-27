@@ -1,0 +1,29 @@
+@using Microsoft.AspNetCore.Components.Forms
+@implements IGalleryExample
+@inject CnDialogService Dialogs
+
+<EditForm EditContext="_form">
+    <DataAnnotationsValidator />
+    <div class="demo-stack">
+        <div class="demo-fields">
+            <CnPicker Label="Document" Placeholder="Kies een document…" Provider="FindAsync"
+                      AdvancedSearch="() => PickerGridDialogExample.SearchAsync(Dialogs)" OnAdd="AddAsync"
+                      For="() => _link.DocumentId" @bind-Value="_link.DocumentId" Class="example-document" />
+            <CnPicker Label="Factuur" Provider="FindAsync" ResolveLabel="LabelOfAsync" @bind-Value="_invoice" Class="example-invoice" />
+            <CnPicker Label="Contactpersoon" Provider="FindContactsAsync" @bind-Value="_contact" Class="example-contact">
+                <ItemTemplate Context="contact">
+                    <CnAvatar Name="@contact.Label" Size="24" />
+                    <span class="cn-picker-option-main">
+                        <span class="cn-picker-option-title">@contact.Label</span>
+                        <span class="cn-picker-option-context">@contact.Context</span>
+                    </span>
+                </ItemTemplate>
+            </CnPicker>
+            <CnPicker Label="Alleen lezen" Provider="FindAsync" ResolveLabel="LabelOfAsync" Value="Chosen.Id" ReadOnly />
+            <CnPicker Label="Uitgeschakeld" Provider="FindAsync" ResolveLabel="LabelOfAsync" Value="Chosen.Id" Disabled />
+        </div>
+        <div class="demo-row">
+            <CnButton Label="Bewaren" Role="CnButtonRole.Accent" OnClick="() => _form.Validate()" Class="example-check" />
+        </div>
+    </div>
+</EditForm>

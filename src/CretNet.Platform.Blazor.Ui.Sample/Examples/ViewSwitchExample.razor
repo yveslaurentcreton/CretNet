@@ -1,0 +1,11 @@
+@implements IGalleryExample
+
+<div class="demo-stack">
+    <div class="demo-row">
+        <CnViewSwitch TValue="SampleView" Options="Enum.GetValues<SampleView>()" OptionText="NameOf" ControlsId="example-calendar"
+                      @bind-Value="_view" Class="example-view" />
+    </div>
+    <div id="example-calendar" class="demo-card-item" role="tabpanel">
+        <strong>@PeriodOf(_view)</strong>
+    </div>
+</div>

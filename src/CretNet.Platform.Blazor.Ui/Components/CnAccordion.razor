@@ -6,7 +6,9 @@
 </CascadingValue>
 
 @code {
+    /// <summary>The sections, each a <see cref="CnAccordionItem"/>.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Extra CSS classes on the element around the sections.</summary>
     [Parameter] public string? Class { get; set; }
 
     private readonly List<CnAccordionItem> _items = [];

@@ -1,0 +1,32 @@
+@using CretNet.Platform.Blazor.Ui.Toasts
+@implements IGalleryExample
+
+@* The transform makes a frame stand for the screen: the toasts stay inside it. *@
+@if (Variant == "places")
+{
+    <div class="demo-fields">
+        @foreach (var (position, name) in Places)
+        {
+            <div class="demo-card-item">
+                <span>@name</span>
+                <div style="transform:translateZ(0);height:180px;zoom:.6">
+                    <SampleToastHost Position="position" Fill="FillPlace" />
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="demo-row">
+        <CnButton Label="Opslaan" OnClick="@(() => Toasts.Success("Factuur bewaard", "2026-012 voor Contoso."))" Class="example-save" />
+        <CnButton Label="Lijn verwijderen" OnClick="RemoveLine" Class="example-remove" />
+        <CnButton Label="Vijf na elkaar" OnClick="RaiseFive" Class="example-five" />
+    </div>
+    @if (Variant is null)
+    {
+        <div class="demo-narrow demo-scroll" style="transform:translateZ(0);height:290px">
+            <SampleToastHost Position="CnToastPosition.BottomLeft" MaxVisible="4" Fill="FillKinds" />
+        </div>
+    }
+}

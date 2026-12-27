@@ -1,0 +1,30 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnIconSettings Value="_things" ValueChanged="value => _things = value"
+                    ActionValue="_actions" ActionValueChanged="value => _actions = value" />
+    <CnIconScope Appearance="_things" ActionAppearance="_actions">
+        <div class="demo-stack" style="align-content:start;gap:20px">
+            <nav class="example-menu" aria-label="Menu">
+                @foreach (var (name, icon) in Menu)
+                {
+                    <a class="cn-nav-item @(icon == CnIconKind.Home ? "active" : null)" style="box-sizing:border-box">
+                        <CnIcon Kind="icon" Role="CnIconRole.Entity" /><span class="cn-nav-label">@name</span>
+                    </a>
+                }
+            </nav>
+            <div class="demo-row example-actions">
+                <CnButton Label="Bewaren" Icon="CnIconKind.Save" Role="CnButtonRole.Accent" />
+                <CnButton Label="Kopiëren" Icon="CnIconKind.Copy" />
+                <CnButton Icon="CnIconKind.Edit" Title="Bewerken" />
+                <CnButton Icon="CnIconKind.Delete" Title="Verwijderen" Class="example-delete" />
+            </div>
+            <div class="demo-row example-signs">
+                @foreach (var icon in Signs)
+                {
+                    <CnIcon Kind="icon" Style="width:20px;height:20px" />
+                }
+            </div>
+        </div>
+    </CnIconScope>
+</div>

@@ -1,0 +1,20 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <CnQuantityField TUnit="SampleDurationUnit" Label="Duur" Units="Units" UnitText="TextOf" Min="0"
+                     @bind-Value="_duration" @bind-Unit="_durationUnit" Class="example-duration" />
+    <CnQuantityField TUnit="SampleDurationUnit" Label="Levertermijn" Units="Units" UnitText="TextOf"
+                     @bind-Value="_delivery" @bind-Unit="_deliveryUnit" />
+    <CnQuantityField TUnit="SampleDurationUnit" Label="Werkuren" Units="Units" UnitText="TextOf" UnitDisabled
+                     @bind-Value="_work" Unit="SampleDurationUnit.Hour" Class="example-fixed" />
+    <CnQuantityField TUnit="SampleDurationUnit?" Label="Wachttijd" Units="OptionalUnits" UnitText="TextOf"
+                     @bind-Value="_wait" @bind-Unit="_waitUnit" Class="example-unset" />
+    <CnQuantityField TUnit="SampleDurationUnit" Label="Garantie" Units="ShortUnits" UnitText="TextOf"
+                     @bind-Value="_warranty" @bind-Unit="_warrantyUnit" Class="example-former" />
+    <CnQuantityField TUnit="SampleDurationUnit" Label="Gepresteerd" Units="Units" UnitText="TextOf" ReadOnly
+                     Value="6.25m" Unit="SampleDurationUnit.Hour" Class="example-locked" />
+</div>
+<div class="demo-row">
+    <CnQuantityField TUnit="SampleDurationUnit" Label="Duur" Units="Units" UnitText="TextOf" Compact
+                     @bind-Value="_duration" @bind-Unit="_durationUnit" />
+</div>

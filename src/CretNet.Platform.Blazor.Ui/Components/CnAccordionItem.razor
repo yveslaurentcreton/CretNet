@@ -29,14 +29,22 @@
 @code {
     [CascadingParameter] public CnAccordion? Accordion { get; set; }
 
+    /// <summary>The text of the header, on one line. A text that is too long is cut off.</summary>
     [Parameter, EditorRequired] public string Title { get; set; } = string.Empty;
+    /// <summary>A number in a pill at the right of the header. Zero shows as well; null shows no pill.</summary>
     [Parameter] public int? Count { get; set; }
+    /// <summary>Whether the section is open. Bind it to follow what a person does, or set it only
+    /// to choose how the section starts.</summary>
     [Parameter] public bool Open { get; set; }
+    /// <summary>Raised with the new state when the section opens or closes, also when the accordion
+    /// opens or closes them all.</summary>
     [Parameter] public EventCallback<bool> OpenChanged { get; set; }
 
     /// <summary>Muted presentation, e.g. a section without search matches.</summary>
     [Parameter] public bool Dimmed { get; set; }
+    /// <summary>What the section shows. It only exists while the section is open.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Extra CSS classes on the section.</summary>
     [Parameter] public string? Class { get; set; }
 
     private readonly string _id = $"cn-accordion-{Guid.NewGuid():N}";

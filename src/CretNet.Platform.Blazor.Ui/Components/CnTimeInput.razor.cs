@@ -10,22 +10,49 @@ public partial class CnTimeInput : IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The time, shown as hh:mm or hh:mm:ss. The text is only written
+    /// again when the time changes from outside, so typing is left alone.</summary>
     [Parameter] public TimeOnly? Value { get; set; }
+
+    /// <summary>Raised on every keystroke, with the time once the digits form one that
+    /// exists and null until then, and once more when the field is left.</summary>
     [Parameter] public EventCallback<TimeOnly?> ValueChanged { get; set; }
 
     /// <summary>Ask for seconds and the field becomes hh:mm:ss — mask, typing
     /// rules and completion all follow.</summary>
     [Parameter] public bool Seconds { get; set; }
 
+    /// <summary>The hint while the field is empty. Without it hh:mm, or
+    /// hh:mm:ss with <c>Seconds</c>.</summary>
     [Parameter] public string? Placeholder { get; set; }
+
+    /// <summary>The accessible name. The visible label belongs to the control
+    /// around this input.</summary>
     [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>Shows the time without letting a person change it; the text can
+    /// still be selected and copied.</summary>
     [Parameter] public bool ReadOnly { get; set; }
+
+    /// <summary>Turns the input off: it cannot be clicked into and Tab skips it.</summary>
     [Parameter] public bool Disabled { get; set; }
+
+    /// <summary>An extra CSS class on the input.</summary>
     [Parameter] public string? Class { get; set; }
+
+    /// <summary>An inline style on the input.</summary>
     [Parameter] public string? Style { get; set; }
+
+    /// <summary>Any other attribute, such as <c>autofocus</c> or <c>data-*</c>.
+    /// It goes on the input itself.</summary>
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 
+    /// <summary>Raised while typing, with the time so far or null while it is
+    /// incomplete.</summary>
     [Parameter] public EventCallback<TimeOnly?> OnTyping { get; set; }
+
+    /// <summary>Raised when the field is left (Tab, Enter, blur) with whatever
+    /// the typed digits complete to.</summary>
     [Parameter] public EventCallback<TimeOnly?> OnCommitted { get; set; }
 
     /// <summary>Raised the moment the time is complete, so a host can move on
@@ -37,8 +64,17 @@ public partial class CnTimeInput : IAsyncDisposable
     /// the caret themselves looks like the control being left — but only open
     /// their popover when the user did it.</summary>
     [Parameter] public EventCallback<bool> OnFocused { get; set; }
+
+    /// <summary>Raised after the field lost focus and its time was completed,
+    /// so a host can close its clock.</summary>
     [Parameter] public EventCallback OnBlurred { get; set; }
+
+    /// <summary>Raised after Enter has completed the time, so a host can
+    /// close its clock.</summary>
     [Parameter] public EventCallback OnEnter { get; set; }
+
+    /// <summary>Raised on Escape. The input itself changes nothing; putting
+    /// back the old time is up to the host.</summary>
     [Parameter] public EventCallback OnEscape { get; set; }
 
     /// <summary>Backspace at the very start of an empty field: the caller can

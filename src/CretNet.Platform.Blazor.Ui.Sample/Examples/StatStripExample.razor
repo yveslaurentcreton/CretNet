@@ -1,0 +1,11 @@
+@implements IGalleryExample
+
+<div class="demo-stack">
+    <CnStatStrip>
+        <CnStat Label="Openstaand" Value="@SampleInvoices.Money(SampleInvoices.Open)" Sub="2 facturen" />
+        <CnStat Label="Te laat" Value="3" Sub="oudste 45 dagen" Intent="CnStatIntent.Danger" OnClick="@(() => _filter = "te laat")" Class="example-late" />
+        <CnStat Label="Na te kijken" Value="5" Intent="CnStatIntent.Warn" OnClick="@(() => _filter = "na te kijken")" />
+        <CnStat Label="Marge" Value="31 %" Sub="dit kwartaal" />
+    </CnStatStrip>
+    <p class="demo-caption">Filter op de lijst: <span class="example-filter">@_filter</span></p>
+</div>

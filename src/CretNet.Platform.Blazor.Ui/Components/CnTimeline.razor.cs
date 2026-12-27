@@ -37,6 +37,7 @@ public partial class CnTimeline : IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The lines, from top to bottom.</summary>
     [Parameter, EditorRequired] public IReadOnlyList<CnTimelineRow> Rows { get; set; } = [];
 
     /// <summary>Left edge of the axis.</summary>
@@ -57,9 +58,14 @@ public partial class CnTimeline : IAsyncDisposable
 
     // Resource-backed chrome strings, optionally overridden by the consumer.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The heading above the names. By default "Item".</summary>
     [Parameter] public string LabelHeader { get => field ?? CnLabels.Item; set; } = null!;
+    /// <summary>The heading above the first figures. By default "Value".</summary>
     [Parameter] public string ValueHeader { get => field ?? CnLabels.Value; set; } = null!;
+    /// <summary>The heading above the second figures. By default "Amount".</summary>
     [Parameter] public string SecondValueHeader { get => field ?? CnLabels.Amount; set; } = null!;
+    /// <summary>What stands in a figure column when a row has no figure there. By
+    /// default a dash.</summary>
     [Parameter] public string EmptyText { get => field ?? CnLabels.EmptyValue; set; } = null!;
     #pragma warning restore BL0007
 
@@ -67,6 +73,8 @@ public partial class CnTimeline : IAsyncDisposable
     /// component out of the business of guessing a culture.</summary>
     [Parameter] public IReadOnlyList<string>? MonthNames { get; set; }
 
+    /// <summary>Extra CSS classes on the timeline itself, inside its scroller when
+    /// <see cref="Scrollable"/>.</summary>
     [Parameter] public string? Class { get; set; }
 
     /// <summary>Makes every row clickable (mouse on the whole row, keyboard

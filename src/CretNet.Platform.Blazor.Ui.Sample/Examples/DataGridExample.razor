@@ -1,0 +1,54 @@
+@implements IGalleryExample
+
+@if (Variant == "cards")
+{
+    <CnDataGrid TItem="SampleInvoice" Provider="PageAsync" PageSize="6">
+        <ItemsTemplate Context="invoices">
+            <div class="demo-cards">
+                @foreach (var invoice in invoices)
+                {
+                    <div class="demo-card-item">
+                        <strong>@invoice.Customer</strong>
+                        <span>@invoice.Number · @invoice.AmountText</span>
+                    </div>
+                }
+            </div>
+        </ItemsTemplate>
+    </CnDataGrid>
+}
+else
+{
+    <CnDataGrid @ref="_grid" TItem="SampleInvoice" Provider="PageAsync" PageSize="6"
+                OnRowClick="Toggle" RowExpanded="IsOpen" RowClass="ClassOf">
+        <FilterContent>
+            <div class="cn-chip-row">
+                <button type="button" class="cn-chip @(_status is null ? "cn-chip--on" : null)" aria-pressed="@Pressed(null)"
+                        @onclick="() => FilterAsync(null)">Alle</button>
+                @foreach (var option in SampleInvoices.Statuses.Where(option => !option.Disabled))
+                {
+                    <button type="button" class="cn-chip @(_status == option.Value ? "cn-chip--on" : null)" aria-pressed="@Pressed(option.Value)"
+                            @onclick="() => FilterAsync(option.Value)">@option.Label</button>
+                }
+            </div>
+        </FilterContent>
+        <ToolbarActions>
+            <CnButton Label="Factuur" Icon="CnIconKind.Add" Role="CnButtonRole.Accent" />
+            <CnActionMenu>
+                <CnActionMenuItem Label="Exporteren" Icon="CnIconKind.ArrowDownload" />
+                <CnActionMenuItem Label="Archief" Icon="CnIconKind.Archive" />
+            </CnActionMenu>
+        </ToolbarActions>
+        <ChildContent>
+            <InvoiceColumns />
+            <CnGridColumn TItem="SampleInvoice" Width="3.5rem" Align="CnGridAlign.Center" Order="1">
+                <CellTemplate Context="row">
+                    <span @onclick:stopPropagation>
+                        <CnButton Role="CnButtonRole.Danger" Icon="CnIconKind.Delete" Title="Verwijderen" Disabled="@(row.Status != SampleStatus.Draft)" />
+                    </span>
+                </CellTemplate>
+            </CnGridColumn>
+        </ChildContent>
+        <RowDetail Context="row">Vervaldatum @row.DueText</RowDetail>
+        <FooterSummary>Openstaand @SampleInvoices.Money(SampleInvoices.Open)</FooterSummary>
+    </CnDataGrid>
+}

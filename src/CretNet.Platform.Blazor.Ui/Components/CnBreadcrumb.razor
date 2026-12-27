@@ -48,6 +48,7 @@
     [Parameter] public int MaxAncestors { get; set; } = 2;
 
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader calls the trail and its "…" button. Defaults to "Breadcrumb".</summary>
     [Parameter] public string AriaLabel { get => field ?? CnLabels.Breadcrumb; set; } = null!;
     #pragma warning restore BL0007
 

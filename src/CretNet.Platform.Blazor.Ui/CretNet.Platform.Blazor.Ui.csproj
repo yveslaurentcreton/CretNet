@@ -6,6 +6,9 @@
 
     <PropertyGroup>
         <Description>The Cn design system: an owned Blazor component set styled by --cn-* design tokens.</Description>
+        <!-- The options of a control explain themselves in the editor and in the gallery. -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NoWarn>$(NoWarn);CS1573;CS1591</NoWarn>
     </PropertyGroup>
 
     <ItemGroup>

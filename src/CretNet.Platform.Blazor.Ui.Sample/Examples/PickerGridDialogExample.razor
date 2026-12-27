@@ -1,0 +1,10 @@
+@implements IGalleryExample
+@inject CnDialogService Dialogs
+
+<div class="demo-narrow">
+    <CnPicker Label="Factuur" Provider="FindAsync" AdvancedSearch="() => SearchAsync(Dialogs)" @bind-Value="_invoice" Class="example-search" />
+</div>
+
+@code {
+    private static readonly RenderFragment Columns = @<InvoiceColumns />;
+}

@@ -20,19 +20,34 @@ public partial class CnClockPanel : IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The time above the dial; the hand points at its hour, minutes
+    /// or seconds, whichever is being chosen.</summary>
     [Parameter] public TimeOnly Value { get; set; } = new(9, 0);
+
+    /// <summary>Raised while the pointer is down on the dial, also during a
+    /// drag. <c>OnDone</c> tells when the last part is chosen.</summary>
     [Parameter] public EventCallback<TimeOnly> ValueChanged { get; set; }
 
+    /// <summary>Asks for the seconds as well, after the minutes.</summary>
     [Parameter] public bool Seconds { get; set; }
 
     /// <summary>Raised once the last part has been picked.</summary>
     [Parameter] public EventCallback<TimeOnly> OnDone { get; set; }
 
+    /// <summary>Buttons at the right end of the line below the dial, such as Now.</summary>
     [Parameter] public RenderFragment? FooterActions { get; set; }
 
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The line below the clock while it asks for the hour. Defaults
+    /// to "Pick the hour".</summary>
     [Parameter] public string HourHint { get => field ?? CnLabels.PickTheHour; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the minutes.
+    /// Defaults to "Pick the minutes".</summary>
     [Parameter] public string MinuteHint { get => field ?? CnLabels.PickTheMinutes; set; } = null!;
+
+    /// <summary>The line below the clock while it asks for the seconds.
+    /// Defaults to "Pick the seconds".</summary>
     [Parameter] public string SecondHint { get => field ?? CnLabels.PickTheSeconds; set; } = null!;
     #pragma warning restore BL0007
 

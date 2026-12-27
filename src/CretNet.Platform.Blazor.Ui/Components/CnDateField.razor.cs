@@ -7,10 +7,22 @@ public partial class CnDateField : IAsyncDisposable
 {
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The hint in an empty field. Without it the field shows
+    /// <c>DateFormatHint</c>.</summary>
     [Parameter] public string? Placeholder { get; set; }
+
+    /// <summary>The accessible name when there is no <c>Label</c>, for a field
+    /// in the cell of a list.</summary>
     [Parameter] public string? AriaLabel { get; set; }
+
+    /// <summary>The first day that can be clicked in the calendar; earlier days are
+    /// greyed out. It does not limit what a person types, nor the Today button.</summary>
     [Parameter] public DateTime? MinDate { get; set; }
+
+    /// <summary>The last day that can be clicked in the calendar; later days are greyed
+    /// out. It does not limit what a person types, nor the Today button.</summary>
     [Parameter] public DateTime? MaxDate { get; set; }
+
     /// <summary>The dense variant for a dialog's header row and the cells of
     /// its line list: the label before the field instead of above it, a 26px
     /// input with 13px text. Combines with Subtle; off, the field is unchanged.</summary>
@@ -21,10 +33,24 @@ public partial class CnDateField : IAsyncDisposable
 
     // CretNet resources supply control chrome; hosts can override for their context.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The button below the calendar that fills in today. Defaults to
+    /// "Today", in the language of the interface.</summary>
     [Parameter] public string TodayLabel { get => field ?? CnLabels.Today; set; } = null!;
+
+    /// <summary>The button below the calendar that empties the field, and the
+    /// tooltip of the cross in the field. Defaults to "Clear".</summary>
     [Parameter] public string ClearLabel { get => field ?? CnLabels.Clear; set; } = null!;
+
+    /// <summary>The line below the calendar while the field is empty. Defaults
+    /// to "Pick a day".</summary>
     [Parameter] public string PickHint { get => field ?? CnLabels.PickADay; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow back above the
+    /// calendar. Defaults to "Previous month".</summary>
     [Parameter] public string PreviousMonthLabel { get => field ?? CnLabels.PreviousMonth; set; } = null!;
+
+    /// <summary>What a screen reader says for the arrow forward above the
+    /// calendar. Defaults to "Next month".</summary>
     [Parameter] public string NextMonthLabel { get => field ?? CnLabels.NextMonth; set; } = null!;
     #pragma warning restore BL0007
 

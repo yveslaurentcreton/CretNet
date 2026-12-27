@@ -33,12 +33,16 @@
 @code {
     [CascadingParameter] public CnActionMenu? Menu { get; set; }
 
+    /// <summary>The name of the action, on one line. A name that is too long is cut off.</summary>
     [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    /// <summary>The icon before the name. Without one its space stays empty, so the names stay aligned.</summary>
     [Parameter] public CnIconKind? Icon { get; set; }
+    /// <summary>Runs when the action is chosen, after the menu has closed. Not while disabled or loading.</summary>
     [Parameter] public EventCallback OnClick { get; set; }
 
     /// <summary>Red text and icon for destructive actions.</summary>
     [Parameter] public bool Danger { get; set; }
+    /// <summary>Greys out the action. It stays in the menu and can have the focus, but choosing it does nothing.</summary>
     [Parameter] public bool Disabled { get; set; }
 
     /// <summary>Short reason shown, small and muted, at the end of a disabled row.</summary>

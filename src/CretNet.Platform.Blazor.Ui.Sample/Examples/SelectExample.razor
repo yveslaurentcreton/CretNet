@@ -1,0 +1,34 @@
+@using Microsoft.AspNetCore.Components.Forms
+@implements IGalleryExample
+
+<EditForm EditContext="_form">
+    <DataAnnotationsValidator />
+    <div class="demo-stack">
+        <div class="demo-fields">
+            <CnSelect TValue="int" Label="Betaaltermijn" Options="Terms" OptionText="@(days => $"{days} dagen")" @bind-Value="_term" Class="example-term" />
+            <CnSelect TValue="string" Label="Taal" Options="Languages" Placeholder="Kies een taal…" For="() => _invoice.Language" @bind-Value="_invoice.Language" Class="example-language" />
+            <CnSelect TValue="string" Label="Alleen lezen" Options="Currencies" Value="@Currencies[0]" ReadOnly />
+            <CnSelect TValue="string" Label="Uitgeschakeld" Options="Currencies" Value="@Currencies[0]" Disabled />
+        </div>
+        <div class="demo-scroll">
+            <table class="cn-grid-table">
+                <thead>
+                    <tr><th>Omschrijving</th><th class="cn-grid-cell--right">Aantal</th><th style="width:9rem">Eenheid</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var line in _lines)
+                    {
+                        <tr>
+                            <td>@line.Description</td>
+                            <td class="cn-grid-cell--right">@line.Quantity</td>
+                            <td><CnSelect TValue="string" Options="Units" @bind-Value="line.Unit" Subtle aria-label="Eenheid" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="demo-row">
+            <CnButton Label="Bewaren" Role="CnButtonRole.Accent" OnClick="() => _form.Validate()" Class="example-check" />
+        </div>
+    </div>
+</EditForm>

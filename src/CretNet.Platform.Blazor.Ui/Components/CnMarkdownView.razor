@@ -6,11 +6,13 @@
 <div class="cn-md-doc @(Paper ? "cn-md-paper" : null) @Class">@((MarkupString)_html)</div>
 
 @code {
+    /// <summary>The Markdown to show. HTML in it stays literal text.</summary>
     [Parameter] public string? Value { get; set; }
 
     /// <summary>Shows the text on a light sheet with document typography.</summary>
     [Parameter] public bool Paper { get; set; }
 
+    /// <summary>Extra CSS classes on the element around the text.</summary>
     [Parameter] public string? Class { get; set; }
 
     private string? _source;

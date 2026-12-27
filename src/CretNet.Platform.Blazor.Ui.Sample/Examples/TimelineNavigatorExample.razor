@@ -1,0 +1,7 @@
+@implements IGalleryExample
+
+@* The axis starts at the first month that is in view on opening, because the static page has no script that scrolls to it. *@
+<CnTimeline Rows="SampleTimelines.Contracts" From="new DateOnly(2026, 6, 1)" To="new DateOnly(2029, 12, 31)"
+            Today="SampleTimelines.Today" MonthNames="SampleTimelines.Months" Scrollable ZoomStorageKey="gallery"
+            LabelHeader="Contract" ValueHeader="Volgende" SecondValueHeader="Per jaar"
+            OnSegmentClick="click => _chosen = click.Segment.Key" SelectedKey="_chosen" />

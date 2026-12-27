@@ -7,6 +7,7 @@ public partial class CnToastHost : IDisposable
 {
     [Inject] public CnToastService Toasts { get; set; } = default!;
 
+    /// <summary>The corner or edge of the screen where the toasts appear. The newest is always nearest to it.</summary>
     [Parameter] public CnToastPosition Position { get; set; } = CnToastPosition.BottomRight;
 
     /// <summary>How many toasts are on screen at once. The rest queue.</summary>
@@ -14,12 +15,14 @@ public partial class CnToastHost : IDisposable
 
     // Resource-backed defaults; hosts may override wording with their own resources.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>What a screen reader calls the area with the toasts. Defaults to "Notifications".</summary>
     [Parameter] public string AriaLabel { get => field ?? CnLabels.Notifications; set; } = null!;
+    /// <summary>The tooltip of the cross on a toast. Defaults to "Dismiss".</summary>
     [Parameter] public string DismissLabel { get => field ?? CnLabels.Dismiss; set; } = null!;
     #pragma warning restore BL0007
 
     /// <summary>Label for the overflow pill, given the number queued behind
-    /// the cap. Default reads "+2 waiting · dismiss all".</summary>
+    /// the cap. Default reads "+2 more · dismiss all".</summary>
     [Parameter] public Func<int, string> OverflowLabel { get; set; } =
         count => CnLabels.Format(CnLabels.MoreToasts, count);
 

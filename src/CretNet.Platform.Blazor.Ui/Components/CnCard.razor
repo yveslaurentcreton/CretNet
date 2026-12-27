@@ -22,12 +22,24 @@
 </div>
 
 @code {
+    /// <summary>The title of the card. Without a title and without other header parts
+    /// the card has no header.</summary>
     [Parameter] public string? Title { get; set; }
+    /// <summary>A short remark at the right of the header. It does not show on a card
+    /// without a header.</summary>
     [Parameter] public string? Hint { get; set; }
+    /// <summary>More in the header, right after the title, such as a badge.</summary>
     [Parameter] public RenderFragment? CardHeaderContent { get; set; }
+    /// <summary>Buttons at the far right of the header.</summary>
     [Parameter] public RenderFragment? CardHeaderActions { get; set; }
+    /// <summary>The content of the card, the same place as <see cref="ChildContent"/>
+    /// and before it when both are given.</summary>
     [Parameter] public RenderFragment? CardContent { get; set; }
+    /// <summary>The content of the card. Its parts stand below each other with the
+    /// same space between them.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Extra CSS classes on the outer element.</summary>
     [Parameter] public string? Class { get; set; }
+    /// <summary>Inline CSS on the outer element, such as a width.</summary>
     [Parameter] public string? Style { get; set; }
 }

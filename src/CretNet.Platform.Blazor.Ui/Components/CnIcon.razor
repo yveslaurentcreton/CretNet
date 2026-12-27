@@ -1,10 +1,15 @@
 <svg class="cn-icon @AppearanceClass @ToneClass @Class" data-icon-role="@EffectiveRole.ToString().ToLowerInvariant()" style="@Style" viewBox="@ViewBox" aria-hidden="true" focusable="false">@Content</svg>
 
 @code {
+    /// <summary>Which icon to draw.</summary>
     [Parameter, EditorRequired] public CnIconKind Kind { get; set; }
+    /// <summary>Extra CSS classes on the drawing.</summary>
     [Parameter] public string? Class { get; set; }
+    /// <summary>Inline CSS, for example a width and height other than the usual 16 pixels.</summary>
     [Parameter] public string? Style { get; set; }
 
+    /// <summary>A look of its own for this icon, whatever the button or the scope around it says.
+    /// Without any of those the icon is a plain outline.</summary>
     [Parameter] public CnIconAppearance? Appearance { get; set; }
     /// <summary>Defaults to Action; entity/navigation composition chooses Entity explicitly.</summary>
     [Parameter] public CnIconRole? Role { get; set; }

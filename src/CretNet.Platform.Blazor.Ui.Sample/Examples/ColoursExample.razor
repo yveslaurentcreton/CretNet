@@ -1,0 +1,50 @@
+@implements IGalleryExample
+
+<div class="demo-stack" style="gap:20px;@AccentStyle">
+    <div class="demo-row example-theme">
+        @foreach (var (name, theme) in Themes)
+        {
+            @* The page itself listens to data-theme. *@
+            <span data-theme="@theme" style="display:contents"><CnButton Label="@name" /></span>
+        }
+    </div>
+    <div class="demo-row example-preview">
+        <div class="cn-company-accents" role="group" aria-label="Accentkleur">
+            @foreach (var (name, colour) in Accents)
+            {
+                <button type="button" class="cn-company-accent @(colour == _accent ? "is-on" : null)" style="background:@colour" title="@name"
+                        aria-pressed="@(colour == _accent ? "true" : "false")" @onclick="() => _accent = colour"></button>
+            }
+        </div>
+        <CnButton Label="Bewaren" Role="CnButtonRole.Accent" Icon="CnIconKind.Save" />
+        <button type="button" class="cn-chip cn-chip--on" aria-pressed="true">Open</button>
+        <CnBadge Accent>Nieuw</CnBadge>
+        <CnCheckbox Label="Actief" Value="true" />
+    </div>
+    <div class="demo-fields">
+        @foreach (var (id, title, swatches) in Groups)
+        {
+            <div class="demo-stack example-@id" style="align-content:start;gap:8px">
+                <p class="demo-caption">@title</p>
+                @foreach (var (token, use, style) in swatches)
+                {
+                    <div class="demo-row" style="flex-wrap:nowrap">
+                        <span style="flex:none;width:30px;height:30px;@style"></span>
+                        <span style="min-width:0"><code>@token</code><span class="demo-caption" style="display:block">@use</span></span>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+    <div class="demo-stack example-calendar" style="gap:8px">
+        <p class="demo-caption">Agenda</p>
+        <div class="demo-row" style="gap:8px 16px">
+            @foreach (var name in CalendarColours)
+            {
+                <span class="demo-row">
+                    <span style="width:18px;height:18px;border-radius:var(--cn-radius-s);background:var(--cn-tag-@name)"></span><code>--cn-tag-@name</code>
+                </span>
+            }
+        </div>
+    </div>
+</div>

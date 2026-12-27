@@ -1,0 +1,16 @@
+@implements IGalleryExample
+
+<div class="demo-stack">
+    <div class="demo-row">
+        <strong>Factuur 2026-011</strong>
+        <span class="cn-card-spacer"></span>
+        <CnStatusPicker TStatus="SampleStatus" Options="SampleInvoices.Statuses" Prefix="Status" CanChange Loading="@(Variant == "busy")"
+                        @bind-Value="_status" Class="example-status" />
+    </div>
+    <div class="demo-row">
+        <CnStatusPicker TStatus="SampleStatus" Options="SampleInvoices.Statuses" Value="SampleStatus.Draft" />
+        <CnStatusPicker TStatus="SampleStatus" Options="SampleInvoices.Statuses" Value="SampleStatus.Paid" />
+        <CnStatusPicker TStatus="SampleStatus" Options="Overdue" Value="SampleStatus.Sent" />
+        <CnStatusPicker TStatus="SampleStatus" Options="SampleInvoices.Statuses" Value="SampleStatus.Cancelled" />
+    </div>
+</div>

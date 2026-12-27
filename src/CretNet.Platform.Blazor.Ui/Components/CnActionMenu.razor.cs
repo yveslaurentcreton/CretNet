@@ -18,24 +18,32 @@ public partial class CnActionMenu : IAsyncDisposable
 
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The actions, each a <see cref="CnActionMenuItem"/>, with a <see cref="CnActionMenuSeparator"/>
+    /// between groups. They only exist while the menu is open.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
     /// <summary>Trigger text, and the menu's accessible name. Defaults to "More".</summary>
     [Parameter] public string Label { get => field ?? CnLabels.More; set; } = null!;
+    /// <summary>What a screen reader calls the invisible area around the open menu, where a click
+    /// closes it. Defaults to "Close".</summary>
     [Parameter] public string CloseLabel { get => field ?? CnLabels.Close; set; } = null!;
     #pragma warning restore BL0007
 
+    /// <summary>The icon on the button: three dots, unless the host chooses another. Null leaves only the text.</summary>
     [Parameter] public CnIconKind? Icon { get; set; } = CnIconKind.More;
+    /// <summary>The role of the button, as on a <see cref="CnButton"/>. Neutral by default.</summary>
     [Parameter] public CnButtonRole Role { get; set; } = CnButtonRole.Neutral;
 
     /// <summary>Renders only the icon; <see cref="Label"/> becomes the tooltip.</summary>
     [Parameter] public bool IconOnly { get; set; }
+    /// <summary>Turns the button off. A menu that is open closes.</summary>
     [Parameter] public bool Disabled { get; set; }
 
     /// <summary>Aligns the list with the trigger's left edge instead of its right
     /// edge; use it for a trigger near the start of a narrow screen.</summary>
     [Parameter] public bool AlignStart { get; set; }
+    /// <summary>Extra CSS classes on the element around the button and its menu.</summary>
     [Parameter] public string? Class { get; set; }
 
     private readonly string _menuId = $"cn-action-menu-{Guid.NewGuid():N}";

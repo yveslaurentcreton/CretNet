@@ -1,0 +1,27 @@
+@implements IGalleryExample
+
+<div class="demo-fields">
+    <div class="demo-card-item" style="align-content:start">
+        <h2 class="cn-card-title">Offertes</h2>
+        <CnLoading IsLoading="true">
+            <p class="demo-caption">Geen offertes.</p>
+        </CnLoading>
+    </div>
+    <div class="demo-card-item example-invoices">
+        <div class="demo-row">
+            <h2 class="cn-card-title">Facturen</h2>
+            <span class="cn-card-spacer"></span>
+            <CnButton Role="CnButtonRole.Subtle" Icon="CnIconKind.ArrowSync" Title="Vernieuwen" OnClick="ReloadAsync" />
+        </div>
+        <CnLoading IsLoading="_loading">
+            <table class="cn-grid-table">
+                <tbody>
+                    @foreach (var invoice in Invoices)
+                    {
+                        <tr><td>@invoice.Number</td><td>@invoice.Customer</td><td>@invoice.AmountText</td></tr>
+                    }
+                </tbody>
+            </table>
+        </CnLoading>
+    </div>
+</div>

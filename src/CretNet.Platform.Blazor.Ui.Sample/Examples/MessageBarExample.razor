@@ -1,0 +1,10 @@
+@implements IGalleryExample
+
+<CnMessageBar @bind-Message="_error" Class="example-error" />
+<CnMessageBar Message="De klant heeft nog geen btw-nummer." Intent="CnMessageIntent.Warning" />
+<CnMessageBar Message="Deze factuur vertrok op 17/09/2026." Intent="CnMessageIntent.Info">
+    <CnButton Label="Toon de mail" Role="CnButtonRole.Subtle" />
+</CnMessageBar>
+<div class="demo-row">
+    <CnButton Label="Opslaan" Role="CnButtonRole.Accent" OnClick="Save" Class="example-save" />
+</div>

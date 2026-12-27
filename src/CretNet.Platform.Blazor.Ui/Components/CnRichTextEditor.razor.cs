@@ -11,7 +11,7 @@ namespace CretNet.Platform.Blazor.Ui.Components;
 /// The JS module owns the toolbar state; .NET only round-trips the HTML value.
 /// </summary>
 /// <remarks>
-/// S-348: the value is always reduced to the <see cref="CnRichTextSanitizer"/>
+/// The value is always reduced to the <see cref="CnRichTextSanitizer"/>
 /// allow-list — when set from outside, on every input and on paste. Pasted
 /// HTML is sanitised by .NET (styles become tags and palette colours first),
 /// so the browser and a server that stores HTML clean identically.
@@ -20,11 +20,17 @@ public partial class CnRichTextEditor : IAsyncDisposable
 {
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
+    /// <summary>The text as HTML. Whatever is set, only the allowed formatting reaches the editor.</summary>
     [Parameter] public string? Value { get; set; }
+
+    /// <summary>Raised with the cleaned HTML after every change; an emptied editor gives an empty string.</summary>
     [Parameter] public EventCallback<string?> ValueChanged { get; set; }
+
+    /// <summary>Hides the toolbar and shows the text on a grey ground, without editing.</summary>
     [Parameter] public bool ReadOnly { get; set; }
 
     // S-264: the CnRichTextBox opens on click — the caret must land inside.
+    /// <summary>Puts the caret in the text when the editor appears. No effect when it is read-only.</summary>
     [Parameter] public bool AutoFocus { get; set; }
 
     private ElementReference _editorElement;

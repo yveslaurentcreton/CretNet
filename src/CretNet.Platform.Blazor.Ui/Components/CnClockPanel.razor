@@ -25,14 +25,14 @@
          @onpointerdown="OnPointerDownAsync"
          @onpointermove="OnPointerMoveAsync"
          @onpointerup="OnPointerUpAsync">
-        <span class="cn-clock-hand" style="width:@(HandRadius)px; transform: rotate(@(HandAngle)deg);"></span>
+        <span class="cn-clock-hand" style="@HandStyle"></span>
         <span class="cn-clock-centre"></span>
 
         @foreach (var mark in Marks)
         {
             var current = mark;
             <span class="cn-clock-num @(current.Inner ? "cn-clock-num--inner" : null) @(current.Value == Current ? "cn-clock-num--sel" : null)"
-                  style="left:@(Left(current))px; top:@(Top(current))px;">@current.Label</span>
+                  style="@PositionStyle(current)">@current.Label</span>
         }
     </div>
 

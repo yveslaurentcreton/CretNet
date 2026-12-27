@@ -103,6 +103,7 @@ public partial class CnDateTimeField : IAsyncDisposable
 
     private bool _open;
     private bool _showClock;
+    private bool _inTime;
     private int _focusDepth;
     private DateTime? _committed;
 
@@ -144,6 +145,7 @@ public partial class CnDateTimeField : IAsyncDisposable
     private void OnDateFocused(bool programmatic)
     {
         _focusDepth++;
+        _inTime = false;
         if (!programmatic)
             OpenCalendar();
     }
@@ -151,6 +153,7 @@ public partial class CnDateTimeField : IAsyncDisposable
     private void OnTimeFocused(bool programmatic)
     {
         _focusDepth++;
+        _inTime = true;
         if (!programmatic)
             OpenClock();
     }
@@ -164,6 +167,22 @@ public partial class CnDateTimeField : IAsyncDisposable
 
         Close();
         StateHasChanged();
+    }
+
+    /// <summary>A click in one of the halves opens what belongs to it. A click
+    /// on the rest of the frame starts with the date, with the caret in it.</summary>
+    private async Task OnShellClickAsync()
+    {
+        if (_focusDepth > 0 && _inTime)
+        {
+            if (!_showClock)
+                OpenClock();
+            return;
+        }
+
+        OpenCalendar();
+        if (_focusDepth == 0 && _dateInput is not null)
+            await _dateInput.FocusAtEndAsync();
     }
 
     private void OpenCalendar()

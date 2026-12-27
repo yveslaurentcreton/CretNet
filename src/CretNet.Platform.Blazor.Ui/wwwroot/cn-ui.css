@@ -4242,6 +4242,10 @@ tr:hover .cn-task-more,
 .cn-time-input { width: 42px; }
 .cn-time-input--seconds { width: 58px; }
 
+/* The last half of a field takes the room up to the clear button, so a wider
+   font does not cut off the hint and a click there lands in the time. */
+.cn-time-input--fill { flex: 1 1 auto; }
+
 /* ---------- CnClockPanel ---------- */
 .cn-clock { padding: 12px 14px 14px; width: 268px; }
 
@@ -4285,9 +4289,9 @@ tr:hover .cn-task-more,
 .cn-clock-hand {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: calc(50% - 1px);
     height: 2px;
-    transform-origin: 0 0;
+    transform-origin: 0 50%;
     background: var(--cn-accent);
     pointer-events: none;
 }
@@ -4330,7 +4334,9 @@ tr:hover .cn-task-more,
     pointer-events: none;
 }
 
-.cn-clock-num--inner { font-size: 12px; color: var(--cn-text-2); }
+/* The hand to an hour of the outer ring passes behind the number of the inner
+   one; the ground around that number keeps it readable. */
+.cn-clock-num--inner { background: radial-gradient(circle, var(--cn-ground) 10px, transparent 11px); font-size: 12px; color: var(--cn-text-2); }
 .cn-clock-num--sel { background: var(--cn-accent); color: #fff; font-weight: 700; }
 
 .cn-clock-foot {

@@ -101,7 +101,15 @@ public partial class CnTimeInput : IAsyncDisposable
     private async Task<IJSObjectReference> ModuleAsync() =>
         _module ??= await JsRuntime.InvokeAsync<IJSObjectReference>("import", ModulePath);
 
-    public async Task FocusAsync(bool selectAll)
+    public Task FocusAsync(bool selectAll) => MoveFocusAsync("focus", Element, selectAll);
+
+    /// <summary>Puts the caret at the end of the text, unless the field already
+    /// has focus (a click into the text itself placed the caret where the user
+    /// wanted it). Used when the frame around the field is clicked.</summary>
+    public Task FocusAtEndAsync() =>
+        ReadOnly || Disabled ? Task.CompletedTask : MoveFocusAsync("focusAtEnd", Element);
+
+    private async Task MoveFocusAsync(string function, params object[] args)
     {
         if (_disposed)
             return;
@@ -111,7 +119,7 @@ public partial class CnTimeInput : IAsyncDisposable
         {
             var module = await ModuleAsync();
             if (!_disposed)
-                await module.InvokeVoidAsync("focus", Element, selectAll);
+                await module.InvokeVoidAsync(function, args);
         }
         catch (JSDisconnectedException)
         {

@@ -389,7 +389,8 @@ explains every control, in Dutch and in English: what it is for, an example, wha
 it can do and its options. Download it and open it in a browser; it needs no
 server. A click on a feature, or on the same part of the example, shows what
 happens. That state is the real control after the real steps, stored when the
-page was made.
+page was made. Only the clock of a time field really works there: nobody can
+store every time a person may point out.
 
 The same page runs with live controls, for typing, dragging and the keyboard:
 
@@ -411,6 +412,8 @@ instead of drawing them again.
 - Copy the file, keep its style blocks and take the markup of a control from its
   section. The id of a section is the name of the control in lower case, for
   example `cndatagrid`.
+- The script at the end makes the clock of a time field work. Keep it in a mock
+  that has one.
 - To improve a control, change the control, not a copy of it.
 
 ### Keeping both pages current
@@ -423,7 +426,10 @@ Whoever adds or changes a control updates its entry in the same change:
 2. A feature that shows after an action has `Steps`. `ForMocks` puts an open menu,
    dialog or panel in the static catalogue too.
 3. Every option has a documentation comment.
-4. Renew both pages, look at them in a browser and commit them:
+4. A change to the clock goes into `wwwroot/static-clock.js` of the sample as well,
+   the copy in script for both pages. `tests/ui/static-clock.test.mjs` compares it
+   with the real clock on the page.
+5. Renew both pages, look at them in a browser and commit them:
 
 ```sh
 CN_UPDATE_GALLERY=1 dotnet test src/CretNet.Tests.Component --filter GalleryTests

@@ -86,6 +86,17 @@ public partial class CnTimeField : IAsyncDisposable
 
     private void Close() => _open = false;
 
+    /// <summary>The whole frame acts as the field: a click on the icon or
+    /// beside the text opens the clock and puts the caret at the end of the
+    /// text. Without the caret in it, the field would not notice being left
+    /// and the clock would stay open.</summary>
+    private async Task OnShellClickAsync()
+    {
+        Open();
+        if (_input is not null)
+            await _input.FocusAtEndAsync();
+    }
+
     private async Task RevertAsync()
     {
         _open = false;

@@ -18,6 +18,8 @@ public partial class CnClockPanel : IAsyncDisposable
 
     private readonly record struct Mark(int Value, string Label, bool Inner);
 
+    private readonly record struct Centre(double X, double Y);
+
     [Inject] private IJSRuntime JsRuntime { get; set; } = default!;
 
     /// <summary>The time above the dial; the hand points at its hour, minutes
@@ -57,11 +59,11 @@ public partial class CnClockPanel : IAsyncDisposable
     private Step _step = Step.Hour;
     private bool _dragging;
 
-    // The dial's centre in viewport coordinates, read once per open: pointer
-    // events carry client coordinates, and asking the browser for the rect on
-    // every move would mean an interop call per pixel of drag.
-    private double _centreX;
-    private double _centreY;
+    // The dial's centre in viewport coordinates, read at every press: the clock
+    // may have moved since it opened, and asking the browser on every move
+    // would mean an interop call per pixel of drag. A drag that is faster than
+    // the answer waits for it here.
+    private Task<Centre?> _centre = Task.FromResult<Centre?>(null);
 
     private Step[] Parts => Seconds ? [Step.Hour, Step.Minute, Step.Second] : [Step.Hour, Step.Minute];
 
@@ -151,34 +153,31 @@ public partial class CnClockPanel : IAsyncDisposable
         StateHasChanged();
     }
 
-    protected override async Task OnAfterRenderAsync(bool firstRender)
+    /// <summary>Keeps the pointer on the dial until it is released and tells
+    /// where the centre of the dial is now.</summary>
+    private async Task<Centre?> GrabAsync(long pointerId)
     {
-        if (!firstRender)
-            return;
-
         try
         {
             _module ??= await JsRuntime.InvokeAsync<IJSObjectReference>("import", ModulePath);
-            var centre = await _module.InvokeAsync<double[]>("centreOf", _dialRef);
-            if (centre.Length == 2)
-            {
-                _centreX = centre[0];
-                _centreY = centre[1];
-            }
+            return await _module.InvokeAsync<double[]>("grab", _dialRef, pointerId) is [var x, var y] ? new Centre(x, y) : null;
         }
         catch (JSDisconnectedException)
         {
+            return null;
         }
         catch (JSException)
         {
             // Without the centre the dial cannot be aimed, but the field can
             // still be typed into — that is the primary path anyway.
+            return null;
         }
     }
 
     private async Task OnPointerDownAsync(PointerEventArgs args)
     {
         _dragging = true;
+        _centre = GrabAsync(args.PointerId);
         await AimAsync(args, commit: false);
     }
 
@@ -201,8 +200,11 @@ public partial class CnClockPanel : IAsyncDisposable
     /// mark, and for hours the distance to the centre says which ring.</summary>
     private async Task AimAsync(PointerEventArgs args, bool commit)
     {
-        var dx = args.ClientX - _centreX;
-        var dy = args.ClientY - _centreY;
+        if (await _centre is not { } centre)
+            return;
+
+        var dx = args.ClientX - centre.X;
+        var dy = args.ClientY - centre.Y;
         var distance = Math.Sqrt(dx * dx + dy * dy);
 
         var angle = Math.Atan2(dy, dx) * 180 / Math.PI + 90;

@@ -2,7 +2,8 @@
 <!--
   Every Cn control as static HTML, for design mocks. Generated from the running controls; do not edit.
   Start a mock from a copy of this file: keep the style blocks, take the markup of a control from
-  its section (the id is the name of the control in lower case) and delete the rest.
+  its section (the id is the name of the control in lower case) and delete the rest. The script at
+  the end makes the clock of a time field work; keep it when the mock has one.
   To improve a control, change the control itself, not a copy of it. What a control can do: gallery.html.
   Renew this file with: CN_UPDATE_GALLERY=1 dotnet test src/CretNet.Tests.Component
 -->
@@ -4256,6 +4257,10 @@ tr:hover .cn-task-more,
 .cn-time-input { width: 42px; }
 .cn-time-input--seconds { width: 58px; }
 
+/* The last half of a field takes the room up to the clear button, so a wider
+   font does not cut off the hint and a click there lands in the time. */
+.cn-time-input--fill { flex: 1 1 auto; }
+
 /* ---------- CnClockPanel ---------- */
 .cn-clock { padding: 12px 14px 14px; width: 268px; }
 
@@ -4299,9 +4304,9 @@ tr:hover .cn-task-more,
 .cn-clock-hand {
     position: absolute;
     left: 50%;
-    top: 50%;
+    top: calc(50% - 1px);
     height: 2px;
-    transform-origin: 0 0;
+    transform-origin: 0 50%;
     background: var(--cn-accent);
     pointer-events: none;
 }
@@ -4344,7 +4349,9 @@ tr:hover .cn-task-more,
     pointer-events: none;
 }
 
-.cn-clock-num--inner { font-size: 12px; color: var(--cn-text-2); }
+/* The hand to an hour of the outer ring passes behind the number of the inner
+   one; the ground around that number keeps it readable. */
+.cn-clock-num--inner { background: radial-gradient(circle, var(--cn-ground) 10px, transparent 11px); font-size: 12px; color: var(--cn-text-2); }
 .cn-clock-num--sel { background: var(--cn-accent); color: #fff; font-weight: 700; }
 
 .cn-clock-foot {
@@ -7335,31 +7342,31 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-end"><span class="cn-label">Einde</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten om</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Openingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Sluitingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
 </div>
 
 <h3>Clock</h3>
@@ -7371,7 +7378,7 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input   cn-date-shell--open "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
 <div class="cn-date-pop" role="dialog" aria-label="Start">
 <div class="cn-clock">
 <div class="cn-clock-head"><button type="button" class="cn-clock-part cn-clock-part--active">09</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part ">15</button></div>
@@ -7387,25 +7394,25 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten om</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Openingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Sluitingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
 </div>
 
 <h3>Then the minutes</h3>
@@ -7417,7 +7424,7 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input   cn-date-shell--open "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
 <div class="cn-date-pop" role="dialog" aria-label="Start">
 <div class="cn-clock">
 <div class="cn-clock-head"><button type="button" class="cn-clock-part ">09</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part cn-clock-part--active">15</button></div>
@@ -7433,25 +7440,25 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten om</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Openingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Sluitingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
 </div>
 
 <h3>With seconds</h3>
@@ -7463,27 +7470,27 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Start"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-end"><span class="cn-label">Einde</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Einde"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten om</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input   cn-date-shell--open "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Gemeten om"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
 <div class="cn-date-pop" role="dialog" aria-label="Gemeten om">
 <div class="cn-clock">
-<div class="cn-clock-head"><button type="button" class="cn-clock-part cn-clock-part--active">14</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part ">32</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part ">05</button></div>
+<div class="cn-clock-head"><button type="button" class="cn-clock-part ">14</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part ">32</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part cn-clock-part--active">05</button></div>
     
-<div class="cn-clock-dial"><span class="cn-clock-hand" style="width:62px; transform: rotate(-30deg);"></span>
-        <span class="cn-clock-centre"></span><span class="cn-clock-num  " style="left:120px; top:24px;">12</span><span class="cn-clock-num  " style="left:168px; top:36.86px;">1</span><span class="cn-clock-num  " style="left:203.14px; top:72px;">2</span><span class="cn-clock-num  " style="left:216px; top:120px;">3</span><span class="cn-clock-num  " style="left:203.14px; top:168px;">4</span><span class="cn-clock-num  " style="left:168px; top:203.14px;">5</span><span class="cn-clock-num  " style="left:120px; top:216px;">6</span><span class="cn-clock-num  " style="left:72px; top:203.14px;">7</span><span class="cn-clock-num  " style="left:36.86px; top:168px;">8</span><span class="cn-clock-num  " style="left:24px; top:120px;">9</span><span class="cn-clock-num  " style="left:36.86px; top:72px;">10</span><span class="cn-clock-num  " style="left:72px; top:36.86px;">11</span><span class="cn-clock-num cn-clock-num--inner " style="left:120px; top:58px;">00</span><span class="cn-clock-num cn-clock-num--inner " style="left:151px; top:66.31px;">13</span><span class="cn-clock-num cn-clock-num--inner cn-clock-num--sel" style="left:173.69px; top:89px;">14</span><span class="cn-clock-num cn-clock-num--inner " style="left:182px; top:120px;">15</span><span class="cn-clock-num cn-clock-num--inner " style="left:173.69px; top:151px;">16</span><span class="cn-clock-num cn-clock-num--inner " style="left:151px; top:173.69px;">17</span><span class="cn-clock-num cn-clock-num--inner " style="left:120px; top:182px;">18</span><span class="cn-clock-num cn-clock-num--inner " style="left:89px; top:173.69px;">19</span><span class="cn-clock-num cn-clock-num--inner " style="left:66.31px; top:151px;">20</span><span class="cn-clock-num cn-clock-num--inner " style="left:58px; top:120px;">21</span><span class="cn-clock-num cn-clock-num--inner " style="left:66.31px; top:89px;">22</span><span class="cn-clock-num cn-clock-num--inner " style="left:89px; top:66.31px;">23</span></div>
+<div class="cn-clock-dial"><span class="cn-clock-hand" style="width:96px; transform: rotate(-60deg);"></span>
+        <span class="cn-clock-centre"></span><span class="cn-clock-num  " style="left:120px; top:24px;">00</span><span class="cn-clock-num  cn-clock-num--sel" style="left:168px; top:36.86px;">05</span><span class="cn-clock-num  " style="left:203.14px; top:72px;">10</span><span class="cn-clock-num  " style="left:216px; top:120px;">15</span><span class="cn-clock-num  " style="left:203.14px; top:168px;">20</span><span class="cn-clock-num  " style="left:168px; top:203.14px;">25</span><span class="cn-clock-num  " style="left:120px; top:216px;">30</span><span class="cn-clock-num  " style="left:72px; top:203.14px;">35</span><span class="cn-clock-num  " style="left:36.86px; top:168px;">40</span><span class="cn-clock-num  " style="left:24px; top:120px;">45</span><span class="cn-clock-num  " style="left:36.86px; top:72px;">50</span><span class="cn-clock-num  " style="left:72px; top:36.86px;">55</span></div>
     
-<div class="cn-clock-foot"><span class="cn-cal-hint">Kies het uur</span>
+<div class="cn-clock-foot"><span class="cn-cal-hint">Kies de seconden</span>
         <span class="cn-cal-foot-spacer"></span>
         <button type="button" class="cn-cal-action">Nu</button></div></div></div></div></div>
     
@@ -7491,13 +7498,13 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Openingsuur"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Sluitingsuur</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input    cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
-            <input type="text" class="cn-date-input cn-time-input " value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="18:00" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Sluitingsuur"></div></div></div></div>
 </div>
 </section>
 
@@ -7513,35 +7520,35 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="24/09/2026" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-reminder"><span class="cn-label">Herinnering</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="22/09/2026" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Aangemaakt op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="01/09/2026" placeholder="dd/mm/yyyy" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Verstuurd op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="02/09/2026" placeholder="dd/mm/yyyy" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="16:05" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="16:05" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div></div>
 </div>
 
 <h3>First the day</h3>
@@ -7554,7 +7561,7 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-shell cn-input cn-date-shell--open "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="24/09/2026" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
 <div class="cn-date-pop" role="dialog" aria-label="Afspraak">
 <div class="cn-cal">
 <div class="cn-cal-head"><button type="button" class="cn-cal-nav" aria-label="Vorige maand">◂</button>
@@ -7576,28 +7583,28 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="22/09/2026" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Aangemaakt op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="01/09/2026" placeholder="dd/mm/yyyy" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Verstuurd op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="02/09/2026" placeholder="dd/mm/yyyy" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="16:05" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="16:05" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div></div>
 </div>
 
 <h3>Then the time</h3>
@@ -7610,7 +7617,7 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-shell cn-input cn-date-shell--open "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="28/09/2026" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="09:15" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div>
 <div class="cn-date-pop" role="dialog" aria-label="Afspraak">
 <div class="cn-clock">
 <div class="cn-clock-head"><button type="button" class="cn-clock-part cn-clock-part--active">09</button><span class="cn-clock-colon">:</span><button type="button" class="cn-clock-part ">15</button></div>
@@ -7627,28 +7634,28 @@ Bel een kwartier vooraf.</textarea></label>
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="" placeholder="hh:mm" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
     
 <div class="cn-field cn-date example-measured"><span class="cn-label">Gemeten op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="22/09/2026" placeholder="dd/mm/yyyy" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input--seconds " value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input--seconds cn-time-input--fill" value="14:32:05" placeholder="hh:mm:ss" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"><button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen"><svg class="cn-icon   " data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Aangemaakt op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  "><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="01/09/2026" placeholder="dd/mm/yyyy" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="08:30" placeholder="hh:mm" readonly="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div>
     
 <div class="cn-field cn-date example-locked"><span class="cn-label">Verstuurd op</span>
 <div class="cn-date-anchor">
 <div class="cn-date-shell cn-input  cn-date-shell--disabled"><svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.5" y="3.5" width="11" height="10" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"></rect>
                 <path d="M2.5 6.5h11M5.5 2.2v2.4M10.5 2.2v2.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"></path></svg>
             <input type="text" class="cn-date-input " value="02/09/2026" placeholder="dd/mm/yyyy" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Datum" aria-invalid="false">
-            <input type="text" class="cn-date-input cn-time-input " value="16:05" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div></div>
+            <input type="text" class="cn-date-input cn-time-input cn-time-input--fill" value="16:05" placeholder="hh:mm" disabled="" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Tijd"></div></div></div></div>
 </div>
 </section>
 
@@ -12927,5 +12934,246 @@ Contact tijdens de werken</p>
 </div>
 </section>
 </main>
+<script type="module">
+// The clock of a time field in a page without Blazor: the gallery and the control
+// catalogue as files, and a design mock made from them. The real control is
+// CnTimeField with CnClockPanel; tests/ui/static-clock.test.mjs holds this copy
+// against the markup of the real one.
+
+const RADIUS = 120, OUTER = 96, INNER = 62;
+const HINTS = ['Kies het uur', 'Kies de minuten', 'Kies de seconden'];
+
+const two = number => String(number).padStart(2, '0');
+const text = time => time.map(two).join(':');
+const nine = count => [9, 0, 0].slice(0, count);
+
+// Where a value stands on the face: the degrees from twelve o'clock and the radius of its ring.
+const place = (step, value) =>
+    step > 0 ? [value * 6, OUTER] : [value % 12 * 30, value >= 1 && value <= 12 ? OUTER : INNER];
+
+/** The value under a point of the face, with the point counted from the centre. */
+export function aim(step, x, y) {
+    const angle = (Math.atan2(y, x) * 180 / Math.PI + 450) % 360;
+    if (step > 0) return Math.round(angle / 6) % 60;
+
+    const hour = Math.round(angle / 30) % 12;
+    const isInner = Math.hypot(x, y) < (OUTER + INNER) / 2;
+    return isInner ? hour && hour + 12 : hour || 12;
+}
+
+const head = (time, step) => time
+    .map((part, index) => `<button type="button" class="cn-clock-part${index === step ? ' cn-clock-part--active' : ''}">${two(part)}</button>`)
+    .join('<span class="cn-clock-colon">:</span>');
+
+function face(time, step) {
+    const twelve = Array.from({ length: 12 }, (_, index) => index);
+    const values = step > 0 ? twelve.map(index => index * 5) : [...twelve.map(index => index || 12), ...twelve.map(index => index && index + 12)];
+    const numbers = values.map(value => {
+        const [angle, ring] = place(step, value);
+        const radians = (angle - 90) * Math.PI / 180;
+        const at = share => Number((RADIUS + share * ring).toFixed(2));
+        const kind = (ring === INNER ? ' cn-clock-num--inner' : '') + (value === time[step] ? ' cn-clock-num--sel' : '');
+        const label = step > 0 || ring === INNER ? two(value) : value;
+        return `<span class="cn-clock-num${kind}" style="left:${at(Math.cos(radians))}px; top:${at(Math.sin(radians))}px;">${label}</span>`;
+    });
+    const [angle, ring] = place(step, time[step]);
+    return `<span class="cn-clock-hand" style="width:${ring}px; transform: rotate(${angle - 90}deg);"></span><span class="cn-clock-centre"></span>${numbers.join('')}`;
+}
+
+/** The markup of the clock. The time is a list: hour, minutes and, when the field asks for them, seconds. */
+export const clock = (time, step, action) =>
+    `
+<div class="cn-clock">
+<div class="cn-clock-head">${head(time, step)}</div>
+<div class="cn-clock-dial">${face(time, step)}</div>`
+    + `
+<div class="cn-clock-foot"><span class="cn-cal-hint">${HINTS[step]}</span><span class="cn-cal-foot-spacer"></span>`
+    + `<button type="button" class="cn-cal-action">${action}</button></div></div>`;
+
+/** The cross that empties the field. */
+export const cross = '<button type="button" class="cn-date-clear" title="Wissen" aria-label="Wissen">'
+    + '<svg class="cn-icon" data-icon-role="action" viewBox="0 0 16 16" aria-hidden="true" focusable="false">'
+    + '<path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg></button>';
+
+// Hour, minutes and seconds as far as they are typed. No hour starts with a 3, so 930 is half past nine.
+function split(typed, count) {
+    const digits = typed.replace(/\D/g, '');
+    const hour = digits[0] > '2' ? 1 : 2;
+    return [digits.slice(0, hour), digits.slice(hour, hour + 2), digits.slice(hour + 2, hour + 4)].slice(0, count).filter(Boolean);
+}
+
+/** The typed digits with the separators between them. */
+export const mask = (typed, count) => split(typed, count).join(':');
+
+/** What Enter makes of the typed digits: the rest is zero, and a time that does not exist becomes the nearest that does. */
+export function complete(digits, count) {
+    const typed = split(digits, count);
+    if (!typed.length) return null;
+
+    const [hour, ...rest] = Array.from({ length: count }, (_, index) => Number(typed[index] ?? 0));
+    return [Math.min(hour, 23), ...rest.map(part => Math.min(part, 59))];
+}
+
+const isTime = element => element.matches?.('.cn-time-input, .cn-time-input--seconds');
+const inputOf = field => field.querySelector('.cn-time-input, .cn-time-input--seconds');
+const countOf = input => input.matches('.cn-time-input--seconds') ? 3 : 2;
+// A field with a date in front of the time brings its own calendar, cross and way back.
+const hasDate = field => field.querySelectorAll('.cn-date-input').length > 1;
+const isFixed = input => input.readOnly || input.disabled;
+
+let isMovingFocus = false;
+// What the field said when its clock opened, for Escape.
+const before = new WeakMap();
+
+function open(input) {
+    const field = input.closest('.cn-date');
+    if (isFixed(input) || field.querySelector('.cn-clock')) return;
+
+    before.set(input, input.value);
+    const panel = document.createElement('div');
+    panel.className = 'cn-date-pop';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', input.getAttribute('aria-label') ?? '');
+    panel.innerHTML = clock(complete(input.value, countOf(input)) ?? nine(countOf(input)), 0, hasDate(field) ? '◂ Datum' : 'Nu');
+    field.querySelector('.cn-date-pop')?.remove();
+    field.querySelector('.cn-date-anchor').append(panel);
+    field.querySelector('.cn-date-shell').classList.add('cn-date-shell--open');
+}
+
+function close(field) {
+    field.querySelector('.cn-date-pop')?.remove();
+    field.querySelector('.cn-date-shell').classList.remove('cn-date-shell--open');
+}
+
+function write(input, value) {
+    input.value = value;
+    const field = input.closest('.cn-date');
+    if (hasDate(field)) return;
+
+    const shown = field.querySelector('.cn-date-clear');
+    if (value && !shown) field.querySelector('.cn-date-shell').insertAdjacentHTML('beforeend', cross);
+    if (!value) shown?.remove();
+}
+
+const finish = input => write(input, text(complete(input.value, countOf(input)) ?? []));
+
+function focus(input) {
+    if (document.activeElement === input) return;
+    isMovingFocus = true;
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+    isMovingFocus = false;
+}
+
+function draw(panel, time, step) {
+    panel.querySelector('.cn-clock-head').innerHTML = head(time, step);
+    panel.querySelector('.cn-clock-dial').innerHTML = face(time, step);
+    panel.querySelector('.cn-cal-hint').textContent = HINTS[step];
+}
+
+function read(panel) {
+    const parts = [...panel.querySelectorAll('.cn-clock-part')];
+    return [parts.map(part => Number(part.textContent)), parts.findIndex(part => part.matches('.cn-clock-part--active'))];
+}
+
+// The time follows the pointer; letting go moves on to the next part, and closes the clock after the last one.
+function point(dial, event, isReleased) {
+    const panel = dial.closest('.cn-clock');
+    const [time, step] = read(panel);
+    const box = dial.getBoundingClientRect();
+    time[step] = aim(step, event.clientX - box.left - box.width / 2, event.clientY - box.top - box.height / 2);
+    const isLast = step === time.length - 1;
+    draw(panel, time, isReleased && !isLast ? step + 1 : step);
+
+    const field = dial.closest('.cn-date');
+    write(inputOf(field), text(time));
+    // The click that belongs to this release must still land on the clock, not on what lies below it.
+    if (isReleased && isLast) setTimeout(() => close(field), 120);
+}
+
+function click(event) {
+    const field = event.target.closest('.cn-date');
+    const input = field && inputOf(field);
+    if (!input) return;
+
+    const panel = event.target.closest('.cn-clock');
+    const part = event.target.closest('.cn-clock-part');
+    if (part) {
+        draw(panel, read(panel)[0], [...panel.querySelectorAll('.cn-clock-part')].indexOf(part));
+    } else if (event.target.closest('.cn-cal-action') && !hasDate(field)) {
+        const now = new Date();
+        write(input, text([now.getHours(), now.getMinutes(), now.getSeconds()].slice(0, countOf(input))));
+        close(field);
+    } else if (event.target.closest('.cn-date-clear') && !hasDate(field)) {
+        write(input, '');
+        close(field);
+        focus(input);
+    } else if (event.target.closest('.cn-date-shell') && (event.target === input || !hasDate(field))) {
+        open(input);
+        if (!isFixed(input)) focus(input);
+    } else if (!event.target.closest('.cn-clock-dial')) {
+        return;
+    }
+    // The page around it sees that this click has been answered.
+    event.preventDefault();
+}
+
+function type(input) {
+    const digits = input.value.slice(0, input.selectionStart).replace(/\D/g, '').length;
+    const count = countOf(input);
+    write(input, mask(input.value, count));
+
+    let caret = 0;
+    for (let seen = 0; seen < digits && caret < input.value.length; caret++) seen += /\d/.test(input.value[caret]);
+    input.setSelectionRange(caret, caret);
+
+    // The clock follows once the typed time needs no completing any more.
+    const panel = input.closest('.cn-date').querySelector('.cn-clock');
+    const time = complete(input.value, count) ?? nine(count);
+    const isWhole = text(time) === input.value.padStart(text(time).length, '0');
+    if (panel) draw(panel, isWhole ? time : nine(count), read(panel)[1]);
+}
+
+function press(event) {
+    const field = event.target.closest('.cn-date');
+    if (event.key === 'Enter') finish(event.target);
+    else if (event.key === 'Escape' && field.querySelector('.cn-clock')) write(event.target, before.get(event.target) ?? event.target.value);
+    else return;
+    close(field);
+}
+
+function listen() {
+    const dialOf = event => event.target.closest?.('.cn-clock-dial');
+    document.addEventListener('pointerdown', event => {
+        const dial = event.button === 0 && dialOf(event);
+        if (!dial) return;
+        dial.setPointerCapture(event.pointerId);
+        point(dial, event, false);
+    });
+    document.addEventListener('pointermove', event => { if (dialOf(event)?.hasPointerCapture(event.pointerId)) point(dialOf(event), event, false); });
+    document.addEventListener('pointerup', event => { if (dialOf(event)?.hasPointerCapture(event.pointerId)) point(dialOf(event), event, true); });
+    // On a phone a tap beside the field does not take the caret out of it; leaving the field closes the clock.
+    document.addEventListener('pointerdown', event => {
+        const input = document.activeElement;
+        if (isTime(input) && !input.closest('.cn-date').contains(event.target)) input.blur();
+    });
+    // The caret stays in the field while the clock is used.
+    document.addEventListener('mousedown', event => {
+        const field = event.target.closest('.cn-clock, .cn-date-clear')?.closest('.cn-date');
+        if (field && inputOf(field)) event.preventDefault();
+    });
+    document.addEventListener('click', click, true);
+    document.addEventListener('focusin', event => { if (isTime(event.target) && !isMovingFocus) open(event.target); });
+    document.addEventListener('focusout', event => {
+        if (!isTime(event.target) || isFixed(event.target)) return;
+        finish(event.target);
+        close(event.target.closest('.cn-date'));
+    });
+    document.addEventListener('input', event => { if (isTime(event.target)) type(event.target); });
+    document.addEventListener('keydown', event => { if (isTime(event.target) && !isFixed(event.target)) press(event); });
+}
+
+if (globalThis.document) listen();
+</script>
 </body>
 </html>

@@ -2,8 +2,8 @@
 @implements IDisposable
 
 @* Renders the toast stack. One host per app, in the layout; the position is
-   a parameter because a fixed corner will always collide with something —
-   in WAM it was the running timer.
+   a parameter because a fixed corner will always collide with something,
+   such as a running timer.
 
    The stack grows away from its corner and the newest toast is nearest it,
    so a burst never asks you to start reading at the far end. Beyond

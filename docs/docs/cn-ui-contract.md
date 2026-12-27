@@ -1,11 +1,11 @@
-# Shared Cn controls and HCMT adoption
+# Shared Cn controls
 
 ## Ownership
 
 CretNet.Platform.Blazor.Ui owns all reusable controls, their English/Dutch
 resources and generic interaction. Hosts own business resources, routes,
 API transports, profile persistence and domain-specific composition.
-The controls do not reference HCMT, WAM or FluentUI. Resource-backed defaults
+The controls reference neither a host nor FluentUI. Resource-backed defaults
 can be overridden by explicitly supplied host labels. New resource keys need
 both translations and a strongly typed CnLabels accessor.
 
@@ -96,7 +96,7 @@ from the number to the unit. Classes: `.cn-quantity`, `.cn-quantity-frame`
 
 ## Lifted behavior
 
-The remaining HCMT controls now live here: `CnCard`, `CnCheckbox`, `CnFlowRail`,
+These controls started in a host and live here now: `CnCard`, `CnCheckbox`, `CnFlowRail`,
 `CnMessageBar`, `CnPercentField`, `CnRichTextBox`, `CnStat` and `CnStatStrip`,
 with their enums, models, drag ordering helper and `CnRichTextEditor` engine.
 `CnDataGrid.RowDetail` and `RowExpanded` provide optional detail rows while
@@ -108,12 +108,12 @@ and change notifications. Derive a scoped host provider and implement
 Register that same instance as `ICnAvatarSource`. URLs/data URLs and missing photos
 are supported; failed transports can retry. `CnAvatar` ignores stale lookups after
 a photo update or party change. `CnAvatarImage.ReadPngAsync` also owns configurable browser-side PNG resizing
-and bounded reading (defaults: 256px, 512 KiB). HCMT supplies its existing photo API; a WAM
-provider can later resolve Microsoft 365 photos without changing the control.
+and bounded reading (defaults: 256px, 512 KiB). One host can supply
+its own photo API and another can resolve Microsoft 365 photos, without changing the control.
 
 Date/time mask, completion, keyboard navigation and popup placement continue to
-come from the existing `CnDateField`/`CnTimeField` family. HCMT adapts `DateOnly?`
-at its form boundary. Calendar chrome now uses the library resources.
+come from the existing `CnDateField`/`CnTimeField` family. A host that binds `DateOnly?`
+adapts it at its form boundary. Calendar chrome now uses the library resources.
 
 ## Browser sample
 
@@ -283,8 +283,8 @@ counts the hits; `CnGridPage.Matches(search, texts…)` is a case-insensitive
 contains over any of the texts. Call `ReloadAsync()` after the host's list
 changes.
 
-HCMT catalogue styles (`cn-prod`, `cn-pp`, `cn-onb`, `cn-cmp`, `cn-refresh`) moved to
-HCMT's `catalog.css`; the generic `.cn-num` stays here.
+The catalogue styles of one host (`cn-prod`, `cn-pp`, `cn-onb`, `cn-cmp`, `cn-refresh`)
+moved to that host; the generic `.cn-num` stays here.
 
 ### Timeline lanes, segments and groups
 
@@ -309,7 +309,7 @@ axis. Gridlines follow `--cn-gantt-months`. The label column is sticky;
 `--cn-gantt-bg` matches a non-card surface. Hover transitions honour reduced motion.
 `ShowValue="false"` drops both figure columns (`.cn-gantt--novalue`).
 
-### Timeline scrolling through time (HCMT M-064)
+### Timeline scrolling through time
 
 `Scrollable` (default false, which renders exactly the classic timeline) wraps the grid
 in `.cn-gantt-frame` with a `CnTimelineNavigator` (`.cn-gantt-tools`: the months in
@@ -400,7 +400,7 @@ scoped to the sample circuit. It supplements consumer component and browser test
 Static styles use `MapStaticAssets` and fingerprinted `Assets` paths so a rebuild
 and reload selects the updated CSS.
 
-## Feature validation during adoption
+## Feature validation
 
 Temporarily, automatic CI/release runs on main pushes only. Feature commits do
 not consume Actions minutes or publish prereleases. Use workflow_dispatch on the
@@ -410,76 +410,3 @@ filters can be restored when the owner ends this temporary period. Local builds
 and tests remain required. Push filters take effect on the pushed branch. GitHub
 requires the workflow_dispatch declaration on the default branch before offering
 manual runs; until then run the same build/test commands locally.
-
-## Local verification before publishing
-
-The HCMT adoption branch uses the modified sources. Its 0.9.0 NuGet pins are the
-last published baseline, not a claim that 0.9.0 includes this work. Source builds
-must pass now; HCMT's final NuGet gate and pin update follow the owner-approved
-semantic-release publication. Do not merge the consumer before that gate.
-
-## Delivery checklist (HCMT S-076, 2026-09-05)
-
-- [x] Remaining generic controls and rich-text editor live in the RCL.
-- [x] Grid details preserve serialized stocktake interaction.
-- [x] Numeric policies distinguish empty/zero and ambiguous separators.
-- [x] All owned labels use resources, including calendar, picker and notifications.
-- [x] Shared photo caching supports host transports and refresh after upload.
-- [x] Automated tests pass; HCMT source adoption and browser interactions verified.
-- [ ] Published package adoption verified before HCMT merge (owner release).
-
-## Verification recorded 2026-09-05
-
-Release solution build passed (existing legacy/Sharepoint/playground warnings;
-no warnings in the changed Cn library). 68 existing tests, 53 component tests and
-four browser-helper tests passed. Run the last group with
-`node --test tests/ui/*.test.mjs`; both manual feature validation and main release
-CI include it. Browser checks cover nullable values/precision, resources, editor,
-dialogs, grid details and HCMT date/time integration. The consumer's S-076 records
-the exact scope and the pending published-package gate.
-
-## Verification recorded 2026-09-08
-
-All 53 component tests passed. The running sample verified notification read and
-archive actions, filtering, confirmation accept/cancel and toasts, enum selection,
-Dutch/English resources and dark theme. Notification rows now explicitly use
-border-box sizing and a shrinkable text column: in a host without a global sizing
-reset, the panel's 420px client width previously had a 450px scroll width; both
-measure 420px after the correction. This layout check requires a browser and is
-not represented as a component-test CSS assertion.
-
-HCMT's initial browser/integration attempt was blocked by Docker startup. After
-the owner restarted Docker, all 184 integration tests passed without skips.
-The secure Aspire app then verified enum persistence, confirmation cancellation,
-notification API read/archive/navigation, responsive layout, breadcrumbs and
-invoice/project picker interactions using disposable HCMT fixtures. The source
-build passed without warnings; 1,961 unit and 273 component tests passed.
-
-Two shared defects found during that browser run were corrected:
-
-- CnPicker cancels consumed native key defaults synchronously at its input.
-  Blazor still handles selection, but Enter in an open popup cannot implicitly
-  submit the enclosing form. Ordinary typing, Tab and closed-popup Enter retain
-  their defaults. Connect/disconnect owns the listener lifetime. A browser check
-  proved an unrelated unsaved field remained unpersisted after keyboard selection.
-- Resource-backed parameter defaults resolve from the current UI culture on
-  access instead of at construction. Pure fallback getters preserve explicit
-  host values, including empty strings, and the public string parameter API.
-  Their narrow BL0007 suppressions document why the getters intentionally are
-  not auto-properties. Hosts must still cause a render when culture changes;
-  the library does not subscribe to application-specific language services.
-
-Both regressions failed before their corrections. Final shared verification:
-55 component tests and seven Node browser-helper tests passed. Reopening the
-HCMT notification panel after English/Dutch switches refreshed all owned labels;
-dark presentation was visually checked. HCMT S-076 records the precise browser
-scope, remaining host-child label refresh issue and pending published-package gate.
-
-## Standalone title verification (2026-09-09)
-
-All 55 component tests and HCMT's 11 focused inbox/title tests passed. HCMT's
-Debug and Release frontend source builds passed without warnings or errors.
-The running inbox measured a 16 px gap from the standalone heading to its search
-field. This is browser layout evidence; no component-test CSS string assertion
-is used as a substitute. The change is local on `codex/page-title-spacing` and
-has not been published as a package.

@@ -99,8 +99,7 @@ public partial class CnpEntityPicker<TEntity, TItem, TId>
     /// Resolved by hand instead of <c>[Inject]</c>: Blazor's property
     /// injection throws for an unregistered service regardless of the
     /// property's nullability, which would force every consumer to
-    /// register a definition it may not have (WAM dropped its list
-    /// definitions in the Cn migration, M-017).
+    /// register a definition it may not have.
     /// </remarks>
     private IEntityDefinition<TEntity, TId>? EntityDefinition { get; set; }
 

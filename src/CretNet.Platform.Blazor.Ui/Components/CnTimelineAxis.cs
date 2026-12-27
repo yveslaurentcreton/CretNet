@@ -1,7 +1,7 @@
 namespace CretNet.Platform.Blazor.Ui.Components;
 
 /// <summary>
-/// The extent of a scrollable <see cref="CnTimeline"/> (HCMT M-064): back
+/// The extent of a scrollable <see cref="CnTimeline"/>: back
 /// to the first date there is, forward to a year past today or past the last
 /// date, whichever is later. Hosts pass the dates that matter to them (the
 /// first price, the first period, a purchase); open ends are left out and

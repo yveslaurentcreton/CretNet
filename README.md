@@ -38,12 +38,6 @@ Highlights:
 | **CretNet.Platform.Storage** | [![NuGet](https://img.shields.io/nuget/v/CretNet.Platform.Storage.svg?logo=nuget)](https://www.nuget.org/packages/CretNet.Platform.Storage) | Storage abstraction (`IStorageService`). |
 | **CretNet.Platform.Storage.Sharepoint** | [![NuGet](https://img.shields.io/nuget/v/CretNet.Platform.Storage.Sharepoint.svg?logo=nuget)](https://www.nuget.org/packages/CretNet.Platform.Storage.Sharepoint) | SharePoint implementation/services & DI. |
 
-## Showcase application
-
-Applications that showcases the CretNet Platform:
-
-- [CretCollect](https://github.com/yveslaurentcreton/CretCollect)
-
 ## Contributing
 
 Contributions are welcome. We follow GitHub Flow with semantic releases:

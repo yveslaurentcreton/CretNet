@@ -8,14 +8,13 @@ public static class ServiceCollectionExtensions
     /// Registers the services behind the Cn component set.
     /// </summary>
     /// <remarks>
-    /// The set is lifted from HCMT one component at a time (WAM ADR-007);
-    /// registrations appear here as the components that need them arrive
+    /// Registrations appear here as the components that need them arrive
     /// (theme service, dialog service, …). The call site is stable from day
     /// one so consumers wire it once and never chase this signature.
     /// </remarks>
     /// <param name="accent">
     /// This host's accent, used until the user picks one. Omit it and every
-    /// first visit opens in HCMT's brand green, which is only right for HCMT.
+    /// first visit opens in <see cref="Theme.CnThemeService.DefaultAccent"/>.
     /// </param>
     public static IServiceCollection AddCretNetBlazorUi(this IServiceCollection services, string? accent = null)
     {

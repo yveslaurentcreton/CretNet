@@ -1,8 +1,8 @@
 @implements IDisposable
 
-@* Lifted from HCMT.WasmApp/Ui (S-265): the avatar circle — photo when the
+@* The avatar circle — photo when the
    party has one, initials otherwise. One component so the whole app swaps
-   to photos at once. The host coupling (HCMT's AvatarService) is cut into
+   to photos at once. The host's photo service sits behind
    the optional ICnAvatarSource; without a registration every avatar
    renders initials. *@
 

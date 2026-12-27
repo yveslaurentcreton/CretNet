@@ -1,16 +1,14 @@
 # Migrating a legacy `WithFetchPagedAction` screen to BackedBy
 
 Side-by-side guide for converting an existing legacy server-paged
-screen onto query-first. WAM's My Tasks (`/mytasks`) is the
-reference: see commits `feat(M-009/S-076): pilot My Tasks on
-query-first architecture` and the follow-up fixes for the full
-diff.
+screen onto query-first. The example is the My Tasks page
+(`/mytasks`) of the [Quickstart](query-first-quickstart.md).
 
 ## Before — legacy
 
 ```csharp
-// WAM.Wasm/Tasks/Services/TaskDefinition.cs
-public class TaskDefinition : EntityDefinition<WamTask, Guid>
+// Sample.Wasm/Tasks/Services/TaskDefinition.cs
+public class TaskDefinition : EntityDefinition<TaskItem, Guid>
 {
     public TaskDefinition() => Entity()
         .WithDataGrid<TaskDataGrid>()
@@ -38,7 +36,7 @@ until they migrate too). The two definitions use different `TEntity`
 types so DI doesn't conflict.
 
 ```csharp
-// WAM.Wasm/Tasks/Services/MyTasksDefinition.cs
+// Sample.Wasm/Tasks/Services/MyTasksDefinition.cs
 public class MyTasksDefinition : EntityDefinition<MyTaskItem, Guid>
 {
     public MyTasksDefinition() => Entity()
@@ -199,7 +197,7 @@ grid did.
 
 ## Gotchas
 
-- **TEntity vs TRow**. The legacy `WamTask` has client-computed
+- **TEntity vs TRow**. The legacy `TaskItem` has client-computed
   properties (`IsTimerActive`, `DisplayDuration`) that depend on
   related TimeEntries. The BackedBy row should compute these
   server-side and ship them as plain fields — single source of
@@ -209,7 +207,7 @@ grid did.
 - **CRUD actions on the new definition.** `EntityDefinition.WithNavigationAction<TAction>(...)`
   wants `TAction : ICnpEntityAction<TRow?>`. If your existing
   navigation/edit/etc. actions return the legacy entity type, you
-  need parallel actions for the new row type — see WAM's
+  need parallel actions for the new row type, such as
   `NavigateToMyTaskAction`. Add / Edit / Remove dialogs are the same
   story; defer them to a follow-up if your pilot doesn't need them.
 - **`PropertyColumn` with a localizer-lookup expression won't
@@ -217,7 +215,7 @@ grid did.
   explicit `SortBy="@(GridSort<TRow>.ByAscending(x => x.Field))"`.
 - **`CustomFilterFunc` is mutually exclusive with BackedBy.** If
   you set both, `Init()` throws — fail-fast on misuse.
-- **The submodule (CretNet) and the consumer repo (WAM) move
+- **CretNet as a submodule and the repository that uses it move
   together.** Make CretNet changes on a branch, bump the submodule
   pointer in the consumer commit. Push the CretNet branch before
   CI / fresh clones see the consumer commit.

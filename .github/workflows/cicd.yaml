@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-  # Temporary during HCMT adoption: feature validation is explicitly requested.
+  # Temporary: feature validation is explicitly requested.
   workflow_dispatch:
 
 concurrency:

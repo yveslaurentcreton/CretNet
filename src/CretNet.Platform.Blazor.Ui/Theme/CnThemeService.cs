@@ -12,16 +12,14 @@ public enum CnThemeMode
 /// <summary>
 /// Per-user theme (light/dark/system) and accent colour for the Cn design
 /// system. Values persist in localStorage; nothing is hardcoded — the accent
-/// drives the --cn-accent custom properties at runtime. Lifted from
-/// HCMT.WasmApp/Ui/Theme (S-083) verbatim; the host serves the companion
+/// drives the --cn-accent custom properties at runtime. The host serves the companion
 /// cn-theme.js (a static web asset of this package) and calls
 /// <see cref="InitializeAsync"/> once at boot.
 /// </summary>
 public class CnThemeService
 {
     /// <summary>
-    /// The accent a host gets when it does not name one. HCMT's brand green,
-    /// because that is where this component came from — every other host is
+    /// The accent a host gets when it does not name one. Every host is
     /// expected to say what its own accent is.
     /// </summary>
     public const string DefaultAccent = "#17af3d";

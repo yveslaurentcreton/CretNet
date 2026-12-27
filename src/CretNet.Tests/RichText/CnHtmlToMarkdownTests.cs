@@ -185,9 +185,9 @@ public class CnHtmlToMarkdownTests
     public void Links_KeepSafeSchemesOnly()
     {
         var result = CnHtmlToMarkdown.Convert(
-            "<p><a href=\"https://gyves.be/a b\">site</a>, <a href=\"mailto:info@gyves.be\">mail</a>, " +
+            "<p><a href=\"https://example.com/a b\">site</a>, <a href=\"mailto:info@example.com\">mail</a>, " +
             "<a href=\"javascript:alert(1)\">kwaad</a>, <a href=\"#anker\">anker</a>, <a href=\"/pad\">relatief</a></p>");
-        result.Markdown.ShouldBe("[site](https://gyves.be/a%20b), [mail](mailto:info@gyves.be), kwaad, anker, relatief");
+        result.Markdown.ShouldBe("[site](https://example.com/a%20b), [mail](mailto:info@example.com), kwaad, anker, relatief");
         result.Dropped.ShouldBe([CnDroppedFormatting.UnsupportedLink]);
     }
 
@@ -255,7 +255,7 @@ public class CnHtmlToMarkdownTests
     [Fact]
     public void RenderedMarkdown_ConvertsBackToTheSameMarkdown()
     {
-        const string markdown = "**Situatie**\n\n## Wat we voorstellen\n\n- Firewall\n  - kantoor\n  - gasten\n- [Access points]{.accent}\n\n1. Een\n2. Twee *schuin*\n\n| Fase | Wanneer |\n| --- | --- |\n| Netwerk | week 44 |\n\nMeer: [gyves.be](https://gyves.be)";
+        const string markdown = "**Situatie**\n\n## Wat we voorstellen\n\n- Firewall\n  - kantoor\n  - gasten\n- [Access points]{.accent}\n\n1. Een\n2. Twee *schuin*\n\n| Fase | Wanneer |\n| --- | --- |\n| Netwerk | week 44 |\n\nMeer: [example.com](https://example.com)";
         var html = CnMarkdown.ToSafeHtml(markdown).Replace("class=\"cn-md-c-accent\"", "style=\"color:#128a30\"");
         Markdown(html).ShouldBe(markdown);
     }

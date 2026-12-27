@@ -20,7 +20,7 @@
 
     /* CretNet's durable notification inbox still consumes the original
        semantic token names. Keep those names as aliases instead of giving
-       the component a second theme: var() resolves the active HCMT light or
+       the component a second theme: var() resolves the active light or
        dark values at use time. */
     --cn-surface: var(--cn-card);
     --cn-surface-muted: var(--cn-ground);
@@ -302,7 +302,7 @@
 
 .cn-gantt-name.cn-gantt--muted { color: var(--cn-text-2); font-style: italic; }
 
-/* ---- Lanes, segments, groups and clickable rows (HCMT S-323) ----
+/* ---- Lanes, segments, groups and clickable rows ----
    Rows using any of these are a subgrid .cn-gantt-row, so the whole line
    hovers and selects as one. Plain rows keep their flat cells above. */
 .cn-gantt > .cn-gantt-row {
@@ -492,7 +492,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 /* No figures at all (ShowValue = false): label and track only. */
 .cn-gantt--novalue { grid-template-columns: 190px minmax(200px, 1fr); }
 
-/* ---- Scrolling through time (HCMT M-064) ----
+/* ---- Scrolling through time ----
    Every month gets the same width: the visible track (the scroller's width
    minus the fixed columns) divided by --cn-gantt-visible. The track column
    is that times --cn-gantt-months, so only the track scrolls; the name
@@ -5089,7 +5089,7 @@ tr:hover .cn-task-more,
 }
 
 /* ---------- CnViewSwitch ----------
-   Segmented view switch (lifted 1:1 from HCMT's timesheet tsw-views): a
+   Segmented view switch: a
    calm framed row of tabs, the active one tinted with the accent. */
 
 .cn-view-switch {

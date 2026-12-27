@@ -17,7 +17,7 @@ public sealed class CnNotificationState : IDisposable
     /// <param name="client">
     /// Optional on purpose. A shell that renders the bell before its host has
     /// a transport should show an empty inbox, not take the render tree with
-    /// it — which is exactly what happened in WAM (BUG-014) when the state
+    /// it, as happened in a host when the state
     /// could not be constructed at first paint.
     /// </param>
     public CnNotificationState(ICnNotificationClient? client = null) => _client = client;

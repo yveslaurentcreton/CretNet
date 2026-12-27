@@ -21,7 +21,7 @@ namespace CretNet.Platform.Blazor.Ui.Components;
 /// The bars themselves are placed by real dates.
 /// </para>
 /// <para>
-/// <see cref="Scrollable"/> (HCMT M-064) gives every month the same pixel
+/// <see cref="Scrollable"/> gives every month the same pixel
 /// width — the visible track divided by <see cref="VisibleMonths"/> — and
 /// lets the track scroll under a sticky name column and sticky figure
 /// columns. The axis then runs from the first of <see cref="From"/>'s month

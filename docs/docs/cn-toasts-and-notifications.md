@@ -39,8 +39,8 @@ Toasts.Show(CnToastSeverity.Information, "Task deleted", null,
 ```
 
 **Position is a parameter for a reason.** A fixed corner will eventually sit
-on top of something that matters — in WAM the top-right default landed
-squarely on the running timer, the bell and the avatar. Six anchors are
+on top of something that matters: in one host the top-right default landed
+squarely on a running timer, the bell and the avatar. Six anchors are
 available; bottom-right is the default because it stays clear of a topbar and
 sits near where the pointer already is after a save.
 
@@ -63,7 +63,7 @@ The colour lives in a 3px rail and the icon, never the whole card. A saved
 record and a failed import must not shout equally loudly.
 
 Information deliberately carries no hue. Every blue is somebody's brand
-accent — WAM's is `#3159a7` — and an informational toast that looks like a
+accent, and an informational toast that looks like a
 success is worse than one that looks quiet.
 
 | Severity | Token |

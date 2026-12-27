@@ -47,7 +47,7 @@ Stick with the legacy `WithFetchPagedAction` when:
 Worth knowing about so you don't propose them later:
 
 - **Lambdas client-side (status quo)**. Silent bypass in server-paged
-  mode. The bug class behind WAM's BUG-001.
+  mode: a filter that looks right and does nothing.
 - **OData / `Expression<Func<T, bool>>` over the wire**. Looks great
   in demos. In production it ships every database column as part of
   the public API, lets clients write unindexed scans, and makes
@@ -65,10 +65,10 @@ all of these.
 ## Anatomy of a BackedBy screen
 
 End-to-end shape (see [Quickstart](query-first-quickstart.md) for a
-working walkthrough; see WAM's `MyTasksQuery` for a live reference):
+working walkthrough):
 
 ```
-WAM.Application
+Sample.Application
   ├─ Tasks/Queries/MyTasksQuery.cs           ← record IPagedQuery<MyTaskRow>, IRequest<...>
   ├─ Tasks/Rows/MyTaskRow.cs                 ← projection record
   ├─ Tasks/Specifications/MyTasksSpecification.cs  ← Ardalis spec, composed
@@ -76,14 +76,14 @@ WAM.Application
   ├─ Tasks/Sorting/MyTasksSorting.cs         ← allow-list of sortable fields
   └─ Tasks/Handlers/MyTasksQueryHandler.cs   ← MediatR handler
 
-WAM.WebApi
+Sample.WebApi
   ├─ Tasks/Endpoints/MyTasks.cs              ← FastEndpoints endpoint, GET /me/tasks
   ├─ Tasks/Endpoints/MyTasks.Request.cs      ← wire DTO
   ├─ Tasks/Endpoints/MyTasks.Response.cs     ← wire DTO
   ├─ Tasks/Dtos/MyTaskRowDto.cs              ← row DTO
   └─ Tasks/Mappings/TaskMapper.cs            ← Mapperly: request→query, paged→response
 
-WAM.Wasm
+Sample.Wasm
   ├─ Tasks/Models/MyTaskItem.cs              ← WASM-side row (IIdentity<TId>)
   ├─ Tasks/Queries/MyTasksQuery.cs           ← WASM-side query record (mirrors server)
   ├─ Tasks/State/Actions/FetchMyTasks.cs     ← Fluxor action, HTTP call

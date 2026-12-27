@@ -90,7 +90,7 @@
         <p class="demo-api">Value · Label · Placeholder · ReadOnly · Disabled · Subtle — TextArea: Rows</p>
         <div class="demo-fields">
             <CnTextField Label="Naam" Placeholder="Naam…" @bind-Value="_text" />
-            <CnTextField Label="Alleen-lezen" Value="HC Partners" ReadOnly />
+            <CnTextField Label="Alleen-lezen" Value="Contoso" ReadOnly />
             <CnTextField Label="Disabled" Value="—" Disabled />
             <CnTextArea Label="Notitie" Rows="3" @bind-Value="_note" />
         </div>
@@ -271,7 +271,7 @@
             <CnBadge>Concept</CnBadge>
             <CnBadge Accent>A-001</CnBadge>
             <CnAvatar Name="Ada Lovelace" />
-            <CnAvatar Name="HC Partners" Size="40" />
+            <CnAvatar Name="Contoso" Size="40" />
         </div>
     </section>
 
@@ -577,7 +577,7 @@
         "|---|---|",
         "| Netwerk | week 44 |",
         "",
-        "Meer uitleg: [gyves.be](https://gyves.be) · <b>HTML blijft tekst</b>");
+        "Meer uitleg: [example.com](https://example.com) · <b>HTML blijft tekst</b>");
     private string? _comment = "Firewall besteld, levering *vrijdag*. Nog te doen:\n- VLAN voor de plotters\n- [wachtwoord gastennetwerk doorgeven]{.oranje}";
     private SampleStatus _status = SampleStatus.Sent;
     private SampleView _view = SampleView.Week;
@@ -591,7 +591,7 @@
         Task.FromResult<IReadOnlyList<CnPickerItem>>(string.IsNullOrEmpty(search) || "CretNet".Contains(search, StringComparison.OrdinalIgnoreCase)
             ? [new CnPickerItem(ItemId, "CretNet")] : []);
     private static Task<CnGridPage<string>> GridItems(CnGridRequest request) =>
-        Task.FromResult(new CnGridPage<string>(["CretNet", "HCMT", "WAM"], 3));
+        Task.FromResult(new CnGridPage<string>(["Contoso", "Fabrikam", "Northwind Traders"], 3));
 
     private static Task SlowSave() => Task.Delay(1200);
 

@@ -1,3 +1,10 @@
+## [0.18.1](https://github.com/yveslaurentcreton/CretNet/compare/v0.18.0...v0.18.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ui:** let the clock pick what the pointer shows, also in the static pages ([#25](https://github.com/yveslaurentcreton/CretNet/issues/25)) ([647cf47](https://github.com/yveslaurentcreton/CretNet/commit/647cf4788525e51621331f7953860c7b8faba3ea))
+
 # [0.18.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.17.2...v0.18.0) (2026-12-27)
 
 

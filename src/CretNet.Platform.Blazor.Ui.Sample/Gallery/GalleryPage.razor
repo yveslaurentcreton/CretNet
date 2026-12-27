@@ -1,24 +1,25 @@
-@* Every control of the library: what it is for, an example to try, what it
-   can do and its options. Whoever adds or changes a control updates its
-   example in the same change; docs/gallery.html and docs/control-catalogue.html
-   are made from this page. *@
+@* The gallery: an overview to choose from, and for every control of the library
+   a page with an example, what it can do and its options. The address names the
+   page, as in #cndatagrid, and gallery.js turns to it. Whoever adds or changes a
+   control updates its example in the same change; docs/gallery.html and
+   docs/control-catalogue.html are made from it. *@
 
 <div class="gallery">
     <header class="gallery-head">
-        <h1>CretNet · Cn</h1>
+        <a class="gallery-brand" href="#">CretNet · Cn</a>
         <input type="search" class="cn-input gallery-search" data-search placeholder="Zoeken · Search" aria-label="Zoeken · Search" />
         <div class="cn-view-switch" role="group" aria-label="Taal · Language">
             <button type="button" class="cn-view-switch__option cn-view-switch__option--active" data-language="nl">NL</button>
             <button type="button" class="cn-view-switch__option" data-language="en">EN</button>
         </div>
-        <div class="cn-view-switch" role="group" aria-label="Thema · Theme">
+        <div class="cn-view-switch gallery-themes" role="group" aria-label="Thema · Theme">
             <button type="button" class="cn-view-switch__option cn-view-switch__option--active" data-theme="system"><GalleryWords Text="@(new("Systeem", "System"))" /></button>
             <button type="button" class="cn-view-switch__option" data-theme="light"><GalleryWords Text="@(new("Licht", "Light"))" /></button>
             <button type="button" class="cn-view-switch__option" data-theme="dark"><GalleryWords Text="@(new("Donker", "Dark"))" /></button>
         </div>
     </header>
 
-    <nav class="gallery-nav" aria-label="Controls">
+    <nav class="gallery-nav" aria-label="Onderdelen · Controls">
         @foreach (var group in GalleryCatalogue.Groups)
         {
             <div class="gallery-nav-group">
@@ -32,26 +33,18 @@
     </nav>
 
     <main class="gallery-main">
-        <p class="gallery-intro">
-            <GalleryWords Text="Introduction" />
-        </p>
-        @foreach (var group in GalleryCatalogue.Groups)
+        <GalleryOverview />
+        @foreach (var entry in IsLive ? GalleryCatalogue.Entries.Where(entry => entry == Entry) : GalleryCatalogue.Entries)
         {
-            <h2 id="@group.Id" class="gallery-group"><GalleryWords Text="group.Title" /></h2>
-            @foreach (var entry in group.Entries)
-            {
-                <GallerySection @key="entry.Id" Entry="entry" />
-            }
+            <GallerySection @key="entry.Id" Entry="entry" IsLive="IsLive" />
         }
-        <details id="every-input" class="gallery-options gallery-options--shared">
-            <summary><GalleryWords Text="@(new("Opties van elk invoerveld", "Options of every input"))" /></summary>
-            <GalleryOptionTable Options="GalleryOptions.OfEveryInput" />
-        </details>
     </main>
 </div>
 
 @code {
-    private static readonly GalleryText Introduction = new(
-        "Alles wat in de bibliotheek zit. Klik in een voorbeeld of op een functie eronder om te zien wat er gebeurt.",
-        "Everything in the library. Click in an example, or on a feature below it, to see what happens.");
+    /// <summary>The running gallery draws only the page that is open. The static file holds them all.</summary>
+    [Parameter] public bool IsLive { get; set; }
+
+    /// <summary>The control whose page is open in the running gallery; the overview when there is none.</summary>
+    [Parameter] public GalleryEntry? Entry { get; set; }
 }

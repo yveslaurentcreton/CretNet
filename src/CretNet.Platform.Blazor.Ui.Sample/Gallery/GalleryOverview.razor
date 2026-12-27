@@ -1,0 +1,31 @@
+<section id="overview" class="gallery-overview">
+    <h1><GalleryWords Text="@(new("Onderdelen", "Controls"))" /></h1>
+    <p class="gallery-intro"><GalleryWords Text="Introduction" /></p>
+    @foreach (var group in GalleryCatalogue.Groups)
+    {
+        <h2 id="@group.Id"><GalleryWords Text="group.Title" /></h2>
+        <ul class="gallery-cards">
+            @foreach (var entry in group.Entries)
+            {
+                <li data-card="@entry.Id" data-words="@WordsOf(entry)">
+                    <a href="#@entry.Id"><GalleryWords Text="entry.Title" /></a>
+                    <p><GalleryWords Text="entry.Purpose" /></p>
+                </li>
+            }
+        </ul>
+    }
+    <p class="gallery-nothing" hidden><GalleryWords Text="@(new("Niets gevonden. Probeer een ander woord.", "Nothing found. Try another word."))" /></p>
+</section>
+
+@code {
+    private static readonly GalleryText Introduction = new(
+        "Alles wat in de bibliotheek zit. Kies een onderdeel om te zien hoe het werkt.",
+        "Everything in the library. Choose a control to see how it works.");
+
+    /// <summary>What the search looks through: the names and every explanation, in both languages.</summary>
+    private static string WordsOf(GalleryEntry entry) => string.Join(' ', entry.Features
+        .SelectMany(feature => new[] { feature.Title, feature.Explanation })
+        .Prepend(entry.Purpose).Prepend(entry.Title)
+        .SelectMany(text => new[] { text.Dutch, text.English })
+        .Prepend(entry.Names)).ToLowerInvariant();
+}

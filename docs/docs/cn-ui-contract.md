@@ -384,20 +384,21 @@ whose host allocated a fixed/grid width.
 
 ### The gallery
 
-The gallery explains every control, in Dutch and in English: what it is for, an
-example, what it can do and its options. It exists twice.
+The gallery explains every control, in Dutch and in English. An overview leads to a
+page for each of them, with its own address: what it is for, an example, what it can
+do and its options. A click on a line of what it can do shows it in the example. The
+gallery exists twice.
 
-- With live controls, on <https://yveslaurentcreton.github.io/CretNet/>. It is the
-  sample project in Blazor WebAssembly: static files, no server. The workflow
-  *Gallery online* renews it for every change on `main`. The controls speak Dutch
-  and write numbers and dates as in Belgium; add `?culture=en-GB` to the address
-  for another culture.
+- With live controls, on <https://yveslaurentcreton.github.io/CretNet/>. A click on
+  such a line does the steps to the real control. It is the sample project in Blazor
+  WebAssembly: static files, no server. The workflow *Gallery online* renews it for
+  every change on `main`. The controls speak Dutch and write numbers and dates as in
+  Belgium; add `?culture=en-GB` to the address for another culture.
 - As one HTML file without Blazor,
   [`docs/gallery.html`](https://github.com/yveslaurentcreton/CretNet/blob/main/docs/gallery.html).
-  A click on a feature, or on the same part of the example, shows what happens.
-  That state is the real control after the real steps, stored when the page was
-  made. Only the clock of a time field really works there: nobody can store every
-  time a person may point out.
+  It shows the real control after the same steps, stored when the file was made. Only
+  the clock of a time field really works there: nobody can store every time a person
+  may point out.
 
 On your own machine, with the changes you are making:
 
@@ -430,8 +431,9 @@ Whoever adds or changes a control updates its entry in the same change:
 1. The example and its explanation stand together in
    `src/CretNet.Platform.Blazor.Ui.Sample/Examples/<Name>Example.razor` and its
    code-behind file. A new entry is listed in its group under `Gallery/Groups`.
-2. A feature that shows after an action has `Steps`. `ForMocks` puts an open menu,
-   dialog or panel in the static catalogue too.
+2. A feature that shows after an action has `Steps`. Both galleries follow them, so
+   try the line in the running one. `ForMocks` puts an open menu, dialog or panel in
+   the static catalogue too.
 3. Every option has a documentation comment.
 4. A change to the clock goes into `wwwroot/static-clock.js` of the sample as well,
    the copy in script for both pages. `tests/ui/static-clock.test.mjs` compares it

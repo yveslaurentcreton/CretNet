@@ -8,7 +8,17 @@ public sealed class SampleNotifications : ICnNotificationClient
 {
     private const int PageSize = 5;
 
-    private readonly List<CnNotificationItem> _items =
+    private List<CnNotificationItem> _items = Start();
+
+    private bool _failNext;
+
+    /// <summary>The moment the sample counts from, so "3 hours ago" stays the same.</summary>
+    public static DateTimeOffset Now { get; } = new(2026, 9, 24, 10, 0, 0, TimeSpan.Zero);
+
+    /// <summary>Brings back the messages as they were, for a new example.</summary>
+    public void StartAgain() => _items = Start();
+
+    private static List<CnNotificationItem> Start() =>
     [
         Item(1, "Bank", CnNotificationSeverity.Error, "Betaling niet gekoppeld", "Fabrikam betaalde € 484,00 zonder mededeling.",
             Now.AddMinutes(-40), requiresAction: true),
@@ -20,11 +30,6 @@ public sealed class SampleNotifications : ICnNotificationClient
         Item(6, "Bank", CnNotificationSeverity.Success, "Betaling ontvangen", "Adventure Works betaalde factuur 2026-009.", Now.AddDays(-6), isRead: true),
         Item(7, "Systeem", CnNotificationSeverity.Information, "Nieuwe versie", "De app is bijgewerkt.", Now.AddDays(-9), isRead: true),
     ];
-
-    private bool _failNext;
-
-    /// <summary>The moment the sample counts from, so "3 hours ago" stays the same.</summary>
-    public static DateTimeOffset Now { get; } = new(2026, 9, 24, 10, 0, 0, TimeSpan.Zero);
 
     /// <summary>Makes the next page fail once, for showing what the inbox does then.</summary>
     public void FailNext() => _failNext = true;

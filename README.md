@@ -40,7 +40,7 @@ Highlights:
 
 ## See the controls
 
-The [gallery](https://yveslaurentcreton.github.io/CretNet/) explains every `Cn` control of CretNet.Platform.Blazor.Ui, in Dutch and English: what it can do, with a live example, and all its options. It runs in the browser, in Blazor WebAssembly. On your own machine:
+The [gallery](https://yveslaurentcreton.github.io/CretNet/) has a page for every `Cn` control of CretNet.Platform.Blazor.Ui, in Dutch and English: what it can do, with a live example, and all its options. It runs in the browser, in Blazor WebAssembly. On your own machine:
 
 ```sh
 dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample   # http://localhost:5199

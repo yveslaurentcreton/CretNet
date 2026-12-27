@@ -1,14 +1,23 @@
-<section id="@Entry.Id" class="gallery-entry" data-controls="@string.Join(' ', Entry.Controls.Select(GalleryEntry.NameOf))">
+@* The page of one control. *@
+@inject IJSRuntime Browser
+@inject CnDialogService Dialogs
+@inject CnToastService Toasts
+@implements IDisposable
+
+<section id="@Entry.Id" class="gallery-entry" data-controls="@string.Join(' ', Entry.Controls.Select(GalleryEntry.NameOf))" hidden="@(!IsLive)">
     <header class="gallery-entry-head">
-        <h3><GalleryWords Text="Entry.Title" /></h3>
+        <a href="#@Group.Id">‹ <GalleryWords Text="Group.Title" /></a>
+        <h1><GalleryWords Text="Entry.Title" /></h1>
         <code>@Entry.Names</code>
     </header>
     <p class="gallery-purpose"><GalleryWords Text="Entry.Purpose" /></p>
 
     <div class="gallery-stage">
-        <GalleryStage Entry="Entry" Variant="@_shown?.Variant" />
+        <GalleryStage @key="_turn" Entry="Entry" Variant="@_shown?.Variant" />
     </div>
 
+    <h2><GalleryWords Text="@(new("Wat kan het?", "What can it do?"))" /></h2>
+    <p class="gallery-hint"><GalleryWords Text="@(new("Klik op een regel en je ziet het hierboven.", "Click a line and it shows above."))" /></p>
     <ul class="gallery-features">
         @foreach (var feature in Entry.Features)
         {
@@ -23,36 +32,98 @@
         }
     </ul>
 
-    @foreach (var control in Entry.Controls)
+    @if (Options.Length > 0)
     {
-        var options = GalleryOptions.Of(control);
-        if (options.Count == 0)
+        <h2><GalleryWords Text="@(new("Opties", "Options"))" /></h2>
+        @foreach (var (name, options) in Options)
         {
-            continue;
+            <details class="gallery-options">
+                <summary>
+                    <code>@name</code>
+                    <GalleryWords Text="@(new($"{options.Count} opties", $"{options.Count} options"))" />
+                </summary>
+                <GalleryOptionTable Options="options" />
+            </details>
         }
-
-        <details class="gallery-options">
-            <summary>
-                <code>@GalleryEntry.NameOf(control)</code>
-                <GalleryWords Text="@(new($"{options.Count} opties", $"{options.Count} options"))" />
-            </summary>
-            <GalleryOptionTable Options="options" />
-            @if (GalleryOptions.IsInput(control))
-            {
-                <p><a href="#every-input"><GalleryWords Text="@(new("En de opties van elk invoerveld", "And the options of every input"))" /></a></p>
-            }
-        </details>
+        @if (Entry.Controls.Any(GalleryOptions.IsInput))
+        {
+            <details class="gallery-options">
+                <summary><GalleryWords Text="@(new("Opties van elk invoerveld", "Options of every input"))" /></summary>
+                <GalleryOptionTable Options="GalleryOptions.OfEveryInput" />
+            </details>
+        }
     }
+
+    <nav class="gallery-turn" aria-label="Bladeren · Browse">
+        @if (Neighbour(-1) is { } previous)
+        {
+            <a href="#@previous.Id">‹ <GalleryWords Text="previous.Title" /></a>
+        }
+        @if (Neighbour(1) is { } next)
+        {
+            <a class="gallery-turn-next" href="#@next.Id"><GalleryWords Text="next.Title" /> ›</a>
+        }
+    </nav>
 </section>
 
 @code {
+    private GalleryFeature? _shown;
+    private int _turn;
+    private bool _isToPlay;
+
     [Parameter, EditorRequired] public GalleryEntry Entry { get; set; } = default!;
 
-    private GalleryFeature? _shown;
+    /// <summary>In the running gallery a feature is done to the real control. The static file shows the stored result.</summary>
+    [Parameter] public bool IsLive { get; set; }
 
-    private void Show(GalleryFeature feature) => _shown = _shown == feature ? null : feature;
+    private GalleryGroup Group => GalleryCatalogue.Groups.First(group => group.Entries.Contains(Entry));
 
-    // A click on the same part of the example shows the feature too.
+    private (string Name, IReadOnlyList<GalleryOption> Options)[] Options { get; set; } = [];
+
+    protected override void OnInitialized() => Options = [.. Entry.Controls
+        .Select(control => (GalleryEntry.NameOf(control), GalleryOptions.Of(control)))
+        .Where(control => control.Item2.Count > 0)];
+
+    private void Show(GalleryFeature feature)
+    {
+        _shown = _shown == feature ? null : feature;
+        // Every feature starts from a new example, and the same one again brings back the start.
+        CloseWhatOpened();
+        _turn++;
+        _isToPlay = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_isToPlay)
+        {
+            return;
+        }
+
+        _isToPlay = false;
+        var steps = (_shown?.Steps ?? []).Select(step => new { action = step.Action.ToString(), step.Selector, step.Value });
+        await Browser.InvokeVoidAsync("cnGallery.play", steps, _shown?.PointsAt);
+    }
+
+    // What an example opened does not follow to the next one.
+    public void Dispose() => CloseWhatOpened();
+
+    private void CloseWhatOpened()
+    {
+        Toasts.DismissAll();
+        foreach (var dialog in Dialogs.Stack.ToList())
+        {
+            dialog.Cancel();
+        }
+    }
+
+    private GalleryEntry? Neighbour(int distance)
+    {
+        var entries = GalleryCatalogue.Entries.ToList();
+        return entries.ElementAtOrDefault(entries.IndexOf(Entry) + distance);
+    }
+
+    // A click on the same part of a stored example shows the feature too.
     private static string? TriggerOf(GalleryFeature feature) =>
         feature.Steps is [{ Action: GalleryAction.Click } first, ..] ? first.Selector : null;
 }

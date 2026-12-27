@@ -81,22 +81,24 @@ public partial class NotificationsExample
         ],
     };
 
-    private string? _prepared;
-
     [Parameter] public string? Variant { get; set; }
 
     [Inject] private CnToastService Toasts { get; set; } = default!;
 
     [Inject] private ICnNotificationClient Client { get; set; } = default!;
 
-    protected override void OnParametersSet()
+    protected override void OnInitialized()
     {
-        if (Variant == "failed" && _prepared != Variant && Client is SampleNotifications sample)
+        if (Client is not SampleNotifications sample)
+        {
+            return;
+        }
+
+        sample.StartAgain();
+        if (Variant == "failed")
         {
             sample.FailNext();
         }
-
-        _prepared = Variant;
     }
 
     // The usual text counts from this moment; a fixed one keeps the page the same.

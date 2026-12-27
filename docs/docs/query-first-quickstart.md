@@ -1,15 +1,14 @@
 # Query-first quickstart
 
-This walks through building a BackedBy screen end-to-end, mirroring
-WAM's My Tasks (`/mytasks`). The example assumes:
+This walks through building a BackedBy screen end-to-end: a My Tasks
+page (`/mytasks`). The example assumes:
 
 - A `Domain.Task` entity (anything `IEntity<Guid>` works).
 - A repository registered as `IRepository<Domain.Task, Guid>`.
 - The standard CretNet WASM stack (Fluxor, FluentUI, MediatR).
 
 It takes ~30 minutes the first time, ~10 minutes the second time.
-For a live reference, read WAM's `MyTasksQuery` /
-`MyTasksQueryHandler` / `MyTasks.razor`.
+For a running example, see `samples/BackedBySample`.
 
 ## 1. Define the query record
 
@@ -17,7 +16,7 @@ Lives in your application layer. Implements `IPagedQuery<TRow>`
 (for the envelope) and your mediator's request marker.
 
 ```csharp
-// WAM.Application/Tasks/Queries/MyTasksQuery.cs
+// Sample.Application/Tasks/Queries/MyTasksQuery.cs
 public sealed record MyTasksQuery(
     Guid WorkerId,
     TaskStatus[]? IncludeStatuses = null,
@@ -37,7 +36,7 @@ Plain record, only the fields the grid actually renders. Don't
 include domain entity references — that's what the projection is for.
 
 ```csharp
-// WAM.Application/Tasks/Rows/MyTaskRow.cs
+// Sample.Application/Tasks/Rows/MyTaskRow.cs
 public sealed record MyTaskRow
 {
     public required Guid Id { get; init; }
@@ -55,7 +54,7 @@ One per use case, composing reusable extension methods on
 `ISpecificationBuilder<T>`.
 
 ```csharp
-// WAM.Application/Tasks/Specifications/TaskSpecificationExtensions.cs
+// Sample.Application/Tasks/Specifications/TaskSpecificationExtensions.cs
 public static class TaskSpecificationExtensions
 {
     public static ISpecificationBuilder<Domain.Task> ForWorker(
@@ -74,7 +73,7 @@ public static class TaskSpecificationExtensions
     }
 }
 
-// WAM.Application/Tasks/Specifications/MyTasksSpecification.cs
+// Sample.Application/Tasks/Specifications/MyTasksSpecification.cs
 public sealed class MyTasksSpecification : Specification<Domain.Task>
 {
     public MyTasksSpecification(MyTasksQuery query)
@@ -92,14 +91,13 @@ public sealed class MyTasksSpecification : Specification<Domain.Task>
 > **Search lives in Infrastructure.** Free-text search uses provider-
 > specific functions like `EF.Functions.ILike` and shouldn't leak into
 > the Application layer. Implement `EntitySearchSpecification<Task>`
-> in `WAM.Infrastructure/Tasks/Specifications/`; the repository auto-
-> applies it when `PagingOptions.Search` is set. See WAM's
-> `TaskSearchSpecification` for the pattern.
+> in `Sample.Infrastructure/Tasks/Specifications/`; the repository auto-
+> applies it when `PagingOptions.Search` is set.
 
 ## 4. Write the handler
 
 ```csharp
-// WAM.Application/Tasks/Handlers/MyTasksQueryHandler.cs
+// Sample.Application/Tasks/Handlers/MyTasksQueryHandler.cs
 public sealed class MyTasksQueryHandler
     : IRequestHandler<MyTasksQuery, Result<PagedResult<MyTaskRow>>>
 {
@@ -144,7 +142,7 @@ public sealed class MyTasksQueryHandler
 ## 5. Add the API endpoint
 
 ```csharp
-// WAM.WebApi/Tasks/Endpoints/MyTasks.Request.cs
+// Sample.WebApi/Tasks/Endpoints/MyTasks.Request.cs
 public class MyTasksRequest
 {
     public required Guid WorkerId { get; set; }
@@ -156,7 +154,7 @@ public class MyTasksRequest
     public SortDirection? SortDirection { get; set; }
 }
 
-// WAM.WebApi/Tasks/Endpoints/MyTasks.Response.cs
+// Sample.WebApi/Tasks/Endpoints/MyTasks.Response.cs
 public class MyTasksDtoResponse
 {
     public required IReadOnlyList<MyTaskRowDto> Items { get; set; }
@@ -165,7 +163,7 @@ public class MyTasksDtoResponse
     public required int PageSize { get; set; }
 }
 
-// WAM.WebApi/Tasks/Endpoints/MyTasks.cs
+// Sample.WebApi/Tasks/Endpoints/MyTasks.cs
 public class MyTasksEndpoint : Ep.Req<MyTasksRequest>.Res<...>
 {
     public override void Configure() => Get("/me/tasks");
@@ -182,11 +180,11 @@ because FastEndpoints' query binder doesn't bind nested complex types.
 
 ## 6. WASM-side row, query, action
 
-The WASM mirrors the server-side query record (contract test in S-083
-will enforce shape parity).
+The WASM mirrors the server-side query record; a contract test can
+keep the two in the same shape.
 
 ```csharp
-// WAM.Wasm/Tasks/Models/MyTaskItem.cs
+// Sample.Wasm/Tasks/Models/MyTaskItem.cs
 public class MyTaskItem : IIdentity<Guid>
 {
     public Guid Id { get; set; }
@@ -198,7 +196,7 @@ public class MyTaskItem : IIdentity<Guid>
     public string DisplayName => string.IsNullOrWhiteSpace(ProjectName) ? Name : $"{Name} ({ProjectName})";
 }
 
-// WAM.Wasm/Tasks/Queries/MyTasksQuery.cs
+// Sample.Wasm/Tasks/Queries/MyTasksQuery.cs
 public sealed record MyTasksQuery(
     Guid WorkerId,
     TaskStatus[]? IncludeStatuses = null,
@@ -208,7 +206,7 @@ public sealed record MyTasksQuery(
     SortSpec? Sort = null
 ) : IPagedQuery<MyTaskItem>;
 
-// WAM.Wasm/Tasks/State/Actions/FetchMyTasks.cs
+// Sample.Wasm/Tasks/State/Actions/FetchMyTasks.cs
 [CnpEntityAction(typeof(PagedResult<MyTaskItem>))]
 public partial class FetchMyTasksAction(MyTasksQuery Query)
 {
@@ -216,7 +214,7 @@ public partial class FetchMyTasksAction(MyTasksQuery Query)
 
     public async Task<PagedResult<MyTaskItem>> Effect(IDispatcher d)
     {
-        var http = HttpClientFactory.CreateClient("WamWebApi");
+        var http = HttpClientFactory.CreateClient("SampleWebApi");
         var response = await http.GetFromJsonAsync<WireResponse>(BuildUrl(Query));
         // ... map to PagedResult<MyTaskItem>
     }
@@ -226,7 +224,7 @@ public partial class FetchMyTasksAction(MyTasksQuery Query)
 ## 7. Entity definition
 
 ```csharp
-// WAM.Wasm/Tasks/Services/MyTasksDefinition.cs
+// Sample.Wasm/Tasks/Services/MyTasksDefinition.cs
 public class MyTasksDefinition : EntityDefinition<MyTaskItem, Guid>
 {
     public MyTasksDefinition() => Entity()
@@ -239,8 +237,7 @@ public class MyTasksDefinition : EntityDefinition<MyTaskItem, Guid>
 }
 ```
 
-Register it like any other entity definition (see WAM's
-`AddEntityDefinitions` extension).
+Register it like any other entity definition.
 
 ## 8. Page and grid
 
@@ -298,8 +295,7 @@ public partial class MyTasks : IDisposable
 ```
 
 The grid component is a thin wrapper that forwards `AfterInit` and
-`FilterControls` to `<CnpEntityDataGrid>` and declares the columns —
-see WAM's `MyTasksGrid.razor` for the standard column layout.
+`FilterControls` to `<CnpEntityDataGrid>` and declares the columns.
 
 ## What you get for free
 

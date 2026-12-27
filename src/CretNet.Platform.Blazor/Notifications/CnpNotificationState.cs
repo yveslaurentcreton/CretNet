@@ -10,8 +10,8 @@ public sealed class CnpNotificationState : IDisposable
 
     /// <param name="client">
     /// Optional on purpose. A host that renders the bell without registering
-    /// a transport used to take the whole render tree down at first paint
-    /// (WAM BUG-014); an empty inbox is a far better answer to "no backend"
+    /// a transport used to take the whole render tree down at first paint;
+    /// an empty inbox is a far better answer to "no backend"
     /// than a white screen.
     /// </param>
     public CnpNotificationState(ICnpNotificationClient? client = null)

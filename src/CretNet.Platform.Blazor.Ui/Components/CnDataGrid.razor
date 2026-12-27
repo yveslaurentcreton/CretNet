@@ -117,8 +117,7 @@
 
 @code {
     // Chrome text as parameters instead of a host localizer: a library
-    // component cannot depend on its host's resource class (the lift's one
-    // real HCMT coupling). Defaults match the HCMT originals; hosts pass
+    // component cannot depend on its host's resource class. Hosts pass
     // localized strings when they care.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
     [Parameter] public string SearchPlaceholder { get => field ?? CnLabels.Search; set; } = null!;

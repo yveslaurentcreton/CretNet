@@ -41,10 +41,10 @@ public sealed class CnResourceCultureTests : CnTestContext
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("nl");
             cut.Render();
             cut.Find("[role=progressbar]").GetAttribute("aria-label").ShouldBe("Laden");
-            cut.Render(p => p.Add(x => x.IsLoading, true).Add(x => x.AriaLabel, "HCMT import"));
+            cut.Render(p => p.Add(x => x.IsLoading, true).Add(x => x.AriaLabel, "Sample import"));
             CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
             cut.Render();
-            cut.Find("[role=progressbar]").GetAttribute("aria-label").ShouldBe("HCMT import");
+            cut.Find("[role=progressbar]").GetAttribute("aria-label").ShouldBe("Sample import");
             cut.Render(p => p.Add(x => x.IsLoading, true).Add(x => x.AriaLabel, ""));
             cut.Find("[role=progressbar]").GetAttribute("aria-label").ShouldBe("");
         }

@@ -1,9 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
     <!-- The Cn component set: plain HTML/CSS, no shadow DOM, no third-party
-         UI framework (HCMT ADR-011, WAM ADR-007). Born in HCMT.WasmApp/Ui,
-         lifted here component by component; HCMT keeps its copies until it
-         adopts this package. Deliberately no reference to
+         UI framework. Deliberately no reference to
          CretNet.Platform.Blazor: this project must never pull FluentUI. -->
 
     <PropertyGroup>
@@ -16,8 +14,8 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
-        <!-- CnButton formats its label through Smart.Format, identical to the
-             HCMT original; the dependency is small and already part of the
+        <!-- CnButton formats its label through Smart.Format;
+             the dependency is small and already part of the
              CretNet dependency set. -->
         <PackageReference Include="SmartFormat" />
     </ItemGroup>

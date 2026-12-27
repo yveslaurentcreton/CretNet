@@ -63,7 +63,7 @@ public sealed class CnMarkdownTextCommandsTests
 
     [Fact]
     public void Link_WithSelectedUrl_UsesItAsTarget() =>
-        Apply("zie https://gyves.be", 4, 20, CnMarkdownCommand.Link).Text.ShouldBe("zie [https://gyves.be](https://gyves.be)");
+        Apply("zie https://example.com", 4, 23, CnMarkdownCommand.Link).Text.ShouldBe("zie [https://example.com](https://example.com)");
 
     [Fact]
     public void Colour_RecoloursInsteadOfNesting()

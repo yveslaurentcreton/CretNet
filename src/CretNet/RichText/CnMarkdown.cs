@@ -9,7 +9,7 @@ using Markdig.Syntax.Inlines;
 namespace CretNet.RichText;
 
 /// <summary>
-/// The one Markdown interpretation for rich business text (HCMT ADR-054): the
+/// The one Markdown interpretation for rich business text: the
 /// editor preview, PDF renderers and search indexing all go through this
 /// pipeline, so what the preview shows is what prints.
 /// </summary>

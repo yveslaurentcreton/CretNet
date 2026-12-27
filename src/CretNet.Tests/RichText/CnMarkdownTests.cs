@@ -13,8 +13,8 @@ public class CnMarkdownTests
 
     [Fact]
     public void LineUnderASubtitle_StartsANewLine() =>
-        CnMarkdown.ToSafeHtml("**Situatie**\nWood Architects werkt vandaag met één router.")
-            .ShouldBe("<p><strong>Situatie</strong><br />\nWood Architects werkt vandaag met één router.</p>\n");
+        CnMarkdown.ToSafeHtml("**Situatie**\nDe bibliotheek opent voortaan ook op zondag.")
+            .ShouldBe("<p><strong>Situatie</strong><br />\nDe bibliotheek opent voortaan ook op zondag.</p>\n");
 
     [Fact]
     public void BoldSubtitle_RendersBold() =>
@@ -132,10 +132,10 @@ public class CnMarkdownTests
     }
 
     [Theory]
-    [InlineData("[site](https://gyves.be)", "https://gyves.be")]
-    [InlineData("[site](http://gyves.be/a?b=c)", "http://gyves.be/a?b=c")]
-    [InlineData("[mail](mailto:info@gyves.be)", "mailto:info@gyves.be")]
-    [InlineData("<https://gyves.be>", "https://gyves.be")]
+    [InlineData("[site](https://example.com)", "https://example.com")]
+    [InlineData("[site](http://example.com/a?b=c)", "http://example.com/a?b=c")]
+    [InlineData("[mail](mailto:info@example.com)", "mailto:info@example.com")]
+    [InlineData("<https://example.com>", "https://example.com")]
     public void SafeLinks_AreLinks(string markdown, string href)
     {
         var link = Html(markdown).QuerySelector("a").ShouldNotBeNull();
@@ -153,7 +153,7 @@ public class CnMarkdownTests
 
     [Fact]
     public void BareUrls_AreNotLinked() =>
-        Html("zie https://gyves.be of www.gyves.be").QuerySelectorAll("a").ShouldBeEmpty();
+        Html("zie https://example.com of www.example.com").QuerySelectorAll("a").ShouldBeEmpty();
 
     [Fact]
     public void TablesAndStrikethrough_AreSupported()

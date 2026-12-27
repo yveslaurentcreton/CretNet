@@ -75,7 +75,7 @@ public sealed class CnTabsTests : CnTestContext
     [Fact]
     public async Task HostRedraw_ShowsTheNewContentAndCountAtOnce()
     {
-        // HCMT BUG-079: the active panel and the count lagged one render
+        // Regression: the active panel and the count lagged one render
         // behind the host, because CnTabs drew them before the tab received
         // its new parameters.
         var cut = Render<TabsFixture>();

@@ -5,7 +5,7 @@ using Shouldly;
 
 namespace CretNet.Tests.Component;
 
-/// <summary>HCMT M-064 / S-491: CnTimeline scrolls through time.</summary>
+/// <summary>CnTimeline scrolls through time.</summary>
 public sealed class CnTimelineScrollTests : CnTestContext
 {
     private const string ModulePath = "./_content/CretNet.Platform.Blazor.Ui/Components/CnTimeline.razor.js";

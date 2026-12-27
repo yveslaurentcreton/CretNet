@@ -70,7 +70,7 @@ never drive arbitrary EF property access. One static class per
 query type:
 
 ```csharp
-// WAM.Application/Tasks/Sorting/MyTasksSorting.cs
+// Sample.Application/Tasks/Sorting/MyTasksSorting.cs
 public static class MyTasksSorting
 {
     public static readonly IReadOnlyDictionary<string, Action<ISpecificationBuilder<Domain.Task>, bool>> Fields =
@@ -93,8 +93,7 @@ The key in the dictionary must match what
 `PropertyColumn.Property` evaluates to on the WASM grid (e.g.
 `x => x.Name` → `"Name"`). For sort-by-enum-with-localized-display,
 use a `<TemplateColumn>` with explicit
-`SortBy="@(GridSort<TRow>.ByAscending(x => x.Status))"` — see WAM's
-`MyTasksGrid` for the pattern.
+`SortBy="@(GridSort<TRow>.ByAscending(x => x.Status))"`.
 
 ## What's deliberately not built
 

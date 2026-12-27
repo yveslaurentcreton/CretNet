@@ -2,9 +2,8 @@
 @implements IDisposable
 @inject CnDialogService DialogService
 
-@* Lifted from HCMT.WasmApp/Ui (ADR-011, S-075): renders the CnDialogService
-   stack. Chrome text is a parameter instead of a CnpLabels reach (the lift's
-   standing rule); hosts pass a localized string when they care. *@
+@* Renders the CnDialogService
+   stack. Chrome text is a parameter instead of a CnpLabels reach; hosts pass a localized string when they care. *@
 
 @foreach (var dialog in DialogService.Stack)
 {

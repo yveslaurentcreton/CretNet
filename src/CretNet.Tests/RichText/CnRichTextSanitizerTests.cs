@@ -65,8 +65,8 @@ public class CnRichTextSanitizerTests
 
     [Fact]
     public void SafeLinks_KeepOnlyTheirHref() =>
-        Clean("<p><a href=\"https://gyves.be\" target=\"_blank\" onclick=\"x()\" style=\"color:red\">site</a> <a href=\"mailto:a@b.be\">mail</a></p>")
-            .ShouldBe("<p><span data-color=\"rood\"><a href=\"https://gyves.be\">site</a></span> <a href=\"mailto:a@b.be\">mail</a></p>");
+        Clean("<p><a href=\"https://example.com\" target=\"_blank\" onclick=\"x()\" style=\"color:red\">site</a> <a href=\"mailto:a@b.be\">mail</a></p>")
+            .ShouldBe("<p><span data-color=\"rood\"><a href=\"https://example.com\">site</a></span> <a href=\"mailto:a@b.be\">mail</a></p>");
 
     [Fact]
     public void Text_IsEncoded() =>

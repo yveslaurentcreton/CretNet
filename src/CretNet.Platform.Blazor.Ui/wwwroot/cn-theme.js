@@ -1,4 +1,4 @@
-﻿// Theme + accent runtime for the Cn design system (lifted from HCMT S-083).
+﻿// Theme + accent runtime for the Cn design system.
 // Hosts inline a minimal copy of this logic in index.html so the first paint
 // already has the right theme; this file is the API CnThemeService drives
 // afterwards.
@@ -34,7 +34,7 @@ window.cnTheme = (function () {
             html.removeAttribute('data-cn-theme'); // system: media query decides
         }
         // Effective-theme hint for host splash screens that want to match
-        // before the app boots (HCMT S-048 reads its own copy of this).
+        // before the app boots.
         const effective = mode === 'system' || !mode
             ? (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
             : mode;

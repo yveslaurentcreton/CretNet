@@ -1,3 +1,10 @@
+# [0.18.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.17.2...v0.18.0) (2026-12-27)
+
+
+### Features
+
+* **ui:** explain every control in a gallery and every option in the editor ([#24](https://github.com/yveslaurentcreton/CretNet/issues/24)) ([e492347](https://github.com/yveslaurentcreton/CretNet/commit/e492347df8622945ff7f496209b656ee0a20f997))
+
 ## [0.17.2](https://github.com/yveslaurentcreton/CretNet/compare/v0.17.1...v0.17.2) (2026-12-27)
 
 

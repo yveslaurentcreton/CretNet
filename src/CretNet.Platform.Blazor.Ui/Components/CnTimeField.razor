@@ -11,12 +11,13 @@
     }
     <div class="cn-date-anchor" @ref="_anchorRef">
         <div class="cn-date-shell cn-input @SubtleClass @InvalidClass @(_open ? "cn-date-shell--open" : null) @(Disabled ? "cn-date-shell--disabled" : null)"
-             @onclick="Open">
+             @onclick="OnShellClickAsync">
             <svg class="cn-date-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
                 <circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4" />
                 <path d="M8 5v3.2l2.2 1.3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
             </svg>
             <CnTimeInput @ref="_input"
+                         Class="cn-time-input--fill"
                          Value="Value"
                          ValueChanged="OnValueChangedAsync"
                          Seconds="Seconds"

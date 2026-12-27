@@ -28,8 +28,8 @@ public partial class DateTimeFieldExample
                 "Click in the field and the calendar opens on the month of the date."))
             { Steps = [GalleryStep.Click(DateInput)], PointsAt = ".cn-date-pop", Height = PanelHeight, ForMocks = true },
             new("clock", new("Dan het uur", "Then the time"), new(
-                "Kies je een dag, dan maakt de kalender plaats voor de klok. Na de minuten sluit die vanzelf.",
-                "Choose a day and the calendar makes way for the clock. After the minutes it closes by itself."))
+                "Kies je een dag, dan maakt de kalender plaats voor de klok. Klik je op het uur, dan opent de klok meteen. Na de minuten sluit ze vanzelf.",
+                "Choose a day and the calendar makes way for the clock. Click the time and the clock opens at once. After the minutes it closes by itself."))
             { Steps = [GalleryStep.Click(DateInput), GalleryStep.Click(Day(28))], PointsAt = ".cn-date-pop", Height = PanelHeight, ForMocks = true },
             new("back", new("Terug naar de dag", "Back to the day"), new(
                 "Onder de klok brengt ◂ Datum je terug naar de kalender. Het uur blijft staan.",

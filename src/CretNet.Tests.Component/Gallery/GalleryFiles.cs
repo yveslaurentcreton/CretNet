@@ -154,8 +154,8 @@ internal sealed partial class GalleryFiles
               Generated from the running controls; do not edit. Open it in a browser, no server needed.
               Renew this file with: CN_UPDATE_GALLERY=1 dotnet test src/CretNet.Tests.Component
             """,
-            [Style("gallery.css")],
-            $"<body data-static class=\"cn-body\">\n{document.Body!.InnerHtml}\n<script>\n{Style("gallery.js")}\n</script>\n</body>");
+            [Asset("gallery.css")],
+            $"<body data-static class=\"cn-body\">\n{document.Body!.InnerHtml}\n<script>\n{Asset("gallery.js")}\n</script>\n{Clock()}\n</body>");
     }
 
     /// <summary>The page for design mocks: only the markup, with what opens on a click beside it.</summary>
@@ -181,7 +181,8 @@ internal sealed partial class GalleryFiles
             """
               Every Cn control as static HTML, for design mocks. Generated from the running controls; do not edit.
               Start a mock from a copy of this file: keep the style blocks, take the markup of a control from
-              its section (the id is the name of the control in lower case) and delete the rest.
+              its section (the id is the name of the control in lower case) and delete the rest. The script at
+              the end makes the clock of a time field work; keep it when the mock has one.
               To improve a control, change the control itself, not a copy of it. What a control can do: gallery.html.
               Renew this file with: CN_UPDATE_GALLERY=1 dotnet test src/CretNet.Tests.Component
             """,
@@ -196,7 +197,7 @@ internal sealed partial class GalleryFiles
                 """,
                 ExampleLayout(),
             ],
-            $"<body class=\"cn-body\">\n{body}\n</body>");
+            $"<body class=\"cn-body\">\n{body}\n{Clock()}\n</body>");
     }
 
     private static string ToFile(string comment, string[] styles, string body) =>
@@ -210,7 +211,7 @@ internal sealed partial class GalleryFiles
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
             <title>CretNet · Cn</title>
-            {string.Join('\n', new[] { Style("cn-ui.css"), Style("cn-shell.css"), Style("cn-ui.scoped.css") }.Concat(styles).Append(Body).Select(style => $"<style>\n{style}\n</style>"))}
+            {string.Join('\n', new[] { Asset("cn-ui.css"), Asset("cn-shell.css"), Asset("cn-ui.scoped.css") }.Concat(styles).Append(Body).Select(style => $"<style>\n{style}\n</style>"))}
             </head>
             {OnSeparateLines().Replace(body, "\n$0")}
             </html>
@@ -224,13 +225,15 @@ internal sealed partial class GalleryFiles
         .cn-body { margin: 0; background: var(--cn-ground); color: var(--cn-text); font: 14px/1.45 var(--cn-font); }
         """;
 
-    private static string Style(string file) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, file)).Trim();
+    private static string Asset(string file) => File.ReadAllText(Path.Combine(AppContext.BaseDirectory, file)).Trim();
+
+    private static string Clock() => $"<script type=\"module\">\n{Asset("static-clock.js")}\n</script>";
 
     /// <summary>The height a feature asks for, with some air below what opens.</summary>
     private static int RoomFor(GalleryFeature feature) => feature.Height == 0 ? 0 : feature.Height + 24;
 
     /// <summary>The part of gallery.css that the examples need for their own layout.</summary>
-    private static string ExampleLayout() => Style("gallery.css").Split("/* Layout inside an example. */")[1].Split("@media")[0].Trim();
+    private static string ExampleLayout() => Asset("gallery.css").Split("/* Layout inside an example. */")[1].Split("@media")[0].Trim();
 
     private static string Clean(IRenderedComponent<GalleryStage> stage)
     {

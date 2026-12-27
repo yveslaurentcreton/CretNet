@@ -46,7 +46,12 @@ public partial class TimeFieldExample
             new("seconds", new("Met seconden", "With seconds"), new(
                 "Een veld kan ook seconden vragen. De klok gaat dan van uur naar minuten naar seconden, en typen gaat net zo: 143205 is 14:32:05.",
                 "A field can ask for seconds as well. The clock then goes from hour to minutes to seconds, and so does typing: 143205 is 14:32:05."))
-            { Steps = [GalleryStep.Click(".example-measured input")], PointsAt = ".cn-clock-head", Height = ClockHeight, ForMocks = true },
+            {
+                Steps = [GalleryStep.Click(".example-measured input"), GalleryStep.Click(".cn-clock-part:last-child")],
+                PointsAt = ".cn-clock-head",
+                Height = ClockHeight,
+                ForMocks = true,
+            },
             new("now", new("Nu", "Now"), new(
                 "De knop Nu vult het uur van dit moment in en sluit de klok.",
                 "The Now button fills in the time of this moment and closes the clock."))

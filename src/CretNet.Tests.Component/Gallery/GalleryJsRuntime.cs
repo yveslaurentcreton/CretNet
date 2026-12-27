@@ -19,7 +19,7 @@ internal sealed class GalleryJsRuntime : IJSRuntime, IJSObjectReference
         var answer = identifier switch
         {
             "cnTheme.load" => "{}",
-            "centreOf" => "[]",
+            "grab" => "[]",
             _ => null,
         };
         return ValueTask.FromResult(answer is null ? default! : JsonSerializer.Deserialize<TValue>(answer)!);

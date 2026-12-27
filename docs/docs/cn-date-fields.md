@@ -141,9 +141,10 @@ when asked for — seconds with 00 at the top and 30 at the bottom. Tapping or
 dragging anywhere on the face counts: the angle is the value, the numbers are
 only there to read it by. Each part hands over to the next by itself.
 
-The dial's centre is read once when the popover opens and the angles are
-computed in C#; asking the browser for the rect on every pointer move would
-mean an interop call per pixel of drag.
+The dial's centre is read at every press and the angles are computed in C#;
+asking the browser for the rect on every pointer move would mean an interop
+call per pixel of drag. The dial keeps the pointer until it is released, so a
+drag may leave the face.
 
 ### CnDateTimeField
 
@@ -152,6 +153,8 @@ finished date moves the caret to the time and turns the popover into the
 clock, and backspacing out of an empty time carries on in the date. Picking a
 day does the same — the time is the half still missing, so the calendar hands
 over rather than closing on a half-finished value.
+
+A click in the date opens the calendar, a click in the time opens the clock.
 
 The value is a single `DateTime?`. A date without a time is held internally
 but not published: half a moment is not a moment.
@@ -184,10 +187,10 @@ when there is more room up there.
 | Backspace | steps back digit by digit, over the separators; at the start of a range's second half it hops to the first |
 
 Tabbing into a field selects its whole value, so typing replaces it. Clicking
-puts the caret where you clicked, for fixing one digit. The single field's
-frame counts as the field: a click on the calendar icon or on the room between
-the date and the **×** opens the calendar and puts the caret at the end of the
-text, ready to append or backspace.
+puts the caret where you clicked, for fixing one digit. The frame of a date
+field, a time field and a date-and-time counts as the field: a click on the icon
+or on the room between the text and the **×** opens the calendar or the clock
+and puts the caret at the end of the text, ready to append or backspace.
 
 ## Parameters
 

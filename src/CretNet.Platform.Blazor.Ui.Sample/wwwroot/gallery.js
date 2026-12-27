@@ -119,6 +119,13 @@
         if (event.target.matches('[data-search]')) search(event.target.value);
     });
 
-    setLanguage(recall('language') ?? (navigator.language?.toLowerCase().startsWith('nl') ? 'nl' : 'en'));
-    setTheme(recall('theme') ?? 'system');
+    // The running gallery calls this once more when its buttons and entries are there.
+    function ready() {
+        setLanguage(recall('language') ?? (navigator.language?.toLowerCase().startsWith('nl') ? 'nl' : 'en'));
+        setTheme(recall('theme') ?? 'system');
+        if (!isStatic && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    }
+
+    globalThis.cnGallery = { ready };
+    ready();
 })();

@@ -126,9 +126,8 @@ public static partial class GalleryOptions
 
     private static Dictionary<string, string> ReadExplanations()
     {
-        var assembly = typeof(CnButton).Assembly;
-        var file = Path.Combine(AppContext.BaseDirectory, $"{assembly.GetName().Name}.xml");
-        return XDocument.Load(file).Descendants("member")
+        using var options = typeof(GalleryOptions).Assembly.GetManifestResourceStream("options.xml")!;
+        return XDocument.Load(options).Descendants("member")
             .Where(member => member.Attribute("name")!.Value.StartsWith("P:", StringComparison.Ordinal) && member.Element("summary") is not null)
             .ToDictionary(member => member.Attribute("name")!.Value[2..], member => TextOf(member.Element("summary")!));
     }

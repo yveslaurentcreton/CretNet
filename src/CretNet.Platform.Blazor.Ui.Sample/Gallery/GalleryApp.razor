@@ -1,16 +1,36 @@
 @* The running gallery: the page with one dialog host and one toast host, as in an application. *@
 @inject IJSRuntime Browser
+@inject NavigationManager Navigation
+@implements IDisposable
 
-<GalleryPage />
+<GalleryPage IsLive Entry="_entry" />
 <CnDialogHost />
 <CnToastHost />
 
 @code {
+    private DotNetObjectReference<GalleryApp>? _self;
+    private GalleryEntry? _entry;
+
+    protected override void OnInitialized() => _entry = EntryOf(new Uri(Navigation.Uri).Fragment.TrimStart('#'));
+
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
         {
-            await Browser.InvokeVoidAsync("cnGallery.ready");
+            _self = DotNetObjectReference.Create(this);
+            await Browser.InvokeVoidAsync("cnGallery.start", _self);
         }
     }
+
+    /// <summary>gallery.js calls this when the address names another page.</summary>
+    [JSInvokable]
+    public void Turn(string id)
+    {
+        _entry = EntryOf(id);
+        StateHasChanged();
+    }
+
+    public void Dispose() => _self?.Dispose();
+
+    private static GalleryEntry? EntryOf(string id) => GalleryCatalogue.Entries.FirstOrDefault(entry => entry.Id == id);
 }

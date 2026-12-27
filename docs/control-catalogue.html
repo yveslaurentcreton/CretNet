@@ -13038,6 +13038,11 @@ function open(input) {
     field.querySelector('.cn-date-pop')?.remove();
     field.querySelector('.cn-date-anchor').append(panel);
     field.querySelector('.cn-date-shell').classList.add('cn-date-shell--open');
+
+    // A field near the right edge keeps its clock on the screen, as the real one does.
+    const { left, right } = panel.getBoundingClientRect();
+    const shift = Math.min(left - 8, right - document.documentElement.clientWidth + 8);
+    if (shift > 0) panel.style.left = `${-shift}px`;
 }
 
 function close(field) {

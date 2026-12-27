@@ -8,7 +8,7 @@ public enum GalleryAction
     Press,
 }
 
-/// <summary>One thing a person does in an example. The static page is made by doing it to the real control.</summary>
+/// <summary>One thing a person does in an example. The running gallery does it in front of the reader; the static file stores the result.</summary>
 public sealed record GalleryStep(GalleryAction Action, string Selector, string? Value = null)
 {
     public static GalleryStep Click(string selector) => new(GalleryAction.Click, selector);

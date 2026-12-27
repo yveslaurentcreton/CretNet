@@ -67,7 +67,7 @@ public partial class DialogExample
                 "A window can open another one, such as a confirmation. Close that and you are back in the first."))
             {
                 Steps = [GalleryStep.Click(".example-edit"), GalleryStep.Click(".cn-dialog-body .cn-btn--danger")],
-                PointsAt = ".cn-overlay:last-of-type .cn-dialog",
+                PointsAt = ".cn-overlay + .cn-overlay .cn-dialog",
                 Height = 330,
             },
         ],

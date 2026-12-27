@@ -8,9 +8,9 @@ public sealed class SampleNotifications : ICnNotificationClient
 {
     private readonly List<CnNotificationItem> _items =
     [
-        new(Guid.NewGuid(), "CretNet", CnNotificationSeverity.Information, "sample",
+        new(new Guid(1, 0, 0, [0, 0, 0, 0, 0, 0, 0, 0]), "CretNet", CnNotificationSeverity.Information, "sample",
             CnLabels.NewItem, CnLabels.ActionNeeded, "/", null, null, true,
-            DateTimeOffset.UtcNow, null, null),
+            new DateTimeOffset(2026, 9, 24, 9, 15, 0, TimeSpan.Zero), null, null),
     ];
 
     public Task<CnNotificationPage> GetPageAsync(CnNotificationFilter filter, string? cursor, int take, CancellationToken cancellationToken) =>

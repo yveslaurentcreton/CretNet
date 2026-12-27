@@ -3,7 +3,9 @@
 @inject CretNet.Platform.Blazor.Ui.Toasts.CnToastService Toasts
 
 @* Control catalogue: every public Cn control, live, grouped. One heading and
-   one API line per control; no prose. Reference for people and agents. *@
+   one API line per control; no prose. Reference for people and agents.
+   Whoever adds or changes a control updates its example here in the same
+   change; docs/control-catalogue.html is this page as one static file. *@
 
 <main class="demo">
     <header class="demo-head">
@@ -164,10 +166,10 @@
     </section>
 
     <section id="@Anchor("CnPicker")" class="demo-sec">
-        <h3><code>CnPicker</code> · <code>CnSelect</code></h3>
-        <p class="demo-api">Picker: Guid? Value · Provider(search) · OnAdd · AdvancedSearch — Select: Value · Options · OptionText · Placeholder</p>
+        <h3><code>CnPicker</code> · <code>CnPickerGridDialog</code> · <code>CnSelect</code></h3>
+        <p class="demo-api">Picker: Guid? Value · Provider(search) · OnAdd · AdvancedSearch — GridDialog: Provider · Columns · FilterContent · PageSize — Select: Value · Options · OptionText · Placeholder</p>
         <div class="demo-fields">
-            <CnPicker Label="@CnLabels.Item" Provider="FindItems" @bind-Value="_item" />
+            <CnPicker Label="Factuur" Provider="FindInvoices" AdvancedSearch="SearchInvoiceAsync" OnAdd="AddInvoiceAsync" @bind-Value="_item" />
             <CnSelect TValue="CnStatIntent" Label="CnSelect" Options="Enum.GetValues<CnStatIntent>()" @bind-Value="_selectValue" />
         </div>
     </section>
@@ -207,20 +209,49 @@
 
     <section id="@Anchor("CnDataGrid")" class="demo-sec">
         <h3><code>CnDataGrid</code> · <code>CnGridColumn</code></h3>
-        <p class="demo-api">Provider(CnGridRequest) · ShowSearch · PageSize · RowDetail · RowExpanded · OnRowClick · ItemsTemplate · ReloadAsync() — column: Title · Value · CellTemplate · SortField · Align</p>
-        <CnButton Label="RowExpanded" OnClick="() => _expanded = !_expanded" />
-        <CnDataGrid TItem="string" Provider="GridItems" RowExpanded="_ => _expanded">
+        <p class="demo-api">Provider(CnGridRequest) · ShowSearch · FilterContent · ToolbarActions · PageSize · FooterSummary · RowClass · RowDetail · RowExpanded · OnRowClick · ItemsTemplate · ReloadAsync() · ResetAsync() — column: Title · Value · CellTemplate · SortField · Width · Align · Order</p>
+        <CnDataGrid @ref="_invoices" TItem="SampleInvoice" Provider="InvoicePage" PageSize="6"
+                    OnRowClick="ToggleInvoice" RowExpanded="IsExpanded" RowClass="InvoiceRowClass">
+            <FilterContent>
+                <div class="cn-chip-row">
+                    <button type="button" class="cn-chip @(_invoiceStatus is null ? "cn-chip--on" : null)"
+                            aria-pressed="@(_invoiceStatus is null ? "true" : "false")"
+                            @onclick="() => FilterInvoicesAsync(null)">Alle</button>
+                    @foreach (var option in StatusOptions.Where(option => !option.Disabled))
+                    {
+                        <button type="button" class="cn-chip @(_invoiceStatus == option.Value ? "cn-chip--on" : null)"
+                                aria-pressed="@(_invoiceStatus == option.Value ? "true" : "false")"
+                                @onclick="() => FilterInvoicesAsync(option.Value)">@option.Label</button>
+                    }
+                </div>
+            </FilterContent>
+            <ToolbarActions>
+                <CnButton Label="Factuur" Icon="CnIconKind.Add" Role="CnButtonRole.Accent" OnClick="() => Toasts.Information(CnLabels.NewItem)" />
+                <CnActionMenu>
+                    <CnActionMenuItem Label="@CnLabels.Archive" Icon="CnIconKind.Archive" OnClick="() => Toasts.Information(CnLabels.Archive)" />
+                </CnActionMenu>
+            </ToolbarActions>
             <ChildContent>
-                <CnGridColumn TItem="string" Title="@CnLabels.Item" Value="x => x" />
+                @InvoiceColumns
+                <CnGridColumn TItem="SampleInvoice" Width="3.5rem" Align="CnGridAlign.Center">
+                    <CellTemplate Context="row">
+                        <span @onclick:stopPropagation>
+                            <CnButton Role="CnButtonRole.Danger" Icon="CnIconKind.Delete" Title="@CnLabels.Clear"
+                                      Disabled="@(row.Status != SampleStatus.Draft)" OnClick="ConfirmDelete" />
+                        </span>
+                    </CellTemplate>
+                </CnGridColumn>
             </ChildContent>
-            <RowDetail Context="row"><CnBadge Accent>@row · A-001</CnBadge></RowDetail>
+            <RowDetail Context="row">Vervaldatum @FormatDate(row.Date.AddDays(30))</RowDetail>
+            <FooterSummary>Open @FormatAmount(SampleInvoices.Open)</FooterSummary>
         </CnDataGrid>
-        <CnDataGrid TItem="string" Provider="GridItems" ShowSearch="false" Class="demo-grid-cards">
+        <p class="demo-api">ItemsTemplate</p>
+        <CnDataGrid TItem="SampleInvoice" Provider="InvoicePage" PageSize="4" ShowSearch="false">
             <ItemsTemplate Context="items">
                 <div class="demo-cards">
                     @foreach (var item in items)
                     {
-                        <div class="demo-card-item">@item</div>
+                        <div class="demo-card-item">@item.Customer</div>
                     }
                 </div>
             </ItemsTemplate>
@@ -252,6 +283,9 @@
                         OnSegmentClick="SegmentClicked" />
         </div>
         <p class="demo-api">Laatste klik: @(_timelineClick ?? "—")</p>
+        <p class="demo-api">Scrollable · VisibleMonths · ZoomStorageKey</p>
+        <CnTimeline Rows="LaneRows" From="new DateOnly(2025, 10, 1)" To="new DateOnly(2027, 3, 31)" Today="new DateOnly(2026, 9, 24)"
+                    LabelHeader="Dienst" ValueHeader="Volgende" SecondValueHeader="Marge/jaar" Scrollable VisibleMonths="12" />
     </section>
 
     <section id="@Anchor("CnProgressBar")" class="demo-sec">
@@ -325,6 +359,12 @@
         <CnPageTitle Title="CretNet · Cn" Icon="CnIconKind.BookOpen" IsMain />
     </section>
 
+    <section id="@Anchor("CnHelpLink")" class="demo-sec">
+        <h3><code>CnHelpLink</code></h3>
+        <p class="demo-api">Href · Title · Appearance</p>
+        <div class="demo-row"><strong>Boekjaar</strong><CnHelpLink Href="/" /></div>
+    </section>
+
     @* ============================== Feedback ============================== *@
     <h2 id="feedback" class="demo-group">Feedback</h2>
 
@@ -358,7 +398,7 @@
         <h3><code>CnNotificationBell</code> · <code>CnNotificationCenter</code></h3>
         <p class="demo-api">OnOpen · OnClose · PollInterval (bell) — host registers ICnNotificationClient</p>
         <div class="demo-nc">
-            <CnNotificationCenter OnOpen="item => Toasts.Information(item.Title, item.Message)" />
+            <CnNotificationCenter FormatWhen="FormatMoment" OnOpen="item => Toasts.Information(item.Title, item.Message)" />
         </div>
     </section>
 
@@ -426,7 +466,7 @@
         new("acties", "Acties", ["CnButton", "CnActionMenu", "CnConfirmDialog", "CnDialogFooter"]),
         new("invoer", "Invoer", ["CnTextField", "CnCheckbox", "CnNumberField", "CnQuantityField", "CnDateField", "CnPicker", "CnViewSwitch", "CnStatusPicker", "CnRichTextBox", "CnMarkdownEditor"]),
         new("data", "Data", ["CnDataGrid", "CnStatStrip", "CnTimeline", "CnProgressBar", "CnBadge"]),
-        new("navigatie", "Navigatie", ["CnTabs", "CnAccordion", "CnBreadcrumb", "CnFlowRail", "CnPageTitle"]),
+        new("navigatie", "Navigatie", ["CnTabs", "CnAccordion", "CnBreadcrumb", "CnFlowRail", "CnPageTitle", "CnHelpLink"]),
         new("feedback", "Feedback", ["CnMessageBar", "CnToastHost", "CnLoading", "CnNotificationCenter"]),
         new("layout", "Layout", ["CnCard"]),
         new("iconen", "Iconen", ["CnIconScope", "CnIcon"]),
@@ -542,13 +582,15 @@
     private decimal? _percent;
     private decimal? _duration = 15m;
     private SampleDurationUnit _durationUnit = SampleDurationUnit.Minuten;
-    private DateTime? _date;
-    private TimeOnly? _time;
-    private DateTime? _moment;
-    private DateTime? _from;
-    private DateTime? _to;
+    private DateTime? _date = new(2026, 9, 24);
+    private TimeOnly? _time = new(9, 15);
+    private DateTime? _moment = new(2026, 9, 24, 9, 15, 0);
+    private DateTime? _from = new(2026, 9, 7);
+    private DateTime? _to = new(2026, 9, 18);
     private Guid? _item;
-    private bool _expanded;
+    private CnDataGrid<SampleInvoice> _invoices = default!;
+    private SampleStatus? _invoiceStatus;
+    private string? _expandedInvoice = "2026-010";
     private string? _posted;
     private string? _text;
     private string? _note;
@@ -558,27 +600,27 @@
     private string? _richText = "<p>Vrije <b>opmaak</b> en <span data-color=\"accent\">huiskleur</span>.</p>";
     private string? _markdown = string.Join('\n',
         "**Situatie**",
-        "Het netwerk is traag en er is geen aparte gastentoegang.",
+        "De fietsenstalling is vol en bezoekers vinden geen plaats.",
         "",
         "## Wat we voorstellen",
         "",
-        "- Nieuwe firewall met gescheiden netwerken:",
-        "  - kantoor",
-        "  - gasten",
-        "- Twee access points",
+        "- Nieuwe rekken in twee zones:",
+        "  - personeel",
+        "  - bezoekers",
+        "- Twee laadpunten",
         "",
-        "1. Drie werkstations",
-        "2. Overzetten van profielen",
+        "1. Drie rekken plaatsen",
+        "2. Oude rekken afvoeren",
         "",
         "[Onderhoud het eerste jaar inbegrepen]{.accent}. Prijzen zijn *exclusief btw*.",
         "",
         "### Planning",
         "| Fase | Wanneer |",
         "|---|---|",
-        "| Netwerk | week 44 |",
+        "| Rekken | week 44 |",
         "",
         "Meer uitleg: [example.com](https://example.com) · <b>HTML blijft tekst</b>");
-    private string? _comment = "Firewall besteld, levering *vrijdag*. Nog te doen:\n- VLAN voor de plotters\n- [wachtwoord gastennetwerk doorgeven]{.oranje}";
+    private string? _comment = "Rekken besteld, levering *vrijdag*. Nog te doen:\n- vloer markeren\n- [sleutelkast verplaatsen]{.oranje}";
     private SampleStatus _status = SampleStatus.Sent;
     private SampleView _view = SampleView.Week;
     private CnAccordion _accordion = default!;
@@ -586,12 +628,72 @@
     private CnIconAppearance _iconAppearance = new(CnIconStyle.Natural);
     private CnActionIconAppearance _actionAppearance = new();
 
-    private static readonly Guid ItemId = Guid.Parse("00000000-0000-0000-0000-000000000001");
-    private static Task<IReadOnlyList<CnPickerItem>> FindItems(string? search) =>
-        Task.FromResult<IReadOnlyList<CnPickerItem>>(string.IsNullOrEmpty(search) || "CretNet".Contains(search, StringComparison.OrdinalIgnoreCase)
-            ? [new CnPickerItem(ItemId, "CretNet")] : []);
-    private static Task<CnGridPage<string>> GridItems(CnGridRequest request) =>
-        Task.FromResult(new CnGridPage<string>(["Contoso", "Fabrikam", "Northwind Traders"], 3));
+    // The grid and the picker's search dialog share one set of columns.
+    private static readonly RenderFragment InvoiceColumns =
+        @<text>
+            <CnGridColumn TItem="SampleInvoice" Title="Nummer" SortField="@nameof(SampleInvoice.Number)" Width="7rem" Value="row => row.Number" />
+            <CnGridColumn TItem="SampleInvoice" Title="Klant" SortField="@nameof(SampleInvoice.Customer)" Value="row => row.Customer" />
+            <CnGridColumn TItem="SampleInvoice" Title="Datum" SortField="@nameof(SampleInvoice.Date)" Width="8rem" Value="row => FormatDate(row.Date)" />
+            <CnGridColumn TItem="SampleInvoice" Title="Status" Width="8rem">
+                <CellTemplate Context="row"><CnBadge Accent="@(row.Status == SampleStatus.Sent)">@StatusLabel(row.Status)</CnBadge></CellTemplate>
+            </CnGridColumn>
+            <CnGridColumn TItem="SampleInvoice" Title="Bedrag" SortField="@nameof(SampleInvoice.Amount)" Width="8rem" Align="CnGridAlign.Right" Value="row => FormatAmount(row.Amount)" />
+        </text>;
+
+    // One notation in every interface language, as in an application that keeps numbers and dates in one culture.
+    private static readonly System.Globalization.CultureInfo Formatting = System.Globalization.CultureInfo.GetCultureInfo("nl-BE");
+
+    private static string FormatDate(DateOnly date) => date.ToString("dd/MM/yyyy", System.Globalization.CultureInfo.InvariantCulture);
+    private static string FormatAmount(decimal amount) => $"€ {amount.ToString("N2", Formatting)}";
+    private static string FormatMoment(DateTimeOffset moment) => moment.ToString("dd/MM HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+    private static string StatusLabel(SampleStatus status) => StatusOptions.First(option => option.Value == status).Label;
+
+    private Task<CnGridPage<SampleInvoice>> InvoicePage(CnGridRequest request) =>
+        Task.FromResult(SampleInvoices.Page(request, _invoiceStatus));
+
+    private bool IsExpanded(SampleInvoice invoice) => invoice.Number == _expandedInvoice;
+
+    private void ToggleInvoice(SampleInvoice invoice) =>
+        _expandedInvoice = IsExpanded(invoice) ? null : invoice.Number;
+
+    private string? InvoiceRowClass(SampleInvoice invoice)
+    {
+        if (IsExpanded(invoice))
+            return "cn-grid-row--open";
+
+        return invoice.Status == SampleStatus.Cancelled ? "cn-grid-row--done" : null;
+    }
+
+    private Task FilterInvoicesAsync(SampleStatus? status)
+    {
+        _invoiceStatus = status;
+        return _invoices.ResetAsync();
+    }
+
+    private static Task<IReadOnlyList<CnPickerItem>> FindInvoices(string? search) =>
+        Task.FromResult<IReadOnlyList<CnPickerItem>>([.. SampleInvoices.Find(search).Select(PickerItem)]);
+
+    private static CnPickerItem PickerItem(SampleInvoice invoice) =>
+        new(invoice.Id, invoice.Number, invoice.Customer, StatusLabel(invoice.Status), invoice.Status == SampleStatus.Sent);
+
+    private async Task<CnPickerItem?> SearchInvoiceAsync()
+    {
+        var parameters = new Dictionary<string, object>
+        {
+            [nameof(CnPickerGridDialog<SampleInvoice>.Provider)] =
+                (Func<CnGridRequest, Task<CnGridPage<SampleInvoice>>>)(request => Task.FromResult(SampleInvoices.Page(request))),
+            [nameof(CnPickerGridDialog<SampleInvoice>.Columns)] = InvoiceColumns,
+            [nameof(CnPickerGridDialog<SampleInvoice>.PageSize)] = 5,
+        };
+        var invoice = await Dialogs.ShowAsync<CnPickerGridDialog<SampleInvoice>, SampleInvoice>("Factuur zoeken", parameters, width: "760px");
+        return invoice is null ? null : PickerItem(invoice);
+    }
+
+    private async Task<CnPickerItem?> AddInvoiceAsync()
+    {
+        await OpenDialog();
+        return null;
+    }
 
     private static Task SlowSave() => Task.Delay(1200);
 

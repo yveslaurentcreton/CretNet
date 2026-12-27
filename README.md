@@ -38,6 +38,16 @@ Highlights:
 | **CretNet.Platform.Storage** | [![NuGet](https://img.shields.io/nuget/v/CretNet.Platform.Storage.svg?logo=nuget)](https://www.nuget.org/packages/CretNet.Platform.Storage) | Storage abstraction (`IStorageService`). |
 | **CretNet.Platform.Storage.Sharepoint** | [![NuGet](https://img.shields.io/nuget/v/CretNet.Platform.Storage.Sharepoint.svg?logo=nuget)](https://www.nuget.org/packages/CretNet.Platform.Storage.Sharepoint) | SharePoint implementation/services & DI. |
 
+## See the controls
+
+The sample page shows every `Cn` control of CretNet.Platform.Blazor.Ui:
+
+```sh
+dotnet run --project src/CretNet.Platform.Blazor.Ui.Sample
+```
+
+[`docs/control-catalogue.html`](docs/control-catalogue.html) is the same page as one HTML file, a starting point for design mocks.
+
 ## Contributing
 
 Contributions are welcome. We follow GitHub Flow with semantic releases:

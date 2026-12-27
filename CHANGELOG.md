@@ -1,3 +1,10 @@
+## [0.17.2](https://github.com/yveslaurentcreton/CretNet/compare/v0.17.1...v0.17.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ui:** the clock places its numbers in every culture ([#20](https://github.com/yveslaurentcreton/CretNet/issues/20)) ([932f167](https://github.com/yveslaurentcreton/CretNet/commit/932f1679a8bb5d20aec65556a89e896f672e7065))
+
 ## [0.17.1](https://github.com/yveslaurentcreton/CretNet/compare/v0.17.0...v0.17.1) (2026-10-26)
 
 

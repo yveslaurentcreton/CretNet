@@ -1,4 +1,4 @@
-.cnb { display: flex; align-items: center; gap: 6px; min-width: 0; font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1 var(--cn-font); }
+.cnb { display: flex; align-items: center; gap: 6px; min-width: 0; font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1.4 var(--cn-font); }
 
 .cnb a, .cnb-link { color: var(--cn-text-2); text-decoration: none; white-space: nowrap; }
 

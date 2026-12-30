@@ -1,0 +1,26 @@
+@implements IGalleryExample
+
+@* A look gives the colours, once by day and once by night. Here they stand in the example itself. *@
+<div class="demo-fields" style="--cn-area-sales:light-dark(#3b76cc,#8ab4f3);--cn-area-purchase:light-dark(#cf7130,#f2a469);--cn-area-stock:light-dark(#96704a,#cfa679);--cn-area-money:light-dark(#b0820c,#e8c04c)">
+    <CnIconScope Appearance="new(CnIconStyle.Soft, NavigationSize: CnNavigationIconSize.Regular)" Areas="Areas">
+        <nav class="example-menu" aria-label="Menu" style="display:grid;gap:2px;width:216px">
+            @foreach (var (name, icon) in Menu)
+            {
+                <a class="cn-nav-item" style="box-sizing:border-box"><CnIcon Kind="icon" Role="CnIconRole.Entity" /><span class="cn-nav-label">@name</span></a>
+            }
+        </nav>
+        <div class="demo-stack" style="align-content:start;gap:18px">
+            <div class="cn-page-head">
+                <div>
+                    <h4 class="cn-page-title cn-page-title--with-icon"><CnIcon Kind="CnIconKind.People" Role="CnIconRole.Entity" Tile /><span>Fabrikam</span></h4>
+                    <span class="cn-page-sub">Klant sinds 2024</span>
+                </div>
+            </div>
+            <div class="demo-row example-references">
+                <CnIcon Kind="CnIconKind.InvoiceArrowRight" Role="CnIconRole.Entity" /> 2026-011
+                <CnIcon Kind="CnIconKind.InvoiceArrowLeft" Role="CnIconRole.Entity" /> A-2026-004
+                <CnIcon Kind="CnIconKind.Clock" Role="CnIconRole.Entity" /> 4 uur
+            </div>
+        </div>
+    </CnIconScope>
+</div>

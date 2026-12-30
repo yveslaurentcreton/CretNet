@@ -100,4 +100,15 @@ public enum CnIconKind
     // Hiding amounts (a host's "hide amounts" switch): an eye, and the same eye struck through.
     Eye,
     EyeOff,
+
+    // The parts of a business in a menu (sales, purchase, stock, reports) and three things that had to
+    // share an icon: a bank, one person and a conversation. Drawn once, for the soft style; the other
+    // styles take the same drawing.
+    Bag,
+    Cart,
+    Warehouse,
+    Chart,
+    Bank,
+    Person,
+    Chat,
 }

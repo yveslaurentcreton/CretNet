@@ -85,6 +85,19 @@ public sealed class CnTimelineTests : CnTestContext
     }
 
     [Fact]
+    public void ThinLane_WithWordsInIt_KeepsItsHeight()
+    {
+        CnTimelineRow Lane(string? text) => new()
+        {
+            Label = "Margin",
+            Lanes = [new CnTimelineLane { Label = "M", Thin = true, Segments = [new CnTimelineSegment { From = new(2026, 1, 1), To = new(2026, 6, 30), Text = text }] }],
+        };
+
+        RenderTimeline([Lane(null)]).FindAll(".cn-gantt-lane--thin, .cn-gantt-seg--thin").Count.ShouldBe(3);
+        RenderTimeline([Lane("€ 225,00")]).FindAll(".cn-gantt-lane--thin, .cn-gantt-seg--thin").ShouldBeEmpty();
+    }
+
+    [Fact]
     public void Axis_PutsTheYearOnJanuaryAndMarksAlternateMonths()
     {
         var cut = Render<CnTimeline>(p => p

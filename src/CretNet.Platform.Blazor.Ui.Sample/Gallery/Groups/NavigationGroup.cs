@@ -6,6 +6,7 @@ internal static class NavigationGroup
 {
     public static GalleryGroup Group { get; } = new("navigation", new("Navigatie", "Navigation"),
     [
+        NavGroupExample.Entry,
         PageTitleExample.Entry,
         BreadcrumbExample.Entry,
         TabsExample.Entry,

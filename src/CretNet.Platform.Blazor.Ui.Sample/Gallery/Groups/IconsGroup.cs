@@ -8,5 +8,6 @@ internal static class IconsGroup
     [
         IconExample.Entry,
         IconScopeExample.Entry,
+        SoftIconExample.Entry,
     ]);
 }

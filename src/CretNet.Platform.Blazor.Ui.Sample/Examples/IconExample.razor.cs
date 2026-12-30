@@ -16,6 +16,7 @@ public partial class IconExample
         ("Natuurlijk", CnIconStyle.Natural),
         ("Porselein", CnIconStyle.Porcelain),
         ("Lijn", CnIconStyle.Line),
+        ("Zacht", CnIconStyle.Soft),
     ];
 
     public static GalleryEntry Entry { get; } = new()
@@ -41,17 +42,17 @@ public partial class IconExample
                 "Gewoonlijk 16 beeldpunten, zo groot als de tekst ernaast. Groter kan ook, bijvoorbeeld bij de titel van een pagina, en elk formaat blijft scherp.",
                 "Usually 16 pixels, as large as the text beside it. Larger is possible too, for example with the title of a page, and every size stays sharp."))
             { PointsAt = ".example-sizes svg" },
-            new("drawing", new("Vier tekeningen", "Four drawings"), new(
-                "Elk icoon bestaat als omlijning, als natuurlijke tekening, in porselein en als dunne lijn.",
-                "Every icon exists as an outline, as a natural drawing, in porcelain and as a thin line."))
+            new("drawing", new("Vijf tekeningen", "Five drawings"), new(
+                "Elk icoon bestaat als omlijning, als natuurlijke tekening, in porselein, als dunne lijn en zacht. De zeven jongste zijn alleen in de laatste vorm getekend en zien er in de andere ook zo uit.",
+                "Every icon exists as an outline, as a natural drawing, in porcelain, as a thin line and soft. The seven youngest are drawn in the last form only and look the same in the others."))
             { PointsAt = ".example-drawing" },
             new("shared", new("Zelfde omlijning", "Same outline"), new(
                 "In de omlijning delen enkele iconen een tekening. Een vrachtwagen is daar bijvoorbeeld een doos.",
                 "As an outline a few icons share a drawing. A truck, for example, is a box there."))
             { PointsAt = ".example-sizes + .example-drawing" },
             new("colour", new("Kleur", "Colour"), new(
-                "Een omlijning en een lijn nemen de kleur van de tekst over. De andere twee houden hun eigen kleuren.",
-                "An outline and a line take the colour of the text. The other two keep their own colours."))
+                "Een omlijning en een lijn nemen de kleur van de tekst over. De andere houden hun eigen kleuren.",
+                "An outline and a line take the colour of the text. The others keep their own colours."))
             { PointsAt = ".example-coloured" },
             new("reader", new("Voor een schermlezer", "For a screen reader"), new(
                 "Een schermlezer slaat iconen over. De betekenis staat dus altijd in de tekst ernaast, of in de titel van een knop zonder tekst.",

@@ -109,8 +109,15 @@ read and raises `OnOpen` — the component does not know what a route is, so the
 host navigates.
 
 The round avatar carries the **severity**, not a decorative glyph: it is the
-one thing read before the words, and that slot is too valuable to waste. The
-category is a chip, and time is relative ("7 h ago"), because an inbox answers
+one thing read before the words, and that slot is too valuable to waste. A host
+in which every kind of thing has an icon of its own passes `IconFor`: the row then
+shows the icon of what it is about, and the title of a failure is red.
+
+```razor
+<CnNotificationBell OnOpen="GoTo" IconFor="@(item => MyIcons.For(item.SubjectType))" />
+```
+
+The category is a chip, and time is relative ("7 h ago"), because an inbox answers
 "how long has this been sitting here", not "what time was it".
 
 `RequiresAction` is not the same as unread. You can have read a failure and

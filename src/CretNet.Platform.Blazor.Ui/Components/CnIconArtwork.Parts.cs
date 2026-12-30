@@ -419,6 +419,41 @@ internal static partial class CnIconArtwork
             """<circle cx="12" cy="12" r="3"/>""",
             """<path d="M4 20 20 4"/>""",
             "#e05561", "#388ce7"),
+        CnIconKind.Bag => new(
+            """<path d="M5.6 8h12.8l1.1 12.5h-15z"/>""",
+            "",
+            """<path d="M8.8 10.8V7a3.2 3.2 0 0 1 6.4 0v3.8"/>""",
+            "#458fdc", "#388ce7"),
+        CnIconKind.Cart => new(
+            """<path d="M6 7.2h14.6l-1.9 7.6H7.7z"/>""",
+            """<path d="M2.6 4h2.6L6 7.2M11.2 9.8v2.6M15.2 9.8v2.6"/>""",
+            """<circle cx="9.2" cy="18.9" r="1.7"/><circle cx="17" cy="18.9" r="1.7"/>""",
+            "#e08a3c", "#eba545"),
+        CnIconKind.Warehouse => new(
+            """<path d="M3.5 9.4L12 4.4l8.5 5V20.3h-17z"/>""",
+            """<path d="M10.2 9.3h3.6"/>""",
+            """<path d="M7.5 13h9v7.3h-9z"/><path d="M7.5 16.6h9"/>""",
+            "#ca965b", "#eba545"),
+        CnIconKind.Chart => new(
+            """<rect x="4" y="12.5" width="4.2" height="8" rx="1"/><rect x="9.9" y="8.5" width="4.2" height="12" rx="1"/>""",
+            "",
+            """<rect x="15.8" y="4" width="4.2" height="16.5" rx="1"/>""",
+            "#4da96d", "#39ad64"),
+        CnIconKind.Bank => new(
+            """<path d="M3.4 9.6L12 4l8.6 5.6z"/><rect x="3.4" y="17.8" width="17.2" height="2.7" rx=".8"/>""",
+            "",
+            """<path d="M6.6 12.2v3.2M12 12.2v3.2M17.4 12.2v3.2"/>""",
+            "#d6a52a", "#eba545"),
+        CnIconKind.Person => new(
+            """<circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.3c.8-4.2 3.7-6.3 7.4-6.3s6.6 2.1 7.4 6.3z"/>""",
+            "",
+            "",
+            "#458fdc", "#388ce7"),
+        CnIconKind.Chat => new(
+            """<path d="M4 5h16v11h-8.5L7 19.8V16H4z"/>""",
+            """<path d="M8 9h8"/>""",
+            """<path d="M8 12.2h5"/>""",
+            "#8a63d2", "#9162dc"),
         _ => default,
     };
 }

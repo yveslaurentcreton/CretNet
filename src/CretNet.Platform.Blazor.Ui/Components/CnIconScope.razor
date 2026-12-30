@@ -1,8 +1,10 @@
 <CascadingValue Value="Appearance">
 <CascadingValue Value="ActionAppearance">
+<CascadingValue Value="Areas" IsFixed="true">
     <div class="cn-icon-scope" style="--cn-nav-icon-size: @((int)Appearance.NavigationSize)px;">
         @ChildContent
     </div>
+</CascadingValue>
 </CascadingValue>
 </CascadingValue>
 
@@ -11,6 +13,8 @@
     [Parameter, EditorRequired] public CnIconAppearance Appearance { get; set; } = new();
     /// <summary>Opt into independent action icons. Null preserves the original shared appearance.</summary>
     [Parameter] public CnActionIconAppearance? ActionAppearance { get; set; }
+    /// <summary>To which part of the application each kind of icon belongs. Soft icons take the colour of that part.</summary>
+    [Parameter] public CnIconAreas? Areas { get; set; }
     /// <summary>The part of the application whose icons follow this look, usually all of it.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
 }

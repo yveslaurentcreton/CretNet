@@ -13,7 +13,7 @@
     <h1 class="cn-page-title cn-page-title--standalone @(Icon.HasValue ? "cn-page-title--with-icon" : null)">
         @if (Icon is { } icon)
         {
-            <CnIcon Kind="icon" Role="CnIconRole.Entity" />
+            <CnIcon Kind="icon" Role="CnIconRole.Entity" Tile="true" />
         }
         <span>@Title</span>
     </h1>

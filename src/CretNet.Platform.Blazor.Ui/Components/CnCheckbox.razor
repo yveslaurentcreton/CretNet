@@ -1,15 +1,14 @@
+@using Microsoft.JSInterop
+@inject IJSRuntime JS
+
 <label class="cn-check-wrap @Class" style="@Style">
-    <input type="checkbox"
-           class="cn-check"
+    <input type="checkbox" @ref="_input"
+           class="cn-check @(Mixed ? "cn-check--partly" : null)"
            checked="@Value"
            disabled="@Disabled"
            @onchange="e => ValueChanged.InvokeAsync((bool)(e.Value ?? false))"
            @attributes="AdditionalAttributes" />
-    <span class="cn-check-box">
-        <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-            <path d="M3 8.5 6.2 11.7 13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-    </span>
+    <span class="cn-check-box"></span>
     @if (!string.IsNullOrEmpty(Label))
     {
         <span>@Label</span>
@@ -17,9 +16,12 @@
 </label>
 
 @code {
-    /// <summary>Whether the box is checked, for <c>@bind-Value</c>. There is no
-    /// third, undecided state.</summary>
+    /// <summary>Whether the box is checked, for <c>@bind-Value</c>.</summary>
     [Parameter] public bool Value { get; set; }
+
+    /// <summary>For a box that stands for several others: some of them are checked, not all.
+    /// It shows half of the tick while <see cref="Value"/> is off, and a click checks it.</summary>
+    [Parameter] public bool Partly { get; set; }
 
     /// <summary>Raised with the new state as soon as a person clicks the box or
     /// presses the space bar.</summary>
@@ -42,4 +44,25 @@
     /// <summary>Any other attribute, such as <c>aria-label</c> or
     /// <c>data-*</c>. It goes on the input itself.</summary>
     [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private ElementReference _input;
+    private bool _wasMixed;
+    private bool Mixed => Partly && !Value;
+
+    // For who listens: a browser has "mixed" only as a property of the element, so it takes a script,
+    // and a click drops it, so it is set again after every render.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!Mixed && !_wasMixed) return;
+        _wasMixed = Mixed;
+        try
+        {
+            await using var module = await JS.InvokeAsync<IJSObjectReference>("import", "./_content/CretNet.Platform.Blazor.Ui/Components/CnCheckbox.razor.js");
+            if (module is not null) await module.InvokeVoidAsync("mixed", _input, _wasMixed);
+        }
+        catch (JSDisconnectedException)
+        {
+            // The page is gone.
+        }
+    }
 }

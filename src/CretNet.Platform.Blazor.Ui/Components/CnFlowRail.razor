@@ -2,7 +2,7 @@
    checkmark once it is done; with Marks it shows how far it is instead. The current step stands
    out and is never clickable. *@
 
-<div class="cn-flowrail @Class">
+<div class="cn-flowrail @(Marks ? "cn-flowrail--marks" : null) @Class">
     @for (var i = 0; i < Steps.Count; i++)
     {
         var step = Steps[i];

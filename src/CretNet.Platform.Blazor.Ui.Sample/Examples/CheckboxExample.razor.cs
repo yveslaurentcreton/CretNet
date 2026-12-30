@@ -17,8 +17,8 @@ public partial class CheckboxExample
         Features =
         [
             new("toggle", new("Aan en uit", "On and off"), new(
-                "Klik op het vakje of op de tekst ernaast. De keuze telt meteen en er is geen derde stand.",
-                "Click the box or the text beside it. The choice counts at once and there is no third position."))
+                "Klik op het vakje of op de tekst ernaast. Het vakje geeft even mee en het vinkje tekent zich. De keuze telt meteen.",
+                "Click the box or the text beside it. The box gives way for a moment and the tick draws itself. The choice counts at once."))
             { PointsAt = ".example-active" },
             new("keyboard", new("Toetsenbord", "Keyboard"), new(
                 "Met Tab kom je op het vakje, dat dan een gekleurde rand krijgt. De spatiebalk zet het aan of uit.",
@@ -36,6 +36,10 @@ public partial class CheckboxExample
                 "In een lijst staat het vakje alleen, bijvoorbeeld om rijen te kiezen. Een schermlezer kan dan toch zeggen waarvoor het dient.",
                 "In a list the box stands alone, for example to choose rows. A screen reader can still say what it is for."))
             { PointsAt = "td .cn-check-box" },
+            new("partly", new("Een deel", "Some of them"), new(
+                "Een vakje dat voor andere staat, zoals bovenaan een lijst, toont een half vinkje als er maar enkele aan staan. Een klik zet ze allemaal aan.",
+                "A box that stands for others, such as the one above a list, shows half a tick when only some are on. A click turns them all on."))
+            { PointsAt = ".example-all" },
         ],
     };
 
@@ -45,6 +49,15 @@ public partial class CheckboxExample
     private bool _active = true;
     private bool _newsletter;
     private bool _agreed;
+
+    private void ChooseAll(bool chosen)
+    {
+        _chosen.Clear();
+        if (chosen)
+        {
+            _chosen.UnionWith(Invoices.Select(invoice => invoice.Id));
+        }
+    }
 
     private void Choose(Guid invoice, bool chosen)
     {

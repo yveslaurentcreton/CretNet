@@ -7,7 +7,16 @@
 </div>
 @if (Variant != "panel")
 {
-    <div class="demo-narrow">
-        <CnNotificationCenter @key="Variant" OnOpen="Open" FormatWhen="When" />
+    <div class="demo-narrow" style="--cn-area-sales:light-dark(#3b76cc,#8ab4f3);--cn-area-purchase:light-dark(#cf7130,#f2a469);--cn-area-money:light-dark(#b0820c,#e8c04c)">
+        @if (Variant == "subject")
+        {
+            <CnIconScope Appearance="new(CnIconStyle.Soft)" Areas="Areas">
+                <CnNotificationCenter OnOpen="Open" FormatWhen="When" IconFor="Subject" />
+            </CnIconScope>
+        }
+        else
+        {
+            <CnNotificationCenter @key="Variant" OnOpen="Open" FormatWhen="When" />
+        }
     </div>
 }

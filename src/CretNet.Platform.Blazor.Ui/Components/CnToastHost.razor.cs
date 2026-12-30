@@ -7,6 +7,9 @@ public partial class CnToastHost : IDisposable
 {
     [Inject] public CnToastService Toasts { get; set; } = default!;
 
+    /// <summary>Something that succeeded shows the mark of the look, which draws itself, instead of an icon.</summary>
+    [Parameter] public bool Marks { get; set; }
+
     /// <summary>The corner or edge of the screen where the toasts appear. The newest is always nearest to it.</summary>
     [Parameter] public CnToastPosition Position { get; set; } = CnToastPosition.BottomRight;
 

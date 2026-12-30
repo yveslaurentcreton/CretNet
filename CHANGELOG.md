@@ -1,3 +1,10 @@
+# [0.20.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.19.0...v0.20.0) (2026-12-30)
+
+
+### Features
+
+* **ui:** fold the menu per group, colour an icon by its area and draw the tick ([#29](https://github.com/yveslaurentcreton/CretNet/issues/29)) ([cdb8f10](https://github.com/yveslaurentcreton/CretNet/commit/cdb8f103deea336e406a420f83888bec51736016))
+
 # [0.19.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.18.1...v0.19.0) (2026-12-30)
 
 

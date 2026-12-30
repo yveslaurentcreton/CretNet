@@ -1,0 +1,94 @@
+@using CretNet.Platform.Blazor.Ui.Errors
+@using Microsoft.AspNetCore.Components.Routing
+@inherits ErrorBoundaryBase
+@implements IDisposable
+@inject NavigationManager Navigation
+@inject IServiceProvider Services
+
+@* Keeps an error to the place it happens in. What was there makes room for what went wrong and
+   a button that opens it again; going to another page does that by itself. ICnErrorHandler
+   hears of the error and chooses the words. *@
+
+@if (CurrentException is not { } exception || _words is null)
+{
+    @ChildContent
+}
+else if (Compact)
+{
+    <button type="button" class="cn-icon-btn cn-broke-sign @Class" title="@($"{_words.Title}. {TryAgainLabel}")"
+            aria-label="@($"{_words.Title}. {TryAgainLabel}")" @onclick="Recover">
+        <CnIcon Kind="CnIconKind.Warning" />
+    </button>
+}
+else
+{
+    <section class="cn-broke @(Page ? "cn-broke--page" : null) @Class" role="alert">
+        <CnIcon Kind="CnIconKind.Warning" />
+        @if (Page)
+        {
+            <h1 class="cn-broke-title">@_words.Title</h1>
+        }
+        else
+        {
+            <h2 class="cn-broke-title">@_words.Title</h2>
+        }
+        <p>@_words.Text</p>
+        @if (_words.Action is { } action)
+        {
+            <CnButton Role="CnButtonRole.Accent" Label="@action.Label" OnClick="action.Run" />
+        }
+        else
+        {
+            <CnButton Role="CnButtonRole.Accent" Icon="CnIconKind.ArrowSync" Label="@TryAgainLabel" OnClick="Recover" />
+        }
+        <details>
+            <summary>@CnLabels.WhatWentWrong</summary>
+            <code>@exception.GetType().Name: @exception.Message</code>
+        </details>
+    </section>
+}
+
+@code {
+    /// <summary>The name of what is in here, such as "Timer", for the words. Leave it out for a page.</summary>
+    [Parameter] public string? Part { get; set; }
+
+    /// <summary>It stands in the place of a whole page: it takes that room, and its title is the title of the page.</summary>
+    [Parameter] public bool Page { get; set; }
+
+    /// <summary>There is only room for an icon, as in a top bar. What went wrong is in its tooltip, and a click tries again.</summary>
+    [Parameter] public bool Compact { get; set; }
+
+    #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
+    /// <summary>The text of the button. Defaults to "Try again".</summary>
+    [Parameter] public string TryAgainLabel { get => field ?? CnLabels.TryAgain; set; } = null!;
+    #pragma warning restore BL0007
+
+    /// <summary>Extra CSS classes on what stands there after an error.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    private CnErrorWords? _words;
+    private bool _drawn = true;
+
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs e) => Recover();
+
+    protected override async Task OnErrorAsync(Exception exception)
+    {
+        _words = CnErrorHandler.Handle(Services, exception, Part);
+
+        // Two errors at once, such as two lists on one page, would leave nothing: Blazor empties the place for each error
+        // and does not draw the words a second time.
+        var another = !_drawn;
+        _drawn = false;
+        if (another)
+        {
+            await Task.Yield();
+            StateHasChanged();
+        }
+    }
+
+    protected override void OnAfterRender(bool firstRender) => _drawn = true;
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+}

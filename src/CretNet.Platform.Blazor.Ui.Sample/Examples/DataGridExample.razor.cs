@@ -67,6 +67,10 @@ public partial class DataGridExample
                 "Een lege lijst zegt dat in een paar woorden. Het scherm kan een eigen tekst meegeven.",
                 "An empty list says so in a few words. The screen can supply its own text."))
             { Steps = [GalleryStep.Type(".cn-grid-search input", "zzz")], PointsAt = ".cn-grid-empty" },
+            new("failed", new("Geen antwoord", "No answer"), new(
+                "Kwamen de rijen niet, dan zegt de lijst dat, met een knop om het opnieuw te proberen. Wat er al stond, blijft staan. De lijst zegt nooit dat er niets is.",
+                "When the rows did not come, the list says so, with a button to try again. What was there already stays. The list never says that there is nothing."))
+            { Variant = "failed", PointsAt = ".cn-grid-failed" },
         ],
     };
 
@@ -77,6 +81,11 @@ public partial class DataGridExample
     private string? _open;
 
     private Task<CnGridPage<SampleInvoice>> PageAsync(CnGridRequest request) => Task.FromResult(SampleInvoices.Page(request, _status));
+
+    private int _asked;
+
+    private Task<CnGridPage<SampleInvoice>> PageLaterAsync(CnGridRequest request) =>
+        _asked++ == 0 ? throw new HttpRequestException("Failed to fetch") : PageAsync(request);
 
     private string Pressed(SampleStatus? status) => _status == status ? "true" : "false";
 

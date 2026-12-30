@@ -125,7 +125,7 @@
 .rail .cn-nav-item { justify-content: center; padding: 10px; width: max(44px, calc(var(--cn-nav-icon-size, 16px) + 20px)); margin: 0 auto; }
 .rail .cn-sidebar { padding-left: 8px; padding-right: 8px; }
 /* In a rail the places of a group lie beside it, in the same order as in the menu. */
-@media (min-width: 901px) {
+@media (min-width: 761px) {
     .rail .cn-sidebar:has(.cn-nav-fold.is-open) { overflow: visible; }
     .rail .cn-nav-fold__sign { display: none; }
     .rail .cn-nav-fold__places { position: absolute; left: calc(100% + 8px); top: 0; z-index: 60; width: 216px; }
@@ -259,7 +259,7 @@
 .cn-attn:last-child { border-bottom: none; }
 
 /* ---------- responsive ---------- */
-@media (max-width: 900px) {
+@media (max-width: 760px) {
     .cn-shell, .cn-shell.rail { grid-template-columns: 1fr; }
 
     .cn-sidebar {
@@ -287,11 +287,70 @@
 }
 
 @media (max-width: 560px) {
-    .cn-topbar-search { display: none; }
     /* The title of the page says where one is; there is no room to say it twice. */
     .cn-topbar nav.cnb { display: none; }
     .cn-page-title { font-size: calc(var(--cn-size-xl, 20px) * .88); }
-    .cn-stats { grid-template-columns: 1fr; }
+    .cn-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+    .cn-stat .v { white-space: nowrap; }
+}
+
+/* ---------- the bar at the bottom of a phone (CnBottomBar) ---------- */
+.cn-bottombar {
+    display: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+    box-sizing: border-box; height: calc(var(--cn-h-low-bar, 60px) + env(safe-area-inset-bottom, 0px));
+    padding: 0 4px env(safe-area-inset-bottom, 0px);
+    background: var(--cn-low-bar, var(--cn-card));
+    box-shadow: 0 -1px 0 var(--cn-low-bar-line, var(--cn-stroke-soft));
+    -webkit-backdrop-filter: var(--cn-low-bar-blur, none);
+    backdrop-filter: var(--cn-low-bar-blur, none);
+}
+.cn-bottombar-item {
+    position: relative; display: grid; justify-items: center; align-content: center; gap: 4px;
+    padding: 0; border: 0; background: none; cursor: pointer;
+    color: var(--cn-text-2); font: var(--cn-weight-head, 500) var(--cn-size-xs, 11px)/1.2 var(--cn-font); text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.cn-bottombar-item .cn-icon { position: relative; width: 24px; height: 24px; transition: transform .24s var(--cn-ease, ease); }
+.cn-bottombar-item:active .cn-icon { transform: scale(.88); }
+.cn-bottombar-item:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: -3px; border-radius: var(--cn-corner-s, 7px); }
+.cn-bottombar-item.active { color: var(--cn-chosen-ink, var(--cn-accent)); font-weight: var(--cn-weight-strong, 600); }
+/* Where one is lies on a patch of its own, so that it does not depend on a colour. */
+.cn-bottombar-item::before { content: ""; position: absolute; top: calc(50% - 26px); left: 50%; width: 50px; height: 30px; margin-left: -25px; border-radius: var(--cn-corner-round, 15px); background: var(--cn-low-bar-chosen, var(--cn-chosen, var(--cn-accent-tint))); opacity: 0; transform: scaleX(.5); transition: opacity .16s, transform .24s var(--cn-ease, ease); }
+.cn-bottombar-item.active::before { opacity: 1; transform: none; }
+.cn-bottombar-count { position: absolute; left: calc(50% + 5px); top: calc(50% - 27px); min-width: 18px; padding: 0 5px; box-sizing: border-box; border-radius: var(--cn-corner-round, 9px); background: var(--cn-count, var(--cn-danger)); color: var(--cn-count-ink, var(--cn-accent-ink, #fff)); font: var(--cn-weight-strong, 700) var(--cn-size-xs, 11px)/18px var(--cn-font); text-align: center; }
+.cn-bottombar--inplace { display: grid; }
+
+@media (max-width: 760px) {
+    /* How much of the page lies under what stands at the bottom. */
+    :root { --cn-below: env(safe-area-inset-bottom, 0px); }
+    :root:has(.cn-shell .cn-bottombar):not(:has(.cn-btn--thumb-wide)) { --cn-below: calc(var(--cn-h-low-bar, 60px) + env(safe-area-inset-bottom, 0px)); }
+    :root:has(.cn-btn--thumb, .cn-btn--thumb-wide) { --cn-over-thumb: 66px; }
+    .cn-shell:has(.cn-bottombar) .cn-content { padding-bottom: calc(var(--cn-below) + 92px); }
+    .cn-bottombar:not(.cn-bottombar--inplace) { display: grid; position: fixed; z-index: 44; inset: auto 0 0; transition: transform .34s var(--cn-ease, ease), visibility .34s; }
+    /* What the page of one thing is for takes its place. */
+    .cn-shell:has(.cn-btn--thumb-wide) .cn-bottombar { transform: translateY(105%); visibility: hidden; }
+
+    /* ---------- what a page is for, near the thumb (CnButton.Thumb) ---------- */
+    .cn-btn--thumb {
+        position: fixed; z-index: 43; right: 16px; bottom: calc(var(--cn-below, 0px) + var(--cn-over-bar, 0px) + 16px);
+        width: 58px; height: 58px; padding: 0; justify-content: center;
+        border-radius: var(--cn-corner-thumb, 19px); box-shadow: var(--cn-lift, 0 10px 26px -4px rgba(0, 0, 0, .34));
+        transition: bottom .34s var(--cn-ease, ease);
+    }
+    .cn-btn--thumb .cn-icon { width: 26px; height: 26px; }
+    .cn-btn--thumb > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .cn-btn--thumb-wide {
+        position: fixed; z-index: 43; inset-inline: 16px; bottom: calc(var(--cn-below, 0px) + var(--cn-over-bar, 0px) + 14px);
+        width: auto; min-height: 50px; justify-content: center;
+        border-radius: var(--cn-corner-low-btn, 13px); font-size: var(--cn-size-l, 16px);
+        box-shadow: 0 24px 16px 30px var(--cn-ground); /* what scrolls under it fades */
+    }
+
+    /* An iPhone enlarges the page for a field with smaller letters, so no screen may make them smaller. */
+    :is(.cn-shell, .cn-overlay) :is(input:not([type="checkbox"], [type="radio"]), select, textarea, [contenteditable="true"]) { font-size: var(--cn-size-field-low, 16px) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cn-bottombar, .cn-bottombar-item .cn-icon, .cn-bottombar-item::before, .cn-btn--thumb { transition: none; }
 }
 
 /* Ultrawide: auto-fit lets an extra stat/resume card

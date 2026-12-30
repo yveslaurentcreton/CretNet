@@ -56,6 +56,10 @@ public partial class PickerExample
                 "Is er geen resultaat, dan zegt de lijst dat. De knoppen onderaan blijven staan, zodat je uitgebreid kunt zoeken of iets nieuws kunt maken.",
                 "When there is no result, the list says so. The buttons at the bottom stay, so you can do an advanced search or make something new."))
             { Steps = [GalleryStep.Type(Field, "zzz")], PointsAt = ".cn-picker-empty" },
+            new("no-answer", new("Geen antwoord", "No answer"), new(
+                "Kwam er geen antwoord, dan zegt de lijst dat. Typ verder of open ze opnieuw, en ze zoekt nog eens.",
+                "When there was no answer, the list says so. Type on or open it again, and it searches once more."))
+            { Steps = [GalleryStep.Click(".example-broken .cn-picker-input")], PointsAt = ".cn-picker-failed", Height = 200 },
             new("add", new("Iets nieuws maken", "Making something new"), new(
                 "De knop \"Nieuw…\" onderaan de lijst opent een venster van de app. Wat je daar bewaart, is meteen gekozen.",
                 "The button \"Nieuw…\" (New) at the bottom of the list opens a dialog of the application. What you save there is picked at once."))
@@ -96,6 +100,8 @@ public partial class PickerExample
     private Guid? _contact;
 
     protected override void OnInitialized() => _form = new EditContext(_link);
+
+    private static Task<IReadOnlyList<CnPickerItem>> NoAnswerAsync(string? search) => throw new HttpRequestException("Failed to fetch");
 
     private static Task<IReadOnlyList<CnPickerItem>> FindAsync(string? search) =>
         Task.FromResult<IReadOnlyList<CnPickerItem>>(

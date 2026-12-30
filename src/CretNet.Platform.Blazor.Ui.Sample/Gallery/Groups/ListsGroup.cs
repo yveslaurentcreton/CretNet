@@ -16,5 +16,6 @@ internal static class ListsGroup
         AvatarExample.Entry,
         CardExample.Entry,
         ReorderExample.Entry,
+        SwipeExample.Entry,
     ]);
 }

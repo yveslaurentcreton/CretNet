@@ -1,0 +1,20 @@
+@* An offer that breaks the first time, and is there when it is opened again. *@
+<p class="demo-caption">Offerte 2026-014 voor Contoso, geldig tot 28 januari.</p>
+
+@code {
+    /// <summary>What goes wrong the next time it opens. It happens once.</summary>
+    public sealed class Trouble
+    {
+        public Exception? Next { get; set; }
+    }
+
+    [Parameter, EditorRequired] public Trouble Has { get; set; } = default!;
+
+    protected override void OnInitialized()
+    {
+        var exception = Has.Next;
+        Has.Next = null;
+        if (exception is not null)
+            throw exception;
+    }
+}

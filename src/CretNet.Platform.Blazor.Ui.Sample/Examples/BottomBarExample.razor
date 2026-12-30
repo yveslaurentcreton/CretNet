@@ -1,0 +1,13 @@
+@implements IGalleryExample
+
+@* In an application the bar lies at the bottom of the screen of a phone. InPlace shows it here at any width. *@
+<CnIconScope Appearance="new(CnIconStyle.Line)">
+    <div style="max-width:390px">
+        <CnBottomBar Label="Snel naar" InPlace>
+            <CnBottomBarItem Label="Start" Icon="CnIconKind.Home" Href="#cnbottombar" Current="@(_at == "Start")" />
+            <CnBottomBarItem Label="Opvolging" Icon="CnIconKind.Bell" OnClick="@(() => _at = "Opvolging")" Current="@(_at == "Opvolging")" Count="16" />
+            <CnBottomBarItem Label="Taken" Icon="CnIconKind.TaskCheck" OnClick="@(() => _at = "Taken")" Current="@(_at == "Taken")" />
+            <CnBottomBarItem Label="Menu" Icon="CnIconKind.Menu" OnClick="@(() => _at = "Menu")" Current="@(_at == "Menu")" />
+        </CnBottomBar>
+    </div>
+</CnIconScope>

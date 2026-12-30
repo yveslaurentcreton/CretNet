@@ -4,4 +4,5 @@
     <CnButton Label="Nieuwe offerte" Role="CnButtonRole.Accent" Icon="CnIconKind.Add" OnClick="AddAsync" Class="example-new" />
     <CnButton Label="Offerte bewerken" Icon="CnIconKind.Edit" OnClick="EditAsync" Class="example-edit" />
     <CnButton Label="Breed venster" OnClick="OpenWideAsync" Class="example-wide" />
+    <CnButton Label="Venster dat misloopt" OnClick="@(() => Dialogs.ShowAsync<BrokenDialog, bool>("Offerte versturen"))" Class="example-broken" />
 </div>

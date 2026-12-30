@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace CretNet.Platform.Blazor.Ui.Extensions;
 
@@ -22,8 +23,12 @@ public static class ServiceCollectionExtensions
         services.AddScoped(provider => new Theme.CnThemeService(
             provider.GetRequiredService<Microsoft.JSInterop.IJSRuntime>(), accent));
         services.AddScoped<Dialogs.CnDialogService>();
+        services.AddScoped<Touch.CnTouch>();
         services.AddScoped<Toasts.CnToastService>();
         services.AddScoped<Navigation.CnBreadcrumbService>();
+
+        // A host that has words of its own registers its handler, before or after this call.
+        services.TryAddScoped<Errors.ICnErrorHandler, Errors.CnErrorHandler>();
 
         // The inbox needs a transport the host owns; without one there is
         // nothing to keep state about, so the state only registers when a

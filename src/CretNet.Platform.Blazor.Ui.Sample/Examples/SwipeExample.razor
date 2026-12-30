@@ -1,0 +1,12 @@
+@implements IGalleryExample
+
+<div class="demo-card-item @(Variant is null ? null : $"example-swipe-{Variant}")" style="padding:0;overflow:hidden;max-width:390px">
+    @foreach (var task in Tasks)
+    {
+        <CnSwipe @key="task" Icon="CnIconKind.Checkmark" OnRight="() => Toggle(task)" Class="@(Variant is not null && task == Tasks[0] ? $"is-moving {(Variant == "far" ? "is-far" : null)}" : null)">
+            <div style="padding:12px 14px">
+                <CnCheckbox Label="@task" Value="_done.Contains(task)" ValueChanged="_ => Toggle(task)" />
+            </div>
+        </CnSwipe>
+    }
+</div>

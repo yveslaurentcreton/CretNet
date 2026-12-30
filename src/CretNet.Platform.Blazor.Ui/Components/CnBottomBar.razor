@@ -1,0 +1,16 @@
+@* The places one goes to most, at the bottom of a phone and so near the thumb. On a wider screen
+   the menu stands beside the page and this bar is not there. A page with a wide button at the
+   bottom (CnThumb.Wide) takes its place. *@
+
+<nav class="cn-bottombar @(InPlace ? "cn-bottombar--inplace" : null)" aria-label="@Label">
+    @ChildContent
+</nav>
+
+@code {
+    /// <summary>What a screen reader calls the bar, such as "Quickly to".</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>Shows it where it stands and at any width, for an example or a preview.</summary>
+    [Parameter] public bool InPlace { get; set; }
+    /// <summary>At most five <c>CnBottomBarItem</c>s, so that each is wide enough for a thumb.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+}

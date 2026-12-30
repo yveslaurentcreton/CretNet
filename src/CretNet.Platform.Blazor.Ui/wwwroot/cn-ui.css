@@ -1157,6 +1157,64 @@ select.cn-input:disabled { cursor: default; }
     border-top: 1px solid var(--cn-dialog-line, var(--cn-stroke-soft));
 }
 
+/* A long name does not push a button off a narrow screen. */
+@media (max-width: 760px) {
+    .cn-btn { max-width: 100%; }
+    .cn-btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* On a phone it comes from below, near the thumb, and one pulls it down again (cn-touch.js). It stands above the keyboard. */
+@media (max-width: 760px) {
+    .cn-overlay { inset-block-end: var(--cn-keyboard, 0px); align-items: flex-end; padding: 0; }
+    .cn-overlay-backdrop { inset-block-end: calc(-1 * var(--cn-keyboard, 0px)); animation: cn-veil-in .2s ease; }
+    .cn-dialog {
+        max-width: none !important; /* the host gives a width for a wider screen */
+        max-height: min(92dvh, calc(var(--cn-in-sight, 100dvh) - 20px));
+        border-radius: var(--cn-corner-low, 20px) var(--cn-corner-low, 20px) 0 0;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        transition: transform .26s var(--cn-ease, ease);
+        animation: cn-from-below .34s var(--cn-ease, ease);
+    }
+    .cn-dialog-header, .cn-dialog-body, .cn-dialog-footer { padding-inline: min(18px, var(--cn-pad-dialog, 16px)); }
+    .cn-dialog-header { position: relative; padding-top: 24px; touch-action: none; }
+    .cn-dialog-header::before { content: ""; position: absolute; top: 9px; left: 50%; width: 40px; height: 5px; margin-left: -20px; border-radius: var(--cn-corner-round, 3px); background: var(--cn-stroke); }
+    .cn-dialog-body { overscroll-behavior: contain; }
+    .cn-dialog-footer .cn-btn:not(.cn-btn--icononly) { flex: 1; justify-content: center; min-height: var(--cn-h-low, 46px); }
+}
+@keyframes cn-from-below { from { transform: translateY(100%); } }
+@keyframes cn-veil-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+    .cn-dialog, .cn-overlay-backdrop { animation: none; transition: none; }
+}
+
+/* ---------- CnErrorBoundary ---------- */
+.cn-broke { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 24px 16px; text-align: center; }
+.cn-broke--page { min-height: min(420px, 60dvh); }
+.cn-broke > .cn-icon { width: 36px; height: 36px; color: var(--cn-danger); }
+.cn-broke-title { margin: 0; font: var(--cn-weight-title, 600) var(--cn-size-xl, 20px)/1.25 var(--cn-font-title, var(--cn-font)); }
+.cn-broke:not(.cn-broke--page) .cn-broke-title { font-size: var(--cn-size-dialog, 16px); }
+.cn-broke p { max-width: 44ch; margin: 0 0 8px; color: var(--cn-text-2); }
+.cn-broke details { max-width: min(60ch, 100%); margin-top: 14px; color: var(--cn-text-2); font-size: var(--cn-size-s, 12px); }
+.cn-broke summary { cursor: pointer; }
+.cn-broke code { display: block; margin-top: 6px; overflow-wrap: anywhere; }
+.cn-broke-sign .cn-icon { color: var(--cn-danger); }
+
+/* ---------- CnSwipe ---------- */
+.cn-swipe { min-width: 0; touch-action: pan-y; }
+.cn-swipe-front { transition: transform .28s var(--cn-ease, ease); }
+.cn-swipe--row { position: relative; }
+/* Only while it moves: a menu that opens in the row may stick out of it. */
+.cn-swipe--row.is-moving { overflow: hidden; }
+/* Behind the row, and only in sight while it moves. */
+.cn-swipe-behind { position: absolute; inset: 0; display: none; align-items: center; padding-left: 20px; background: var(--cn-accent); color: var(--cn-accent-ink, #fff); }
+.cn-swipe.is-moving > .cn-swipe-behind { display: flex; }
+.cn-swipe.is-moving > .cn-swipe-front { background: var(--cn-sheet, var(--cn-card)); }
+.cn-swipe-behind .cn-icon { width: 22px; height: 22px; opacity: .4; transform: scale(.7); transition: opacity .16s, transform .24s var(--cn-ease, ease); }
+.cn-swipe.is-far > .cn-swipe-behind .cn-icon { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+    .cn-swipe-front, .cn-swipe-behind .cn-icon { transition: none; }
+}
+
 /* ---------- Chips (filters / selection tray) ---------- */
 .cn-chip-row {
     display: flex;
@@ -1405,6 +1463,7 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-grid-search { width: min(320px, 100%); }
+@media (max-width: 760px) { .cn-grid-search { width: 100%; } }
 
 /* The toolbar's actions are one unbreakable group, kept on the right when the
    toolbar wraps. */
@@ -1557,6 +1616,21 @@ tr.cn-sort-placeholder > td {
     padding: 20px 0;
 }
 
+/* The list did not get its rows. What was there before stays below it. */
+.cn-grid-failed {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 10px;
+    padding: 10px 14px;
+    border: 1px solid var(--cn-danger);
+    border-radius: var(--cn-corner-s, 6px);
+    background: var(--cn-danger-tint);
+}
+.cn-grid-failed > .cn-icon { flex: none; width: 18px; height: 18px; color: var(--cn-danger); }
+.cn-grid-failed > span { flex: 1 1 220px; }
+
 .cn-grid-footer {
     display: flex;
     align-items: center;
@@ -1705,6 +1779,8 @@ tr.cn-sort-placeholder > td {
     text-align: center;
     font-size: var(--cn-size, 13px);
 }
+
+.cn-picker-failed { color: var(--cn-danger); }
 
 /* Rich rows (title + context + meta), Recent/All groups and the
    dropdown footer with advanced search and quick-create. */
@@ -3163,6 +3239,14 @@ tr:hover .cn-task-more,
 
 .cn-toast-host[class*="bottom"] .cn-toast { animation-name: cn-toast-in-up; }
 @keyframes cn-toast-in-up { from { opacity: 0; transform: translateY(6px) scale(.98); } }
+
+/* On a phone it takes the whole width, above whatever lies at the bottom (cn-shell.css). */
+@media (max-width: 760px) {
+    .cn-toast-host { inset-inline: 0; max-width: none; padding: 12px; align-items: stretch; transform: none; }
+    .cn-toast-host[class*="bottom"] { bottom: calc(var(--cn-below, 0px) + var(--cn-over-bar, 0px) + var(--cn-over-thumb, 0px)); }
+    .cn-toast-host[class*="top"] { top: env(safe-area-inset-top, 0px); }
+    .cn-toast { width: auto; }
+}
 
 /* The severity lives in a 3px rail and the icon, not in the whole card —
    otherwise a saved record shouts as loudly as a failure. */

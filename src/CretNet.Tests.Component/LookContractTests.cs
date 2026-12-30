@@ -17,7 +17,7 @@ public sealed partial class LookContractTests
     // Not a matter of taste: a control or the layout of a host fills these in.
     private static readonly string[] Measured =
     [
-        "--cn-bar-pct", "--cn-done", "--cn-gantt-", "--cn-nav-icon-size", "--cn-nc-tone", "--cn-page-", "--cn-toast-tone", "--cn-unit-chars", "--cn-swatch", "--cn-icon-",
+        "--cn-bar-pct", "--cn-below", "--cn-over-bar", "--cn-over-thumb", "--cn-keyboard", "--cn-in-sight", "--cn-done", "--cn-gantt-", "--cn-nav-icon-size", "--cn-nc-tone", "--cn-page-", "--cn-toast-tone", "--cn-unit-chars", "--cn-swatch", "--cn-icon-",
         // Colours with one meaning, on the page about colours: what happened, a calendar, Markdown. The rest are older names of a value.
         "--cn-lane-", "--cn-md-", "--cn-surface", "--cn-bg", "--cn-border", "--cn-text-muted", "--cn-accent-strong", "--cn-radius", "--cn-shadow",
     ];

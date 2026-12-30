@@ -1,0 +1,40 @@
+@inject IServiceProvider Services
+@using CretNet.Platform.Blazor.Ui.Touch
+@using Microsoft.Extensions.DependencyInjection
+
+@* Something one can also do with a finger: swipe a row to finish it, or a page to go to the next one.
+   It is a shortcut, so the same must be possible in another way. A mouse and a keyboard do not
+   notice it, and neither does scrolling up and down. *@
+
+<div class="cn-swipe @(Icon is null ? null : "cn-swipe--row") @Class">
+    @if (Icon is { } icon)
+    {
+        <span class="cn-swipe-behind" aria-hidden="true"><CnIcon Kind="icon" /></span>
+    }
+    <div class="cn-swipe-front">@ChildContent</div>
+    @* cn-touch.js presses these. *@
+    @if (OnRight.HasDelegate)
+    {
+        <button type="button" hidden data-cn-swipe="right" @onclick="OnRight" @onclick:stopPropagation></button>
+    }
+    @if (OnLeft.HasDelegate)
+    {
+        <button type="button" hidden data-cn-swipe="left" @onclick="OnLeft" @onclick:stopPropagation></button>
+    }
+</div>
+
+@code {
+    /// <summary>What moves along with the finger.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    /// <summary>Raised after a swipe to the right.</summary>
+    [Parameter] public EventCallback OnRight { get; set; }
+    /// <summary>Raised after a swipe to the left.</summary>
+    [Parameter] public EventCallback OnLeft { get; set; }
+    /// <summary>For a row: the icon that comes in sight behind it and says what a swipe to the right does.</summary>
+    [Parameter] public CnIconKind? Icon { get; set; }
+    /// <summary>Extra CSS classes on the outer element.</summary>
+    [Parameter] public string? Class { get; set; }
+
+    protected override Task OnAfterRenderAsync(bool firstRender) =>
+        firstRender ? Services.GetService<CnTouch>()?.EnsureAsync() ?? Task.CompletedTask : Task.CompletedTask;
+}

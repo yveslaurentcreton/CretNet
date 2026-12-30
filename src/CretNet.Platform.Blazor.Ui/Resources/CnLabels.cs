@@ -57,6 +57,8 @@ public static class CnLabels
     public static string Next => ResourceManager.GetString(nameof(Next), CultureInfo.CurrentUICulture)!;
     public static string NextMonth => ResourceManager.GetString(nameof(NextMonth), CultureInfo.CurrentUICulture)!;
     public static string No => ResourceManager.GetString(nameof(No), CultureInfo.CurrentUICulture)!;
+    public static string NoAnswer => ResourceManager.GetString(nameof(NoAnswer), CultureInfo.CurrentUICulture)!;
+    public static string NoAnswerText => ResourceManager.GetString(nameof(NoAnswerText), CultureInfo.CurrentUICulture)!;
     public static string NoOpenActions => ResourceManager.GetString(nameof(NoOpenActions), CultureInfo.CurrentUICulture)!;
     public static string NothingArchived => ResourceManager.GetString(nameof(NothingArchived), CultureInfo.CurrentUICulture)!;
     public static string NothingFound => ResourceManager.GetString(nameof(NothingFound), CultureInfo.CurrentUICulture)!;
@@ -90,6 +92,10 @@ public static class CnLabels
     public static string Unread => ResourceManager.GetString(nameof(Unread), CultureInfo.CurrentUICulture)!;
     public static string Value => ResourceManager.GetString(nameof(Value), CultureInfo.CurrentUICulture)!;
     public static string View => ResourceManager.GetString(nameof(View), CultureInfo.CurrentUICulture)!;
+    public static string WentWrong => ResourceManager.GetString(nameof(WentWrong), CultureInfo.CurrentUICulture)!;
+    public static string WentWrongIn => ResourceManager.GetString(nameof(WentWrongIn), CultureInfo.CurrentUICulture)!;
+    public static string WentWrongText => ResourceManager.GetString(nameof(WentWrongText), CultureInfo.CurrentUICulture)!;
+    public static string WhatWentWrong => ResourceManager.GetString(nameof(WhatWentWrong), CultureInfo.CurrentUICulture)!;
     public static string Yes => ResourceManager.GetString(nameof(Yes), CultureInfo.CurrentUICulture)!;
     public static string Yesterday => ResourceManager.GetString(nameof(Yesterday), CultureInfo.CurrentUICulture)!;
     public static string YouAreAllCaughtUp => ResourceManager.GetString(nameof(YouAreAllCaughtUp), CultureInfo.CurrentUICulture)!;

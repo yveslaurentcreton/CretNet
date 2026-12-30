@@ -1,0 +1,21 @@
+@implements IGalleryExample
+
+@* The class rail is what cn-shell.css looks at. It stands on the shell of an application, around the menu and the page. *@
+<CnIconScope Appearance="new(CnIconStyle.Line)">
+    <div class="@(Variant == "rail" ? "rail" : null)" style="min-height:@(Variant == "rail" ? "210px" : "0")">
+        <nav class="example-menu" aria-label="Menu" style="display:grid;gap:2px;width:@(Variant == "rail" ? "46px" : "216px")">
+            <a class="cn-nav-item" style="box-sizing:border-box" title="Start"><CnIcon Kind="CnIconKind.Home" Role="CnIconRole.Entity" /><span class="cn-nav-label">Start</span></a>
+            @foreach (var (name, icon, places) in Groups)
+            {
+                <CnNavGroup Label="@name" Icon="icon" Open="_open == name" OpenChanged="open => _open = open ? name : null" Current="@(name == "Verkoop")">
+                    @foreach (var (place, sign) in places)
+                    {
+                        <a class="cn-nav-item @(place == "Klanten" ? "active" : null)" style="box-sizing:border-box">
+                            <CnIcon Kind="sign" Role="CnIconRole.Entity" /><span class="cn-nav-label">@place</span>
+                        </a>
+                    }
+                </CnNavGroup>
+            }
+        </nav>
+    </div>
+</CnIconScope>

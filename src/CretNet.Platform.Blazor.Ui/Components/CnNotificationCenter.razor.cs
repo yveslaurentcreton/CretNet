@@ -14,6 +14,10 @@ public partial class CnNotificationCenter : IDisposable
     /// <summary>Runs on a click on the cross. The inbox does not hide itself; whatever holds it does.</summary>
     [Parameter] public EventCallback OnClose { get; set; }
 
+    /// <summary>The icon of what a notification is about, the same as that thing has elsewhere in the application. Without
+    /// it, or when it gives null, the icon says how serious the notification is.</summary>
+    [Parameter] public Func<CnNotificationItem, CnIconKind?>? IconFor { get; set; }
+
     // Resource-backed defaults; hosts may override wording with their own resources.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.
     /// <summary>The title of the inbox. Defaults to "Notifications".</summary>

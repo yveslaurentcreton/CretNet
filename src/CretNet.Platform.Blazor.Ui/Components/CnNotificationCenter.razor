@@ -6,7 +6,9 @@
    button archives.
 
    The avatar carries the severity rather than a decorative glyph — it is the
-   thing you want to read before the words. *@
+   thing you want to read before the words. A host that has an icon for what a
+   notification is about shows that one instead; the title then says in red
+   that something went wrong. *@
 
 <section class="cn-nc" aria-label="@Title">
     <div class="cn-nc-head">
@@ -89,7 +91,14 @@
     private RenderFragment RenderRow(CnNotificationItem item) =>
     @<div class="cn-nc-row cn-nc-row--@Tone(item.Severity) @(item.ReadAt is null ? "unread" : null)"
           role="button" tabindex="0" @onclick="() => OpenAsync(item)">
-        <span class="cn-nc-av"><CnIcon Kind="Icon(item.Severity)" /></span>
+        @if (IconFor?.Invoke(item) is { } subject)
+        {
+            <CnIcon Kind="subject" Role="CnIconRole.Entity" Tile />
+        }
+        else
+        {
+            <span class="cn-nc-av"><CnIcon Kind="Icon(item.Severity)" /></span>
+        }
         <span class="cn-nc-copy">
             <span class="cn-nc-title">@item.Title</span>
             @if (!string.IsNullOrWhiteSpace(item.Message))

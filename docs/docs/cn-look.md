@@ -1,7 +1,7 @@
 # A look of your own
 
 How a control works is the same in every application. How it looks is a list of
-values: colours, letters, corners, heights, edges, movement, and the mark that says
+values: colours, letters, corners, heights, room, edges, movement, and the mark that says
 how far something is. A look is one style sheet that gives those values.
 
 ```css
@@ -45,12 +45,39 @@ registration. Nobody can then choose another:
 builder.Services.AddCretNetBlazorUi(CnThemeService.AccentOfLook);
 ```
 
+## Icons in the colour of their area
+
+Soft icons (`CnIconStyle.Soft`) have one colour, of the part of the application they belong to.
+Say once which kind belongs where, and let the look give the colours:
+
+```razor
+<CnIconScope Appearance="new(CnIconStyle.Soft)" Areas="Areas">
+
+private static readonly CnIconAreas Areas = new(new Dictionary<CnIconKind, string>
+{
+    [CnIconKind.People] = "sales",
+    [CnIconKind.Boxes] = "stock",
+});
+```
+
+```css
+:root {
+    --cn-area-sales: light-dark(#3b76cc, #8ab4f3);
+    --cn-area-stock: light-dark(#96704a, #cfa679);
+}
+```
+
+The names of the areas are yours. An icon without an area is grey. `Tile` on `CnIcon` puts it on a
+tile in a light shade of its colour, as `CnPageTitle` does.
+
 ## The mark
 
 `CnMark` shows how far something is, from 0 to 1. `CnBadge`, `CnStatusOption` and
 `CnFlowStep` have a `Done` that shows the same mark. Give it another shape with `--cn-mark`: a
 picture of which only the outline counts, with its size in `--cn-mark-w` and `--cn-mark-h`.
-It fills up from left to right, in `--cn-accent` over `--cn-wait`.
+It fills up from left to right, in `--cn-accent` over `--cn-wait`. `CnToastHost` and `CnFlowRail`
+show it too when `Marks` is on. The tick in a checkbox has a shape of its own, `--cn-tick`, which can
+be the same picture.
 
 ## In the library itself
 

@@ -114,8 +114,11 @@ public sealed record CnTimelineLane
 
     public IReadOnlyList<CnTimelineSegment> Segments { get; init; } = [];
 
-    /// <summary>Draws the lane thinner, for a secondary lane.</summary>
+    /// <summary>Draws the lane thinner, for a secondary lane. With a <see cref="CnTimelineSegment.Text"/> in it the
+    /// lane keeps its height, so the text can be read.</summary>
     public bool Thin { get; init; }
+
+    internal bool IsLow => Thin && Segments.All(segment => string.IsNullOrEmpty(segment.Text));
 }
 
 /// <summary>

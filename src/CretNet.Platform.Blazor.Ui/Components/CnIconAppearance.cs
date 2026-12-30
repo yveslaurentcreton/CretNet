@@ -20,10 +20,13 @@ public enum CnIconStyle
     Line,
     /// <summary>Thin strokes in a lightened category colour.</summary>
     LineCategory,
+    /// <summary>A light fill and a line in one colour: that of the part of the application a thing belongs to
+    /// (<see cref="CnIconAreas"/>), by day and by night.</summary>
+    Soft,
 }
 
 /// <summary>The drawing of an icon (the "style" axis of the icon settings).</summary>
-public enum CnIconFamily { Outline, Natural, Porcelain, Line }
+public enum CnIconFamily { Outline, Natural, Porcelain, Line, Soft }
 
 /// <summary>The colouring of an icon (the "colour" axis of the icon settings).</summary>
 public enum CnIconColorMode { Own, Category }
@@ -35,6 +38,7 @@ public static class CnIconStyleExtensions
         CnIconStyle.Natural or CnIconStyle.Category => CnIconFamily.Natural,
         CnIconStyle.Porcelain or CnIconStyle.PorcelainCategory => CnIconFamily.Porcelain,
         CnIconStyle.Line or CnIconStyle.LineCategory => CnIconFamily.Line,
+        CnIconStyle.Soft => CnIconFamily.Soft,
         _ => CnIconFamily.Outline,
     };
 
@@ -42,7 +46,7 @@ public static class CnIconStyleExtensions
         style is CnIconStyle.Category or CnIconStyle.PorcelainCategory or CnIconStyle.LineCategory
             ? CnIconColorMode.Category : CnIconColorMode.Own;
 
-    /// <summary>Combines both axes; Outline has no colour mode.</summary>
+    /// <summary>Combines both axes; Outline has no colour mode, and Soft takes the colour of an area.</summary>
     public static CnIconStyle Compose(CnIconFamily family, CnIconColorMode color) => (family, color) switch
     {
         (CnIconFamily.Natural, CnIconColorMode.Category) => CnIconStyle.Category,
@@ -51,6 +55,7 @@ public static class CnIconStyleExtensions
         (CnIconFamily.Porcelain, _) => CnIconStyle.Porcelain,
         (CnIconFamily.Line, CnIconColorMode.Category) => CnIconStyle.LineCategory,
         (CnIconFamily.Line, _) => CnIconStyle.Line,
+        (CnIconFamily.Soft, _) => CnIconStyle.Soft,
         _ => CnIconStyle.Outline,
     };
 
@@ -64,7 +69,7 @@ public static class CnIconStyleExtensions
 
 public enum CnIconIntensity { Normal, Quiet }
 
-public enum CnNavigationIconSize { Small = 18, Medium = 22, Large = 26 }
+public enum CnNavigationIconSize { Small = 18, Regular = 20, Medium = 22, Large = 26 }
 
 /// <summary>Immutable presentation choices, with persistence owned by the host.</summary>
 public sealed record CnIconAppearance(

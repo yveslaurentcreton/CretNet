@@ -26,6 +26,10 @@ public partial class ToastExample
                 "Ze staan voor gelukt, informatie, waarschuwing en fout. Je herkent ze aan het icoon en aan de kleur van de smalle rand.",
                 "They stand for success, information, warning and error. You recognise them by the icon and the colour of the narrow edge."))
             { PointsAt = ".cn-toast-ico" },
+            new("marks", new("Het teken van de stijl", "The mark of the look"), new(
+                "Wat gelukt is, kan het teken krijgen dat ook elders zegt dat iets klaar is. Het tekent zich als de melding verschijnt.",
+                "What succeeded can have the mark that says elsewhere that something is done. It draws itself when the message appears."))
+            { Variant = "marks", PointsAt = ".cn-toast .cn-mark" },
             new("duration", new("Hoelang ze blijft", "How long it stays"), new(
                 "Een melding blijft vijf seconden staan en een fout negen, tenzij een scherm iets anders kiest. Het streepje onderaan toont hoeveel tijd er nog is.",
                 "A message stays for five seconds and an error for nine, unless a screen chooses otherwise. The stripe at the bottom shows how much time is left."))

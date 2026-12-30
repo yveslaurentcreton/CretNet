@@ -19,6 +19,10 @@ public partial class CnNotificationBell : IDisposable
     /// shows its top-bar icons as entities passes <see cref="CnIconRole.Entity"/>.</summary>
     [Parameter] public CnIconRole? IconRole { get; set; }
 
+    /// <summary>The icon of what a notification is about, the same as that thing has elsewhere in the application. Without
+    /// it, or when it gives null, the icon says how serious the notification is.</summary>
+    [Parameter] public Func<CnNotificationItem, CnIconKind?>? IconFor { get; set; }
+
     // Resource-backed chrome strings, with host overrides; passed straight
     // through to the panel so a host localises in one place.
     #pragma warning disable BL0007 // Pure resource fallback stays culture-aware; explicit parameter values remain unchanged.

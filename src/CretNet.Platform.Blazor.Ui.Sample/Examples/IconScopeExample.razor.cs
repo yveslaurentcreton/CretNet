@@ -56,9 +56,9 @@ public partial class IconScopeExample
                 "The same icons with less vivid colours."))
             { Steps = [GalleryStep.Click($"{Intensity}:nth-child(2)")], PointsAt = $"{Intensity}:nth-child(2), .example-menu" },
             new("size", new("Grootte in het menu", "Size in the menu"), new(
-                "18, 22 of 26 beeldpunten. Dat geldt alleen voor het menu, de rest van het scherm verandert niet.",
-                "18, 22 or 26 pixels. That is only for the menu, the rest of the screen does not change."))
-            { Steps = [GalleryStep.Click($"{Size}:nth-child(3)")], PointsAt = $"{Size}:nth-child(3), .example-menu" },
+                "18, 20, 22 of 26 beeldpunten. Dat geldt alleen voor het menu, de rest van het scherm verandert niet.",
+                "18, 20, 22 or 26 pixels. That is only for the menu, the rest of the screen does not change."))
+            { Steps = [GalleryStep.Click($"{Size}:nth-child(4)")], PointsAt = $"{Size}:nth-child(4), .example-menu" },
             new("depth", new("Diepte", "Depth"), new(
                 "Een lichte schaduw en een verloop in de kleur. Zonder zijn de iconen vlak, zoals hier. Bij een dunne lijn of een omlijning kun je ze niet kiezen.",
                 "A light shadow and a gradient in the colour. Without it the icons are flat, as here. You cannot choose it for a thin line or an outline."))

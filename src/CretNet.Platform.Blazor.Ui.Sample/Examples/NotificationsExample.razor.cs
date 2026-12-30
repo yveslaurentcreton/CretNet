@@ -38,6 +38,10 @@ public partial class NotificationsExample
                 "Het ronde icoon zegt of iets lukte, misging, een waarschuwing is of gewoon nieuws.",
                 "The round icon says whether something succeeded, failed, is a warning or is simply news."))
             { PointsAt = ".cn-nc-av" },
+            new("subject", new("Waarover het gaat", "What it is about"), new(
+                "Heeft de toepassing een icoon voor waar een melding over gaat, dan staat dat er in de plaats, hetzelfde als elders. Wat misging, staat dan in het rood.",
+                "When the application has an icon for what a notification is about, that one stands there instead, the same as elsewhere. What failed is then in red."))
+            { Variant = "subject", PointsAt = ".cn-nc-row > .cn-icon" },
             new("origin", new("Herkomst en tijd", "Origin and time"), new(
                 "Onderaan elke melding staat waar ze vandaan komt en hoelang het geleden is.",
                 "At the bottom of each notification you see where it comes from and how long ago it was."))
@@ -113,6 +117,21 @@ public partial class NotificationsExample
             _ => CnLabels.Format(CnLabels.DaysAgo, elapsed.Days),
         };
     }
+
+    private static CnIconKind? Subject(CnNotificationItem item) => item.Category switch
+    {
+        "Bank" => CnIconKind.Bank,
+        "Verkoop" => CnIconKind.DocumentTag,
+        "Aankoop" => CnIconKind.Truck,
+        _ => null,
+    };
+
+    private static CnIconAreas Areas { get; } = new(new Dictionary<CnIconKind, string>
+    {
+        [CnIconKind.Bank] = "money",
+        [CnIconKind.DocumentTag] = "sales",
+        [CnIconKind.Truck] = "purchase",
+    });
 
     private void Open(CnNotificationItem item) => Toasts.Information(item.Title, "Hier opent de pagina van deze melding.");
 }

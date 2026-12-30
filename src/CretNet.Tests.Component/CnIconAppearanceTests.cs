@@ -21,10 +21,11 @@ public sealed class CnIconAppearanceTests : BunitContext
     public void Artwork_EachKindAndStyle_HasValidSelfContainedSvg(CnIconKind kind, CnIconStyle style)
     {
         var cut = Render<CnIcon>(p => p.Add(x => x.Kind, kind).Add(x => x.Appearance, new(style)));
+        // The youngest kinds are drawn once, in the grid of 24; the natural style takes that drawing.
         cut.Find("svg").GetAttribute("viewBox").ShouldBe(style.Family() switch
         {
             CnIconFamily.Outline => "0 0 16 16",
-            CnIconFamily.Natural => "0 0 48 48",
+            CnIconFamily.Natural when kind < CnIconKind.Bag => "0 0 48 48",
             _ => "0 0 24 24",
         });
         cut.Find("svg").GetAttribute("aria-hidden").ShouldBe("true");
@@ -38,7 +39,8 @@ public sealed class CnIconAppearanceTests : BunitContext
         // Every drawn icon has its one coloured accent.
         if (style.Family() == CnIconFamily.Porcelain)
             cut.FindAll("[stroke-width='1.8']").ShouldAllBe(accent => Regex.IsMatch(accent.GetAttribute("stroke")!, "^#[0-9a-f]{6}$"));
-        if (style.Family() == CnIconFamily.Porcelain)
+        // One person is one shape: there is nothing beside it to give the colour to.
+        if (style.Family() == CnIconFamily.Porcelain && kind != CnIconKind.Person)
             cut.FindAll("[stroke-width='1.8']").ShouldNotBeEmpty();
         foreach (Match reference in Regex.Matches(cut.Markup, @"url\(#([^\)]+)\)"))
             ids.ShouldContain(reference.Groups[1].Value);
@@ -114,6 +116,38 @@ public sealed class CnIconAppearanceTests : BunitContext
         category.Find("svg").ClassList.ShouldContain("cn-icon--by-category");
         // #388ce7 lightened 18% toward white.
         category.Find("svg > g").GetAttribute("stroke").ShouldBe("#5ca1eb");
+    }
+
+    [Fact]
+    public void Soft_TakesTheColourOfItsArea_AndIsGreyWithoutOne()
+    {
+        var areas = new CnIconAreas(new Dictionary<CnIconKind, string> { [CnIconKind.People] = "sales" });
+        RenderFragment content = builder =>
+        {
+            builder.OpenComponent<CnIcon>(0);
+            builder.AddAttribute(1, nameof(CnIcon.Kind), CnIconKind.People);
+            builder.AddAttribute(2, nameof(CnIcon.Role), CnIconRole.Entity);
+            builder.AddAttribute(3, nameof(CnIcon.Tile), true);
+            builder.CloseComponent();
+            builder.OpenComponent<CnIcon>(4);
+            builder.AddAttribute(5, nameof(CnIcon.Kind), CnIconKind.Bank);
+            builder.AddAttribute(6, nameof(CnIcon.Role), CnIconRole.Entity);
+            builder.CloseComponent();
+            builder.OpenComponent<CnIcon>(7);
+            builder.AddAttribute(8, nameof(CnIcon.Kind), CnIconKind.Bank);
+            builder.AddAttribute(9, nameof(CnIcon.Role), CnIconRole.Entity);
+            builder.AddAttribute(10, nameof(CnIcon.Area), "money");
+            builder.CloseComponent();
+        };
+        var icons = Render<CnIconScope>(p => p.Add(x => x.Appearance, new(CnIconStyle.Soft)).Add(x => x.Areas, areas)
+            .Add(x => x.ChildContent, content)).FindAll("svg");
+
+        icons[0].GetAttribute("style").ShouldBe("--cn-icon-hue:var(--cn-area-sales, var(--cn-text-2));");
+        icons[0].ClassList.ShouldContain("cn-icon--tile");
+        icons[1].GetAttribute("style").ShouldBe("--cn-icon-hue:var(--cn-text-2);");
+        icons[1].ClassList.ShouldNotContain("cn-icon--tile");
+        icons[2].GetAttribute("style").ShouldBe("--cn-icon-hue:var(--cn-area-money, var(--cn-text-2));");
+        icons.ShouldAllBe(icon => icon.ClassList.Contains("cn-icon--soft") && !icon.InnerHtml.Contains('#'));
     }
 
     [Fact]
@@ -229,7 +263,7 @@ public sealed class CnIconAppearanceTests : BunitContext
         cut.Find("[aria-label='Colour intensity'] button:nth-child(2)").Click();
         value.Intensity.ShouldBe(CnIconIntensity.Quiet);
         cut.Render(p => p.Add(x => x.Value, value));
-        cut.Find("[aria-label='Sidebar icon size'] button:nth-child(3)").Click();
+        cut.Find("[aria-label='Sidebar icon size'] button:nth-child(4)").Click();
         value.NavigationSize.ShouldBe(CnNavigationIconSize.Large);
         cut.Render(p => p.Add(x => x.Value, value));
         cut.Find("input[type=checkbox]").Change(false);

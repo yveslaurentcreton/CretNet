@@ -146,6 +146,11 @@ Line) and `ColorMode()` (`CnIconColorMode`: Own, Category), and composed with
 | Porcelain (white porcelain body, one accent, 24 grid) | `Porcelain` | `PorcelainCategory` |
 | Line (1.3 round strokes, 24 grid) | `Line` | `LineCategory` |
 
+A fourth family, Soft (`Soft`: lines with a light fill, 24 grid), takes the colour of the part of the
+application an icon belongs to. The host names the parts with `CnIconScope.Areas` and the look gives
+their colours: see [Icons in the colour of their area](cn-look.md#icons-in-the-colour-of-their-area).
+`CnIcon.Tile` puts a soft icon on a tile, as `CnPageTitle` does.
+
 Enum values are appended, so persisted names and numbers (`Outline` 0, `Natural`
 1, `Category` 2) keep their meaning. Porcelain fills the body with a white
 gradient and a thin outline mixed from the accent (45%) and grey, paints details
@@ -154,7 +159,7 @@ grey and the accent in the icon's own Natural colour or its category colour
 `currentColor` (own) or the category colour lightened 18% (per category); depth
 has no effect on it. `CnIconAppearance` also carries Normal/Quiet intensity
 (`.cn-icon--quiet`), subtle depth (`.cn-icon--flat` removes gradient and shadow)
-and sidebar sizes 18/22/26 px. Immutable replacement updates existing
+and sidebar sizes 18/20/22/26 px. Immutable replacement updates existing
 descendants, including buttons and hosted dialogs. Scope a dialog host together
 with the calling app.
 
@@ -235,6 +240,24 @@ there are no symbol-specific offsets or application-level exceptions.
 This extension is source-verified before publication. Consumers must adopt the
 owner-approved published package and pass their NuGet gate before merge.
 
+### Menu groups
+
+`CnNavGroup` is a group of the menu that folds: `Label`, `Icon`, `Open`/`OpenChanged`, `Current` (the
+present page is in it; a closed group then stands out itself) and `ChildContent`, the links with
+`cn-nav-item`. The host decides which groups are open. In a rail (`.cn-shell.rail`) only the icon shows,
+and the places open beside it until one picks a place, clicks elsewhere or presses Escape.
+
+```razor
+<CnNavGroup Label="Sales" Icon="CnIconKind.Bag" @bind-Open="salesOpen" Current="inSales">
+    <a class="cn-nav-item" href="customers"><CnIcon Kind="CnIconKind.People" Role="CnIconRole.Entity" /><span class="cn-nav-label">Customers</span></a>
+</CnNavGroup>
+```
+
+### A box for a group of boxes
+
+`CnCheckbox.Partly` shows half a tick: some of what the box stands for is chosen. A screen reader hears
+"mixed". A click chooses everything.
+
 ### Action menu, accordion and destructive confirmation
 
 `CnActionMenu` (namespace `CretNet.Platform.Blazor.Ui.Components`): `Label` (default
@@ -303,7 +326,7 @@ more are gone; the generic `.cn-num` stays here.
 ### Timeline lanes, segments and groups
 
 `CnTimelineRow` adds `Lanes` (`IReadOnlyList<CnTimelineLane>?`), `IsGroup` and `Key`.
-`CnTimelineLane`: `Label` (short tag such as "A"/"V"), `Thin`, `Segments`.
+`CnTimelineLane`: `Label` (short tag such as "A"/"V"), `Thin` (lower; not with a text in it), `Segments`.
 `CnTimelineSegment`: `From`/`To` (inclusive `DateOnly`), `Tone`
 (`CnTimelineSegmentTone`: Billed, Concept, Due, Later, Uncovered, Purchase, Neutral, Warn),
 `Title` (tooltip and accessible name; date range fallback), `Text` (a short text inside

@@ -1,11 +1,15 @@
 @* Small status pill,
    styled by .cn-badge / .cn-badge--accent in cn-ui.css. *@
 
-<span class="cn-badge @(Accent ? "cn-badge--accent" : null) @Class" style="@Style">@if (Done is { } done) {<CnMark Done="done" />}@ChildContent</span>
+<span class="cn-badge @(Danger ? "cn-badge--danger" : Warn ? "cn-badge--warn" : Accent ? "cn-badge--accent" : null) @Class" style="@Style" @attributes="AdditionalAttributes">@if (Done is { } done) {<CnMark Done="done" />}@ChildContent</span>
 
 @code {
     /// <summary>Shows the badge in the accent colour instead of grey.</summary>
     [Parameter] public bool Accent { get; set; }
+    /// <summary>It asks for attention: the text takes the warning colour.</summary>
+    [Parameter] public bool Warn { get; set; }
+    /// <summary>It is late or wrong: the text takes the danger colour. Goes before <see cref="Warn"/>.</summary>
+    [Parameter] public bool Danger { get; set; }
     /// <summary>How far it is, from 0 to 1: a mark before the text fills up. The text still says it in words.</summary>
     [Parameter] public double? Done { get; set; }
     /// <summary>What the badge says: a short text, with or without an icon.</summary>
@@ -14,4 +18,6 @@
     [Parameter] public string? Class { get; set; }
     /// <summary>Inline CSS on the badge.</summary>
     [Parameter] public string? Style { get; set; }
+    /// <summary>Other attributes, such as <c>title</c> or <c>data-*</c>. They go on the badge.</summary>
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
 }

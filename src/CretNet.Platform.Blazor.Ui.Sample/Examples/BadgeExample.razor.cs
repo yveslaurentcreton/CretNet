@@ -32,10 +32,10 @@ public partial class BadgeExample
                 "Een teken vóór de tekst vult zich: half voor deels, vol voor klaar.",
                 "A mark before the text fills up: half for partly, full for done."))
             { PointsAt = ".example-done" },
-            new("own", new("Eigen kleur", "A colour of its own"), new(
-                "De app kan een andere kleur meegeven, zoals hier rood voor wat te laat is.",
-                "The application can supply another colour, such as red here for what is late."))
-            { PointsAt = ".example-own" },
+            new("alert", new("Opgelet en te laat", "Attention and late"), new(
+                "Twee vormen vragen aandacht: een voor wat je moet nakijken, en een rode voor wat te laat of fout is.",
+                "Two forms ask for attention: one for what you have to look at, and a red one for what is late or wrong."))
+            { PointsAt = ".cn-badge--warn, .cn-badge--danger" },
             new("plain", new("Geen knop", "Not a button"), new(
                 "Een label toont alleen iets. Erop klikken doet niets.",
                 "A badge only shows something. Clicking it does nothing."))

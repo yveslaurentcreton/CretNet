@@ -16,7 +16,11 @@
     background: var(--cn-ground);
     color: var(--cn-text);
     font: var(--cn-size, 14px)/1.45 var(--cn-font);
+    isolation: isolate;
 }
+
+/* A light over the ground, behind everything. It stays where it is while the page scrolls. */
+.cn-shell::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--cn-scene, none); pointer-events: none; }
 
 @media (min-width: 1600px) {
     .cn-shell { --cn-page-max: 1480px; }
@@ -30,8 +34,8 @@
 
 /* ---------- sidebar ---------- */
 .cn-sidebar {
-    background: var(--cn-card);
-    border-right: 1px solid var(--cn-stroke-soft);
+    background: var(--cn-frame, var(--cn-card));
+    border-right: 1px solid var(--cn-frame-line, var(--cn-stroke-soft));
     padding: 14px 10px 10px;
     display: flex;
     flex-direction: column;
@@ -61,7 +65,7 @@
    step lighter in colour — a group title should separate, not compete. */
 .cn-nav-group {
     margin-top: 12px;
-    padding: 0 8px 5px;
+    padding: 0 var(--cn-pad, 8px) 5px;
     font: var(--cn-weight-head, 600) var(--cn-size-xs, 9.5px)/1 var(--cn-font);
     letter-spacing: var(--cn-caps-gap, .13em);
     text-transform: var(--cn-caps, uppercase);
@@ -72,7 +76,7 @@
 .cn-nav-item {
     display: flex; align-items: center; gap: 9px;
     min-height: var(--cn-h, 32px);
-    padding: 0 9px;
+    padding: 0 var(--cn-pad, 9px);
     border-radius: var(--cn-corner-s, 7px);
     color: var(--cn-text-2);
     font: var(--cn-weight-head, 500) var(--cn-size, 13px)/1.2 var(--cn-font);
@@ -85,6 +89,7 @@
 /* Hover moves the ink, not the ground: a tint on hover competes with the
    tint that means "you are here". */
 .cn-nav-item:hover { background: var(--cn-row-hover, var(--cn-ground)); color: var(--cn-text); }
+.cn-nav-item:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: -2px; }
 
 /* The active item takes the company's colour along with the identity block —
    the two things that say where you are, saying it together. */
@@ -92,9 +97,26 @@
     background: var(--cn-chosen, color-mix(in srgb, var(--company-accent, var(--cn-accent)) 10%, transparent));
     color: var(--cn-chosen-ink, var(--company-accent, var(--cn-accent)));
     font-weight: var(--cn-weight-strong, 600);
+    box-shadow: var(--cn-chosen-lift, none);
 }
 .cn-nav-item .cn-icon { width: var(--cn-nav-icon-size, 16px); height: var(--cn-nav-icon-size, 16px); flex: none; }
 .cn-nav-label { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- a group that folds (CnNavGroup) ---------- */
+.cn-nav-fold { position: relative; }
+.cn-nav-fold__sign { flex: none; width: 6px; height: 6px; margin: 0 3px 0 auto; border: solid currentColor; border-width: 0 1.5px 1.5px 0; opacity: .7; transform: rotate(-45deg); transition: transform var(--cn-speed, .2s) var(--cn-ease, ease); }
+.cn-nav-fold.is-open .cn-nav-fold__sign { transform: translateY(-2px) rotate(45deg); }
+.cn-nav-fold__places { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .28s var(--cn-ease, ease); }
+.cn-nav-fold.is-open > .cn-nav-fold__places { grid-template-rows: 1fr; }
+/* Closed places are out of reach of the keyboard too. */
+.cn-nav-fold__places > div { min-height: 0; overflow: hidden; visibility: hidden; transition: visibility .28s; }
+.cn-nav-fold.is-open > .cn-nav-fold__places > div { visibility: visible; }
+.cn-nav-fold__places .cn-nav-item { padding-left: calc(var(--cn-pad, 9px) + 18px); }
+.cn-nav-fold__places .cn-nav-item .cn-icon { width: calc(var(--cn-nav-icon-size, 16px) - 2px); height: calc(var(--cn-nav-icon-size, 16px) - 2px); }
+.cn-nav-fold__name, .cn-nav-fold__away { display: none; }
+@media (prefers-reduced-motion: reduce) {
+    .cn-nav-fold__sign, .cn-nav-fold__places, .cn-nav-fold__places > div { transition: none; }
+}
 
 .cn-sidebar-foot { margin-top: auto; padding-top: 8px; }
 
@@ -102,6 +124,19 @@
 .rail .cn-brand-name, .rail .cn-nav-group, .rail .cn-nav-label { display: none; }
 .rail .cn-nav-item { justify-content: center; padding: 10px; width: max(44px, calc(var(--cn-nav-icon-size, 16px) + 20px)); margin: 0 auto; }
 .rail .cn-sidebar { padding-left: 8px; padding-right: 8px; }
+/* In a rail the places of a group lie beside it, in the same order as in the menu. */
+@media (min-width: 901px) {
+    .rail .cn-sidebar:has(.cn-nav-fold.is-open) { overflow: visible; }
+    .rail .cn-nav-fold__sign { display: none; }
+    .rail .cn-nav-fold__places { position: absolute; left: calc(100% + 8px); top: 0; z-index: 60; width: 216px; }
+    .rail .cn-nav-fold:not(.is-open) > .cn-nav-fold__places { display: none; }
+    .rail .cn-nav-fold__places > div { padding: 6px; border-radius: var(--cn-radius); background: var(--cn-float, var(--cn-card)); box-shadow: var(--cn-lift, var(--cn-shadow)); }
+    .rail .cn-nav-fold__places .cn-nav-item { justify-content: flex-start; width: 100%; margin: 0; padding: 0 var(--cn-pad, 9px); }
+    .rail .cn-nav-fold__places .cn-nav-label { display: block; }
+    /* Over the page and under the menu, so that a click outside the places closes them. */
+    .rail .cn-nav-fold__away { display: block; position: fixed; inset: 0; z-index: -1; padding: 0; border: 0; background: transparent; cursor: default; }
+    .rail .cn-nav-fold__name { display: block; padding: 7px var(--cn-pad, 9px) 5px; color: var(--cn-text-2); font: var(--cn-weight-head, 600) var(--cn-size-s, 12px)/1.3 var(--cn-font); }
+}
 .rail .cn-brand { justify-content: center; padding-left: 0; padding-right: 0; }
 
 /* ---------- main / topbar ---------- */
@@ -110,9 +145,10 @@
 .cn-topbar {
     display: flex; align-items: center; gap: 10px;
     padding: 10px 18px;
-    background: var(--cn-card);
-    border-bottom: 1px solid var(--cn-stroke-soft);
+    background: var(--cn-frame, var(--cn-card));
+    border-bottom: 1px solid var(--cn-frame-line, var(--cn-stroke-soft));
     position: sticky; top: 0; z-index: 40;
+    backdrop-filter: var(--cn-frame-blur, none);
 }
 
 .cn-icon-btn {
@@ -130,7 +166,7 @@
 
 /* The search pill sits centred between the breadcrumb and
    the right-hand strip. */
-.cn-topbar-search { flex: 1; max-width: 420px; margin: 0 auto; }
+.cn-topbar-search { flex: 1; max-width: var(--cn-w-search, 420px); margin: 0 auto; }
 
 /* On wide screens the pill centres on the VIEWPORT, so it
    never shifts when the sidebar collapses to the rail or the breadcrumb
@@ -138,8 +174,8 @@
    it can never run underneath. Below 1180px the in-flow centring above
    takes over again. */
 @media (min-width: 1180px) {
-    .cn-topbar-search { position: fixed; left: 50vw; top: 10px; transform: translateX(-50%); width: 420px; margin: 0; z-index: 41; }
-    .cn-topbar .cnb { max-width: calc(50vw - 448px); }
+    .cn-topbar-search { position: fixed; left: 50vw; top: 10px; transform: translateX(-50%); width: var(--cn-w-search, 420px); margin: 0; z-index: 41; }
+    .cn-topbar .cnb { max-width: calc(50vw - 238px - var(--cn-w-search, 420px) / 2); }
 }
 
 .cn-topbar-right { display: flex; align-items: center; gap: 2px; margin-left: auto; flex: none; }
@@ -164,17 +200,17 @@
 
 /* The transparent click-away layer popover-style widgets share. */
 
-.cn-seg { display: flex; border: 1px solid var(--cn-stroke); border-radius: var(--cn-corner-s, 7px); overflow: hidden; }
+.cn-seg { display: flex; border: 1px solid var(--cn-choice-edge, var(--cn-stroke)); border-radius: var(--cn-corner-s, 7px); overflow: hidden; background: var(--cn-group, transparent); }
 .cn-seg button {
     flex: 1; height: var(--cn-h-s, 30px);
     border: none; background: transparent;
     color: var(--cn-text-2);
     font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px) var(--cn-font);
     cursor: pointer;
-    padding: 0 11px;
+    padding: 0 var(--cn-pad, 11px);
     white-space: nowrap;
 }
-.cn-seg button.on { background: var(--cn-chosen, var(--cn-accent)); color: var(--cn-chosen-ink, #fff); }
+.cn-seg button.on { background: var(--cn-chosen, var(--cn-accent)); color: var(--cn-chosen-ink, #fff); box-shadow: var(--cn-chosen-lift, none); }
 
 /* ---------- page scaffolding ---------- */
 /* Pages that render inside a wrapper (CnpLoading) lose the .cn-content flex
@@ -185,25 +221,29 @@
 .cn-page-title { font: var(--cn-weight-title, 600) var(--cn-size-xl, 20px) var(--cn-font-title, var(--cn-font)); margin: 0; }
 .cn-page-title--standalone { margin-block-end: var(--cn-page-title-spacing, 16px); }
 .cn-page-title--with-icon { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.cn-page-title--with-icon > .cn-icon { width: 28px; height: 28px; flex: 0 0 28px; }
+.cn-page-title--with-icon > .cn-icon { width: 28px; height: 28px; flex: none; }
 .cn-page-title--with-icon > span { min-width: 0; overflow-wrap: anywhere; }
+/* A tile stands beside the whole head: over the title its kind, under it what else there is to say. */
+.cn-page-head > :has(> .cn-page-title > .cn-icon--tile) { position: relative; min-height: var(--cn-h-tile, 40px); padding-left: calc(var(--cn-h-tile, 40px) + 14px); }
+.cn-page-head > * > .cn-page-title > .cn-icon--tile { position: absolute; left: 0; top: 0; }
+.cn-page-head > * > .cn-page-title:only-child:has(> .cn-icon--tile) { min-height: var(--cn-h-tile, 40px); }
 .cn-page-sub { color: var(--cn-text-2); font-size: var(--cn-size-s, 12.5px); }
 
-.cn-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cn-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--cn-tile-gap, 12px); }
 .cn-stat {
-    background: var(--cn-card); border-radius: var(--cn-radius);
-    box-shadow: var(--cn-line, var(--cn-shadow));
-    padding: 12px 14px;
+    background: var(--cn-tile, var(--cn-card)); border-radius: var(--cn-radius);
+    box-shadow: var(--cn-tile-line, var(--cn-line, var(--cn-shadow)));
+    padding: var(--cn-tile-pad, 12px 14px);
     display: flex; flex-direction: column; gap: 2px;
     min-width: 0;
 }
-.cn-stat .k { font: var(--cn-weight-head, 600) var(--cn-size-s, 11px) var(--cn-font); letter-spacing: var(--cn-caps-gap, .5px); text-transform: var(--cn-caps, uppercase); color: var(--cn-text-2); }
-.cn-stat .v { font: var(--cn-weight-strong, 600) var(--cn-size-xl, 20px) var(--cn-font); font-variant-numeric: tabular-nums; }
+.cn-stat .k { font: var(--cn-weight-plain, 600) var(--cn-size-s, 11px) var(--cn-font); letter-spacing: var(--cn-caps-gap, .5px); text-transform: var(--cn-caps, uppercase); color: var(--cn-text-2); }
+.cn-stat .v { font: var(--cn-weight-strong, 600) var(--cn-size-figure, 20px) var(--cn-font); font-variant-numeric: tabular-nums; }
 .cn-stat .s { font-size: var(--cn-size-s, 11.5px); color: var(--cn-text-2); }
 .cn-stat .v.bad { color: var(--cn-danger); }
 .cn-stat .v.warn { color: var(--cn-warn); }
 .cn-stat--clickable { cursor: pointer; }
-.cn-stat--clickable:hover { box-shadow: var(--cn-line, var(--cn-shadow)), 0 0 0 1px var(--cn-stroke) inset; }
+.cn-stat--clickable:hover { box-shadow: var(--cn-tile-line, var(--cn-line, var(--cn-shadow))), 0 0 0 1px var(--cn-stroke) inset; }
 
 .cn-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
 
@@ -248,6 +288,9 @@
 
 @media (max-width: 560px) {
     .cn-topbar-search { display: none; }
+    /* The title of the page says where one is; there is no room to say it twice. */
+    .cn-topbar nav.cnb { display: none; }
+    .cn-page-title { font-size: calc(var(--cn-size-xl, 20px) * .88); }
     .cn-stats { grid-template-columns: 1fr; }
 }
 

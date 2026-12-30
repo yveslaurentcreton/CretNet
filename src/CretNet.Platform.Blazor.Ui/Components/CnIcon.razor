@@ -1,4 +1,4 @@
-<svg class="cn-icon @AppearanceClass @ToneClass @Class" data-icon-role="@EffectiveRole.ToString().ToLowerInvariant()" style="@Style" viewBox="@ViewBox" aria-hidden="true" focusable="false">@Content</svg>
+<svg class="cn-icon @AppearanceClass @ToneClass @Class" data-icon-role="@EffectiveRole.ToString().ToLowerInvariant()" style="@CombinedStyle" viewBox="@ViewBox" aria-hidden="true" focusable="false">@Content</svg>
 
 @code {
     /// <summary>Which icon to draw.</summary>
@@ -13,6 +13,12 @@
     [Parameter] public CnIconAppearance? Appearance { get; set; }
     /// <summary>Defaults to Action; entity/navigation composition chooses Entity explicitly.</summary>
     [Parameter] public CnIconRole? Role { get; set; }
+    /// <summary>The part of the application this belongs to, when it is not the one <see cref="CnIconScope.Areas"/> gives its kind.
+    /// A soft icon takes the colour of that part, <c>--cn-area-&lt;name&gt;</c> in the look.</summary>
+    [Parameter] public string? Area { get; set; }
+    /// <summary>Puts a soft icon on a tile of its own colour, as above a page. Another style stays as it is.</summary>
+    [Parameter] public bool Tile { get; set; }
+    [CascadingParameter] private CnIconAreas? Areas { get; set; }
     [CascadingParameter] private CnIconAppearance? InheritedAppearance { get; set; }
     [CascadingParameter] private CnActionIconAppearance? ActionAppearance { get; set; }
     [CascadingParameter] private CnIconRole? InheritedRole { get; set; }
@@ -31,8 +37,15 @@
         ?? (UsesActionAppearance ? ActionAppearance!.For(Kind) : InheritedAppearance) ?? Outline;
     private string? ToneClass => UsesActionAppearance && ActionAppearance!.Tone(Kind) is { } tone
         ? $"cn-icon--{tone}" : null;
-    private CnIconFamily Family => EffectiveAppearance.Style.Family();
-    // Outline keeps its 16-unit grid, the artwork 48 and the drawn styles (Porcelain, Line) 24.
+    // A kind without artwork of its own takes the drawing of its parts, also where artwork is asked for.
+    private CnIconStyle DrawnStyle => EffectiveAppearance.Style.Family() == CnIconFamily.Natural && !CnIconArtwork.HasArtwork(Kind)
+        ? EffectiveAppearance.Style.WithFamily(CnIconFamily.Porcelain) : EffectiveAppearance.Style;
+    private CnIconFamily Family => DrawnStyle.Family();
+    private string? CombinedStyle => Family == CnIconFamily.Soft ? $"--cn-icon-hue:{Hue};{Style}" : Style;
+    // Without areas an icon has the colour of its category; with them, what belongs nowhere is grey.
+    private string Hue => (Area ?? Areas?.For(Kind)) is { } area ? $"var(--cn-area-{area}, var(--cn-text-2))"
+        : Areas is null ? CnIconArtwork.Parts(Kind).Category : "var(--cn-text-2)";
+    // Outline keeps its 16-unit grid, the artwork 48 and the drawn styles (Porcelain, Line, Soft) 24.
     private string ViewBox => Family switch
     {
         CnIconFamily.Outline => "0 0 16 16",
@@ -44,8 +57,8 @@
     private string AppearanceClass => Family switch
     {
         CnIconFamily.Outline => string.Empty,
-        CnIconFamily.Natural => $"cn-icon--{EffectiveAppearance.Style.ToString().ToLowerInvariant()}{ModifierClasses}",
-        _ => $"cn-icon--{Family.ToString().ToLowerInvariant()}{(EffectiveAppearance.Style.ColorMode() == CnIconColorMode.Category ? " cn-icon--by-category" : null)}{ModifierClasses}",
+        CnIconFamily.Natural => $"cn-icon--{DrawnStyle.ToString().ToLowerInvariant()}{ModifierClasses}",
+        _ => $"cn-icon--{Family.ToString().ToLowerInvariant()}{(DrawnStyle.ColorMode() == CnIconColorMode.Category ? " cn-icon--by-category" : null)}{(Tile && Family == CnIconFamily.Soft ? " cn-icon--tile" : null)}{ModifierClasses}",
     };
     private string ModifierClasses => (EffectiveAppearance.Intensity == CnIconIntensity.Quiet ? " cn-icon--quiet" : null)
         + (!EffectiveAppearance.Depth ? " cn-icon--flat" : null);
@@ -53,15 +66,15 @@
 
     protected override void OnParametersSet()
     {
-        if (_renderedKind == Kind && _renderedStyle == EffectiveAppearance.Style) return;
+        if (_renderedKind == Kind && _renderedStyle == DrawnStyle) return;
         _renderedKind = Kind;
-        _renderedStyle = EffectiveAppearance.Style;
+        _renderedStyle = DrawnStyle;
         if (EffectiveAppearance.Style == CnIconStyle.Outline)
         {
             _artwork = default;
             return;
         }
-        var svg = EffectiveAppearance.Style switch
+        var svg = DrawnStyle switch
         {
             CnIconStyle.Category => CnIconArtwork.Category(Kind),
             CnIconStyle.Natural => CnIconArtwork.Natural(Kind),
@@ -160,6 +173,6 @@
         CnIconKind.SignOut => """<g transform="scale(.666667)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H13"/><path d="M10 12h10M16.5 8.5 20 12l-3.5 3.5"/></g>""",
         CnIconKind.Eye => """<g transform="scale(.666667)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g>""",
         CnIconKind.EyeOff => """<g transform="scale(.666667)" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/><path d="M4 20 20 4"/></g>""",
-        _ => string.Empty,
+        _ => CnIconArtwork.HasArtwork(Kind) ? string.Empty : CnIconArtwork.Outline(Kind),
     });
 }

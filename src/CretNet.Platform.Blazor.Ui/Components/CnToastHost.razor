@@ -27,7 +27,16 @@
              @onmouseenter="() => Pause(toast.Id)"
              @onmouseleave="() => Resume(toast.Id)">
             <span class="cn-toast-rail"></span>
-            <span class="cn-toast-ico"><CnIcon Kind="Icon(toast.Severity)" /></span>
+            <span class="cn-toast-ico">
+                @if (Marks && toast.Severity == CnToastSeverity.Success)
+                {
+                    <CnMark Done="1" Class="cn-mark--draws" />
+                }
+                else
+                {
+                    <CnIcon Kind="Icon(toast.Severity)" />
+                }
+            </span>
             <span class="cn-toast-body">
                 <span class="cn-toast-title">@toast.Title</span>
                 @if (!string.IsNullOrWhiteSpace(toast.Message))

@@ -23,10 +23,10 @@ else
         <CnButton Label="Lijn verwijderen" OnClick="RemoveLine" Class="example-remove" />
         <CnButton Label="Vijf na elkaar" OnClick="RaiseFive" Class="example-five" />
     </div>
-    @if (Variant is null)
+    @if (Variant is null or "marks")
     {
         <div class="demo-narrow demo-scroll" style="transform:translateZ(0);height:290px">
-            <SampleToastHost Position="CnToastPosition.BottomLeft" MaxVisible="4" Fill="FillKinds" />
+            <SampleToastHost Position="CnToastPosition.BottomLeft" MaxVisible="4" Fill="FillKinds" Marks="@(Variant == "marks")" />
         </div>
     }
 }

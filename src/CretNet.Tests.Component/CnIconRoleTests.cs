@@ -145,6 +145,22 @@ public sealed class CnIconRoleTests : BunitContext
         icon.GetAttribute("viewBox").ShouldBe(viewBox);
     }
 
+    [Fact]
+    public void Notification_WithAnIconForItsSubject_ShowsThatOne_AndSaysInItsTitleWhatFailed()
+    {
+        using var state = new CretNet.Platform.Blazor.Ui.Notifications.CnNotificationState(new CretNet.Platform.Blazor.Ui.Sample.Examples.SampleNotifications());
+        Services.AddSingleton(state);
+
+        var plain = Render<CnNotificationCenter>();
+        plain.WaitForAssertion(() => plain.FindAll(".cn-nc-av").Count.ShouldBe(plain.FindAll(".cn-nc-row").Count));
+
+        var own = Render<CnNotificationCenter>(parameters => parameters.Add(center => center.IconFor, item => item.Category == "Bank" ? CnIconKind.Bank : null));
+        own.WaitForAssertion(() => own.Find(".cn-nc-row--error > .cn-icon").GetAttribute("data-icon-role").ShouldBe("entity"));
+        // What has no icon of its own still says how serious it is.
+        own.FindAll(".cn-nc-av").Count.ShouldBe(own.FindAll(".cn-nc-row").Count - own.FindAll(".cn-nc-row > .cn-icon").Count);
+        own.FindAll(".cn-nc-av").ShouldNotBeEmpty();
+    }
+
     private static readonly RenderFragment Icons = builder =>
     {
         builder.OpenComponent<CnIcon>(0);

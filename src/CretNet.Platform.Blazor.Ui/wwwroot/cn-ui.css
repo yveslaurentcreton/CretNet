@@ -133,7 +133,7 @@
    difference somebody opens this screen to see. */
 .cn-bar {
     position: relative;
-    height: 10px;
+    height: var(--cn-h-bar, 10px);
     border-radius: var(--cn-corner-s, 5px);
     background: var(--cn-stroke-soft);
     overflow: hidden;
@@ -143,7 +143,7 @@
     position: absolute;
     inset: 0 auto 0 0;
     width: min(70%, calc(var(--cn-bar-pct) * 0.7%));
-    background: var(--cn-accent);
+    background: var(--cn-bar, var(--cn-accent));
     transition: width .35s ease;
 }
 
@@ -174,6 +174,8 @@
    error - it quietly wins the cascade and flattens the grid. Both were
    caught in the browser, which is the only place they show. */
 .cn-gantt {
+    /* A lane is as high as the text in it needs. */
+    --gantt-lane: max(13px, calc(var(--cn-size-xs, 8px) + 5px));
     display: grid;
     grid-template-columns: 190px minmax(200px, 1fr) 130px 104px;
     align-items: stretch;
@@ -361,7 +363,7 @@ button.cn-gantt-label:hover { text-decoration: underline; }
     font: var(--cn-weight-strong, 600) var(--cn-size-xs, 9px)/1 var(--cn-font);
 }
 
-.cn-gantt-lane-tag { height: 13px; line-height: 13px; }
+.cn-gantt-lane-tag { height: var(--gantt-lane); line-height: var(--gantt-lane); }
 .cn-gantt-lane-tag.cn-gantt-lane--thin { height: 9px; line-height: 9px; }
 
 .cn-gantt-row--lanes .cn-gantt-track {
@@ -373,7 +375,7 @@ button.cn-gantt-label:hover { text-decoration: underline; }
     padding: 6px 0;
 }
 
-.cn-gantt-lane { position: relative; height: 13px; }
+.cn-gantt-lane { position: relative; height: var(--gantt-lane); }
 .cn-gantt-lane--thin { height: 9px; }
 
 /* Segments: the tone is the fill, there is no legend. */
@@ -422,7 +424,8 @@ button.cn-gantt-label:hover { text-decoration: underline; }
     padding: 0 4px;
     overflow: hidden;
     color: var(--cn-text-2);
-    font: var(--cn-weight-strong, 600) var(--cn-size-xs, 9.5px)/11px var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-xs, 9.5px)/1 var(--cn-font);
+    line-height: calc(var(--gantt-lane) - 2px);
     font-variant-numeric: tabular-nums;
     text-align: left;
     text-overflow: ellipsis;
@@ -430,6 +433,7 @@ button.cn-gantt-label:hover { text-decoration: underline; }
 }
 
 .cn-gantt-seg--warn.cn-gantt-seg--text { color: var(--cn-warn); }
+.cn-gantt-seg--due.cn-gantt-seg--text { color: var(--cn-accent-ink, #fff); }
 
 /* Cut flat where the period runs past the axis. */
 .cn-gantt-seg--cut-l { border-left-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
@@ -673,9 +677,9 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 /* ---------- CnButton ---------- */
 .cn-btn {
     height: var(--cn-h, 32px);
-    padding: 0 12px;
+    padding: 0 var(--cn-pad, 12px);
     border-radius: var(--cn-radius-s);
-    border: 1px solid var(--cn-stroke);
+    border: 1px solid var(--cn-btn-edge, var(--cn-stroke));
     background: var(--cn-card);
     color: var(--cn-text);
     font: var(--cn-weight-strong, 600) var(--cn-size, 14px)/1 var(--cn-font);
@@ -738,7 +742,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 }
 
 .cn-btn--dashed:hover {
-    border-color: var(--cn-accent);
+    border-color: var(--cn-accent-edge, var(--cn-accent));
     color: var(--cn-accent-text, var(--cn-accent));
     background: var(--cn-accent-tint);
 }
@@ -746,6 +750,13 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 .cn-btn:disabled {
     opacity: .45;
     cursor: default;
+}
+
+/* The main button is there but has nothing to do yet. */
+.cn-btn--accent:disabled {
+    background: var(--cn-off, var(--cn-accent));
+    border-color: var(--cn-off-edge, var(--cn-accent));
+    color: var(--cn-off-ink, var(--cn-accent-ink, #fff));
 }
 
 .cn-btn:focus-visible,
@@ -778,7 +789,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
     background: var(--cn-card);
     border-radius: var(--cn-radius);
     box-shadow: var(--cn-line, var(--cn-shadow));
-    padding: 16px;
+    padding: var(--cn-pad-card, 16px);
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -792,7 +803,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 }
 
 .cn-card-title {
-    font: var(--cn-weight-title, 600) var(--cn-size-l, 16px)/1.3 var(--cn-font-title, var(--cn-font));
+    font: var(--cn-weight-sheet, var(--cn-weight-title, 600)) var(--cn-size-l, 16px)/1.3 var(--cn-font-sheet, var(--cn-font-title, var(--cn-font)));
     margin: 0;
 }
 
@@ -842,13 +853,13 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 .cn-field {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: var(--cn-gap-label, 3px);
     min-width: 0;
 }
 
 .cn-label {
-    font: var(--cn-weight-head, 600) var(--cn-size, 13px)/1.3 var(--cn-font);
-    color: var(--cn-text);
+    font: var(--cn-weight-plain, 600) var(--cn-size, 13px)/1.3 var(--cn-font);
+    color: var(--cn-label-ink, var(--cn-text));
 }
 
 .cn-input {
@@ -858,14 +869,14 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
     border-radius: var(--cn-radius-s);
     background: var(--cn-field-ground, var(--cn-card));
     color: var(--cn-text);
-    padding: 0 8px;
+    padding: 0 var(--cn-pad-field, 8px);
     font: var(--cn-size-field, 14px) var(--cn-font);
     box-sizing: border-box;
 }
 
 textarea.cn-input {
     height: auto;
-    padding: 6px 8px;
+    padding: 6px var(--cn-pad-field, 8px);
     resize: vertical;
 }
 
@@ -946,6 +957,8 @@ select.cn-input:disabled { cursor: default; }
 .cn-check:disabled { cursor: default; }
 
 .cn-check-box {
+    position: relative;
+    box-sizing: border-box;
     width: 20px;
     height: 20px;
     border: 1px solid var(--cn-stroke);
@@ -958,24 +971,50 @@ select.cn-input:disabled { cursor: default; }
     justify-content: center;
     flex: none;
     pointer-events: none;
+    transition: transform .34s var(--cn-spring, cubic-bezier(.3, 1.7, .5, 1)), border-color .16s;
 }
 
-.cn-check-box svg {
-    width: 12px;
-    height: 12px;
-    display: none;
-}
+/* An application that writes this markup itself may still have a drawing in it. */
+.cn-check-box svg { display: none; }
 
-.cn-check:hover:not(:disabled) + .cn-check-box {
-    border-color: var(--cn-text-2);
-}
-
-.cn-check:checked + .cn-check-box {
+/* The colour grows from the middle, and the tick draws itself from left to right. */
+.cn-check-box::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
     background: var(--cn-accent);
-    border-color: var(--cn-accent);
+    opacity: 0;
+    transform: scale(0);
+    transition: transform .16s var(--cn-ease, ease), opacity .16s;
 }
 
-.cn-check:checked + .cn-check-box svg { display: block; }
+.cn-check-box::after {
+    --cn-done: 0;
+    content: "";
+    position: relative;
+    width: var(--cn-tick-w, 12px);
+    height: var(--cn-tick-h, 12px);
+    background: linear-gradient(90deg, currentColor calc(var(--cn-done) * 100%), transparent 0);
+    -webkit-mask: var(--cn-tick, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.2 11.7 13 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")) center / 100% 100% no-repeat;
+    mask: var(--cn-tick, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.2 11.7 13 4.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")) center / 100% 100% no-repeat;
+    transition: --cn-done .12s;
+}
+
+.cn-check:hover:not(:disabled) + .cn-check-box { border-color: var(--cn-text-2); }
+
+/* It gives way under the finger. */
+.cn-check:active:not(:disabled) + .cn-check-box { transform: scale(.82); transition-duration: .09s; }
+
+.cn-check:is(:checked, .cn-check--partly) + .cn-check-box { border-color: var(--cn-accent); }
+.cn-check:is(:checked, .cn-check--partly) + .cn-check-box::before {
+    opacity: 1;
+    transform: none;
+    transition: transform .26s var(--cn-ease, ease), opacity .08s;
+}
+
+.cn-check:is(:checked, .cn-check--partly) + .cn-check-box::after { --cn-done: 1; transition: --cn-done .34s .1s cubic-bezier(.45, 0, .2, 1); }
+.cn-check--partly:not(:checked) + .cn-check-box::after { --cn-done: .5; }
 
 .cn-check:focus-visible + .cn-check-box {
     outline: 2px solid var(--cn-accent);
@@ -983,6 +1022,10 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-check:disabled + .cn-check-box { opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) {
+    .cn-check-box, .cn-check-box::before, .cn-check-box::after { transition: none !important; }
+}
 
 /* ---------- CnMark ----------
    How far something is, from 0 to 1 (--cn-done): it fills up from left to right.
@@ -1000,18 +1043,22 @@ select.cn-input:disabled { cursor: default; }
     transition: --cn-done .6s var(--cn-ease, ease);
 }
 
+/* Something has just been done: the mark draws itself when it appears. */
+.cn-mark--draws { animation: cn-mark-draws .9s .15s cubic-bezier(.65, 0, .35, 1) backwards; }
+@keyframes cn-mark-draws { from { --cn-done: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
-    .cn-mark { transition: none; }
+    .cn-mark { transition: none; animation: none; }
 }
 
 /* ---------- CnBadge ---------- */
 .cn-badge {
-    font: var(--cn-weight-head, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
-    padding: 3px 8px;
+    font: var(--cn-weight-plain, 600) var(--cn-size-tag, 12px)/1 var(--cn-font);
+    padding: var(--cn-tag-pad, 3px 8px);
     border-radius: var(--cn-corner-round, 10px);
-    background: var(--cn-ground);
-    color: var(--cn-text-2);
-    border: 1px solid var(--cn-stroke-soft);
+    background: var(--cn-tag, var(--cn-ground));
+    color: var(--cn-tag-ink, var(--cn-text-2));
+    border: 1px solid var(--cn-tag-edge, var(--cn-stroke-soft));
     display: inline-flex;
     align-items: center;
     white-space: nowrap;
@@ -1020,10 +1067,13 @@ select.cn-input:disabled { cursor: default; }
 .cn-badge > .cn-mark { margin-right: 6px; }
 
 .cn-badge--accent {
-    background: var(--cn-accent-tint);
-    color: var(--cn-accent-text, var(--cn-accent));
-    border-color: var(--cn-accent);
+    background: var(--cn-tag, var(--cn-accent-tint));
+    color: var(--cn-tag-ink, var(--cn-accent-text, var(--cn-accent)));
+    border-color: var(--cn-tag-edge, var(--cn-accent));
 }
+
+.cn-badge--warn { background: var(--cn-tag, var(--cn-warn-tint)); color: var(--cn-warn); border-color: var(--cn-tag-edge, var(--cn-warn)); }
+.cn-badge--danger { background: var(--cn-tag, var(--cn-danger-tint)); color: var(--cn-danger); border-color: var(--cn-tag-edge, var(--cn-danger)); }
 
 /* ---------- CnMessageBar ---------- */
 .cn-messagebar {
@@ -1069,7 +1119,7 @@ select.cn-input:disabled { cursor: default; }
 
 .cn-dialog {
     position: relative;
-    background: var(--cn-float, var(--cn-card));
+    background: var(--cn-dialog, var(--cn-float, var(--cn-card)));
     border-radius: var(--cn-radius);
     box-shadow: var(--cn-lift, 0 8px 32px rgba(0, 0, 0, .28));
     width: 100%;
@@ -1082,16 +1132,16 @@ select.cn-input:disabled { cursor: default; }
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 14px 16px 8px;
+    padding: 14px var(--cn-pad-dialog, 16px) 8px;
 }
 
 .cn-dialog-title {
-    font: var(--cn-weight-title, 600) var(--cn-size-l, 16px)/1.3 var(--cn-font-title, var(--cn-font));
+    font: var(--cn-weight-title, 600) var(--cn-size-dialog, 16px)/1.3 var(--cn-font-title, var(--cn-font));
     margin: 0;
 }
 
 .cn-dialog-body {
-    padding: 4px 16px 12px;
+    padding: 4px var(--cn-pad-dialog, 16px) 12px;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
@@ -1103,22 +1153,25 @@ select.cn-input:disabled { cursor: default; }
     gap: 8px;
     align-items: center;
     justify-content: flex-end;
-    padding: 12px 16px 14px;
-    border-top: 1px solid var(--cn-stroke-soft);
+    padding: 12px var(--cn-pad-dialog, 16px) var(--cn-pad-dialog, 14px);
+    border-top: 1px solid var(--cn-dialog-line, var(--cn-stroke-soft));
 }
 
 /* ---------- Chips (filters / selection tray) ---------- */
 .cn-chip-row {
     display: flex;
-    gap: 6px;
+    gap: var(--cn-group-gap, 6px);
     flex-wrap: wrap;
     align-items: center;
+    padding: var(--cn-group-pad, 0);
+    border-radius: calc(var(--cn-corner-round, 13px) + var(--cn-group-pad, 0px));
+    background: var(--cn-group, none);
 }
 
 .cn-chip {
     height: var(--cn-h-s, 26px);
-    padding: 0 12px;
-    border: 1px solid var(--cn-stroke);
+    padding: 0 var(--cn-pad, 12px);
+    border: 1px solid var(--cn-choice-edge, var(--cn-stroke));
     border-radius: var(--cn-corner-round, 13px);
     background: transparent;
     color: var(--cn-text-2);
@@ -1127,7 +1180,7 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-chip:hover {
-    border-color: var(--cn-text-2);
+    border-color: var(--cn-choice-edge, var(--cn-text-2));
     color: var(--cn-text);
 }
 
@@ -1135,12 +1188,13 @@ select.cn-input:disabled { cursor: default; }
     background: var(--cn-chosen, var(--cn-accent-tint));
     border-color: var(--cn-chosen-edge, var(--cn-accent));
     color: var(--cn-chosen-ink, var(--cn-accent));
+    box-shadow: var(--cn-chosen-lift, none);
 }
 
 /* ---------- Party address editor (edit/add card, in-grid) ---------- */
 .cn-addr-form {
     grid-column: 1 / -1;
-    border: 1.5px solid var(--cn-accent);
+    border: 1.5px solid var(--cn-accent-edge, var(--cn-accent));
     border-radius: var(--cn-radius);
     padding: 12px 14px;
     display: flex;
@@ -1239,7 +1293,7 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-addrrow-add:hover {
-    border-color: var(--cn-accent);
+    border-color: var(--cn-accent-edge, var(--cn-accent));
     color: var(--cn-accent-text, var(--cn-accent));
     background: var(--cn-accent-tint);
 }
@@ -1362,7 +1416,7 @@ select.cn-input:disabled { cursor: default; }
     margin-left: auto;
 }
 
-.cn-grid-scroll { overflow-x: auto; }
+.cn-grid-scroll { overflow-x: auto; background: var(--cn-sheet, transparent); border-radius: var(--cn-corner, 0); box-shadow: var(--cn-sheet-line, none); }
 
 /* 13px cells on tight rows, uppercase
    11px letterspaced headers on a single hairline. */
@@ -1375,19 +1429,27 @@ select.cn-input:disabled { cursor: default; }
 .cn-grid-table th,
 .cn-grid-table td {
     border-bottom: 1px solid var(--cn-stroke-soft);
-    padding: 8px 12px;
+    padding: 8px var(--cn-pad-cell, 12px);
     text-align: left;
+    height: var(--cn-h-cell, auto);
 }
 
 .cn-grid-table thead th {
-    border-bottom: 1px solid var(--cn-stroke);
-    padding: 7px 12px;
-    color: var(--cn-text-2);
+    border-bottom: 1px solid var(--cn-head-line, var(--cn-stroke));
+    padding: 7px var(--cn-pad-cell, 12px);
+    color: var(--cn-head-ink, var(--cn-text-2));
     font: var(--cn-weight-head, 600) var(--cn-size-s, 11px)/1.3 var(--cn-font);
     letter-spacing: var(--cn-caps-gap, .5px);
     text-transform: var(--cn-caps, uppercase);
     white-space: nowrap;
 }
+
+/* A list on a sheet keeps its words off the edge, and its last row needs no line. In a card or a
+   window it lies on that already. */
+.cn-grid-table :is(th, td):first-child { padding-left: var(--cn-pad-edge, 12px); }
+.cn-grid-table :is(th, td):last-child { padding-right: var(--cn-pad-edge, 12px); }
+.cn-grid-table > tbody:last-child > tr:last-child > td { border-bottom-color: var(--cn-last-line, var(--cn-stroke-soft)); }
+:is(.cn-card, .cn-dialog, .cn-addr-form) { --cn-sheet: transparent; --cn-sheet-line: none; --cn-pad-edge: initial; --cn-last-line: initial; }
 
 .cn-grid-table tbody tr:hover { background: var(--cn-row-hover); }
 
@@ -1401,7 +1463,7 @@ select.cn-input:disabled { cursor: default; }
 
 .cn-grid-row--clickable { cursor: pointer; }
 
-.cn-grid-cell--right { text-align: right !important; font-variant-numeric: tabular-nums; }
+.cn-grid-cell--right { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .cn-grid-cell--center { text-align: center !important; }
 
 /* ---------- Lines table: drag reorder, row actions, drop indicator, full-width totals ---------- */
@@ -1530,7 +1592,7 @@ tr.cn-sort-placeholder > td {
     outline: none;
     background: transparent;
     color: inherit;
-    padding: 0 8px;
+    padding: 0 var(--cn-pad-field, 8px);
     font: var(--cn-size-field, 14px) var(--cn-font);
     text-overflow: ellipsis;
 }
@@ -1793,14 +1855,14 @@ tr.cn-sort-placeholder > td {
 .cn-tab-count {
     font: var(--cn-weight-head, 600) var(--cn-size-s, 11.5px)/1 var(--cn-font);
     color: var(--cn-text-2);
-    background: var(--cn-ground);
+    background: var(--cn-tag, var(--cn-ground));
     border-radius: var(--cn-corner-round, 9px);
-    padding: 2px 7px;
+    padding: var(--cn-tag-pad, 2px 7px);
 }
 
 .cn-tab--active .cn-tab-count {
-    color: var(--cn-accent-text, var(--cn-accent));
-    background: var(--cn-accent-tint);
+    color: var(--cn-tag-ink, var(--cn-accent-text, var(--cn-accent)));
+    background: var(--cn-tag, var(--cn-accent-tint));
 }
 
 /* Right-aligned content (the period chip) on the tab row. */
@@ -1856,7 +1918,7 @@ tr.cn-sort-placeholder > td {
 .cn-flowrail-step:not(:disabled):hover { box-shadow: var(--cn-line, var(--cn-shadow)); }
 
 .cn-flowrail-step--current {
-    border-color: var(--cn-accent);
+    border-color: var(--cn-accent-edge, var(--cn-accent));
     background: var(--cn-accent-tint);
     cursor: default;
 }
@@ -1908,6 +1970,26 @@ tr.cn-sort-placeholder > td {
     .cn-flowrail { flex-direction: column; align-items: stretch; }
     .cn-flowrail-step { min-width: 0; }
     .cn-flowrail-arrow { display: none; }
+}
+
+/* With marks there are no boxes: each step is a mark and its words, with a line to the next. */
+.cn-flowrail--marks { flex-wrap: nowrap; gap: 12px; }
+.cn-flowrail--marks .cn-flowrail-step { align-items: flex-start; min-width: 0; padding: 0; border: 0; border-radius: var(--cn-corner-s, 4px); background: none; }
+.cn-flowrail--marks .cn-flowrail-step:not(:disabled):hover { box-shadow: none; }
+.cn-flowrail--marks .cn-flowrail-step:not(:disabled):hover b { text-decoration: underline; text-underline-offset: 3px; }
+.cn-flowrail--marks .cn-flowrail-step--pending { opacity: 1; }
+.cn-flowrail--marks .cn-flowrail-step--pending b { color: var(--cn-text-2); font-weight: var(--cn-weight-head, 500); }
+.cn-flowrail--marks .cn-flowrail-step--current b { font-weight: var(--cn-weight-strong, 700); }
+.cn-flowrail--marks .cn-mark { width: calc(var(--cn-mark-w, 10px) * 1.27); height: calc(var(--cn-mark-h, 10px) * 1.27); margin-top: 3px; }
+.cn-flowrail--marks .cn-flowrail-text { min-width: 0; }
+.cn-flowrail--marks .cn-flowrail-text :is(b, small) { overflow: hidden; text-overflow: ellipsis; }
+.cn-flowrail--marks .cn-flowrail-arrow { flex: 1; min-width: 12px; height: 1px; margin-top: 10px; padding: 0; background: var(--cn-stroke); font-size: 0; }
+@media (max-width: 900px) {
+    /* Side by side, the words below the mark: a phone shows the whole way at once. */
+    .cn-flowrail--marks { flex-direction: row; gap: 6px; }
+    .cn-flowrail--marks .cn-flowrail-step { flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+    .cn-flowrail--marks .cn-flowrail-text small { display: none; }
+    .cn-flowrail--marks .cn-flowrail-arrow { display: block; margin-top: 9px; }
 }
 
 /* Large variant: same steps, more presence at the top of the chain view. */
@@ -2027,7 +2109,7 @@ tr.cn-sort-placeholder > td {
 
 .cn-money-sign {
     position: absolute;
-    left: 9px;
+    left: var(--cn-pad-field, 9px);
     top: 50%;
     transform: translateY(-50%);
     color: var(--cn-text-2);
@@ -2035,12 +2117,12 @@ tr.cn-sort-placeholder > td {
     pointer-events: none;
 }
 
-.cn-money-input { padding-left: 24px; }
+.cn-money-input { padding-left: calc(var(--cn-pad-field, 9px) + 15px); }
 
 /* Optional unit suffix ("/u") inside the field. */
 .cn-money-unit {
     position: absolute;
-    right: 9px;
+    right: var(--cn-pad-field, 9px);
     top: 50%;
     transform: translateY(-50%);
     color: var(--cn-text-2);
@@ -2077,15 +2159,15 @@ tr:hover .cn-task-more,
     height: var(--cn-h, 32px);
     padding: 0 12px;
     border-radius: var(--cn-corner-round, 16px);
-    border: 1px solid var(--cn-stroke);
-    background: var(--cn-card);
+    border: 1px solid var(--cn-tag-edge, var(--cn-stroke));
+    background: var(--cn-tag, var(--cn-card));
     color: var(--cn-text-2);
     font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px) var(--cn-font);
     cursor: pointer;
     white-space: nowrap;
 }
 
-.cn-timerw-pill:hover { border-color: var(--cn-accent); color: var(--cn-text); }
+.cn-timerw-pill:hover { border-color: var(--cn-tag-edge, var(--cn-accent)); color: var(--cn-text); }
 
 .cn-timerw-pill--on {
     background: var(--cn-accent);
@@ -2373,7 +2455,7 @@ tr:hover .cn-task-more,
     align-items: baseline;
     gap: 8px;
     margin: 0;
-    font: var(--cn-weight-title, 600) var(--cn-size, 13.5px)/1.3 var(--cn-font-title, var(--cn-font));
+    font: var(--cn-weight-sheet, var(--cn-weight-title, 600)) var(--cn-size-l, 13.5px)/1.3 var(--cn-font-sheet, var(--cn-font-title, var(--cn-font)));
 }
 
 .ccd-card h3 small {
@@ -2384,7 +2466,7 @@ tr:hover .cn-task-more,
 
 .ccd-kv {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     gap: 4px 14px;
     margin: 0;
     font-size: var(--cn-size, 13px);
@@ -2578,7 +2660,7 @@ tr:hover .cn-task-more,
     align-items: center;
     gap: 8px;
     width: 100%;
-    padding: 0 10px;
+    padding: 0 var(--cn-pad-field, 10px);
 }
 
 .cn-date-shell--open { border-color: var(--cn-accent); box-shadow: var(--cn-ring, 0 0 0 2px var(--cn-accent-tint)); }
@@ -2881,7 +2963,7 @@ tr:hover .cn-task-more,
     height: 100%;
     border: 0;
     outline: none;
-    padding: 0 6px 0 8px;
+    padding: 0 6px 0 var(--cn-pad-field, 8px);
     background: transparent;
     color: inherit;
     font: inherit;
@@ -3084,7 +3166,7 @@ tr:hover .cn-task-more,
 
 /* The severity lives in a 3px rail and the icon, not in the whole card —
    otherwise a saved record shouts as loudly as a failure. */
-.cn-toast-rail { grid-row: 1 / span 2; align-self: stretch; background: var(--cn-toast-tone); }
+.cn-toast-rail { grid-row: 1 / span 2; align-self: stretch; background: var(--cn-toast-edge, var(--cn-toast-tone)); }
 
 .cn-toast--success { --cn-toast-tone: var(--cn-accent); }
 .cn-toast--error { --cn-toast-tone: var(--cn-danger); }
@@ -3108,11 +3190,11 @@ tr:hover .cn-task-more,
     border: 0;
     background: none;
     font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px) var(--cn-font);
-    color: var(--cn-accent-text, var(--cn-accent));
+    color: var(--cn-link, var(--cn-accent-text, var(--cn-accent)));
     cursor: pointer;
 }
 
-.cn-toast-act:hover { text-decoration: underline; }
+.cn-toast-act:hover { text-decoration: underline var(--cn-link-line, currentColor); text-underline-offset: 3px; }
 
 .cn-toast-x {
     width: 22px;
@@ -3137,7 +3219,7 @@ tr:hover .cn-task-more,
     grid-column: 2 / -1;
     height: 2.5px;
     margin: 9px -10px -11px 0;
-    background: var(--cn-toast-tone);
+    background: var(--cn-toast-edge, var(--cn-toast-tone));
     opacity: .45;
     transform-origin: left;
     animation-name: cn-toast-life;
@@ -3181,8 +3263,8 @@ tr:hover .cn-task-more,
     padding: 0 4px;
     border: 1.5px solid var(--cn-card);
     border-radius: var(--cn-corner-round, 8px);
-    background: var(--cn-danger);
-    color: var(--cn-accent-ink, #fff);
+    background: var(--cn-count, var(--cn-danger));
+    color: var(--cn-count-ink, var(--cn-accent-ink, #fff));
     font: var(--cn-weight-strong, 700) var(--cn-size-xs, 9px)/13px var(--cn-font);
     text-align: center;
 }
@@ -3221,18 +3303,18 @@ tr:hover .cn-task-more,
 .cn-nc { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 
 .cn-nc-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 10px; }
-.cn-nc-head h4 { margin: 0; font: var(--cn-weight-title, 600) var(--cn-size-l, 15px)/1.2 var(--cn-font-title, var(--cn-font)); }
+.cn-nc-head h4 { margin: 0; font: var(--cn-weight-sheet, var(--cn-weight-title, 600)) var(--cn-size-l, 15px)/1.2 var(--cn-font-sheet, var(--cn-font-title, var(--cn-font))); }
 
 .cn-nc-allread {
     margin-left: auto;
     border: 0;
     background: none;
-    color: var(--cn-accent-text, var(--cn-accent-hover));
+    color: var(--cn-link, var(--cn-accent-text, var(--cn-accent-hover)));
     font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
     cursor: pointer;
 }
 
-.cn-nc-allread:hover { text-decoration: underline; }
+.cn-nc-allread:hover { text-decoration: underline var(--cn-link-line, currentColor); text-underline-offset: 3px; }
 
 /* Without "mark all read" the close button has to claim the space itself. */
 .cn-nc-head h4 + .cn-nc-close { margin-left: auto; }
@@ -3253,15 +3335,18 @@ tr:hover .cn-task-more,
 
 .cn-nc-chips {
     display: flex;
-    gap: 6px;
-    padding: 0 14px 10px;
-    border-bottom: 1px solid var(--cn-stroke-soft);
+    align-self: flex-start;
+    gap: var(--cn-group-gap, 6px);
+    margin: 0 14px 10px;
+    padding: var(--cn-group-pad, 0);
+    border-radius: calc(var(--cn-corner-round, 12px) + var(--cn-group-pad, 0px));
+    background: var(--cn-group, none);
 }
 
 .cn-nc-chip {
     height: var(--cn-h-s, 24px);
     padding: 0 10px;
-    border: 1px solid var(--cn-stroke);
+    border: 1px solid var(--cn-choice-edge, var(--cn-stroke));
     border-radius: var(--cn-corner-round, 12px);
     background: none;
     color: var(--cn-text-2);
@@ -3271,9 +3356,9 @@ tr:hover .cn-task-more,
 }
 
 .cn-nc-chip b { margin-left: 4px; }
-.cn-nc-chip.on { border-color: var(--cn-chosen-edge, var(--cn-accent)); background: var(--cn-chosen, var(--cn-accent-tint)); color: var(--cn-chosen-ink, var(--cn-accent-hover)); }
+.cn-nc-chip.on { border-color: var(--cn-chosen-edge, var(--cn-accent)); background: var(--cn-chosen, var(--cn-accent-tint)); color: var(--cn-chosen-ink, var(--cn-accent-hover)); box-shadow: var(--cn-chosen-lift, none); }
 
-.cn-nc-body { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
+.cn-nc-body { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; border-top: 1px solid var(--cn-stroke-soft); }
 
 .cn-nc-group {
     display: flex;
@@ -3293,8 +3378,8 @@ tr:hover .cn-task-more,
     height: 16px;
     padding: 0 4px;
     border-radius: var(--cn-corner-round, 8px);
-    background: var(--cn-accent);
-    color: var(--cn-accent-ink, #fff);
+    background: var(--cn-count, var(--cn-accent));
+    color: var(--cn-count-ink, var(--cn-accent-ink, #fff));
     font: var(--cn-weight-strong, 700) var(--cn-size-xs, 9.5px)/1 var(--cn-font);
     letter-spacing: 0;
 }
@@ -3314,7 +3399,7 @@ tr:hover .cn-task-more,
 
 .cn-nc-row:hover { background: var(--cn-row-hover); }
 .cn-nc-row.unread { background: var(--cn-accent-tint); }
-.cn-nc-row.unread:hover { background: color-mix(in srgb, var(--cn-accent) 13%, transparent); }
+.cn-nc-row.unread:hover { background: color-mix(in srgb, var(--cn-accent-edge, var(--cn-accent)) 13%, transparent); }
 
 .cn-nc-row.unread::before {
     content: "";
@@ -3324,7 +3409,7 @@ tr:hover .cn-task-more,
     bottom: 6px;
     width: 3px;
     border-radius: 0 var(--cn-corner-xs, 2px) var(--cn-corner-xs, 2px) 0;
-    background: var(--cn-accent);
+    background: var(--cn-count, var(--cn-accent));
 }
 
 /* The avatar carries the severity: it is the thing you read before the
@@ -3348,6 +3433,9 @@ tr:hover .cn-task-more,
 
 .cn-nc-copy { display: grid; gap: 2px; min-width: 0; }
 .cn-nc-title { font: 400 var(--cn-size, 13px)/1.35 var(--cn-font); color: var(--cn-text); }
+/* With the icon of its subject, the words say what went wrong. */
+.cn-nc-row > .cn-icon { --cn-h-tile: 30px; width: 30px; height: 30px; }
+.cn-nc-row--error > .cn-icon + .cn-nc-copy .cn-nc-title { color: var(--cn-danger); }
 .cn-nc-row.unread .cn-nc-title { font-weight: var(--cn-weight-strong, 600); }
 .cn-nc-msg { font: 400 var(--cn-size-s, 11.5px)/1.35 var(--cn-font); color: var(--cn-text-2); }
 
@@ -3387,7 +3475,7 @@ tr:hover .cn-task-more,
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: var(--cn-accent);
+    background: var(--cn-count, var(--cn-accent));
     cursor: pointer;
 }
 
@@ -3471,12 +3559,12 @@ tr:hover .cn-task-more,
     min-height: var(--cn-h, 34px);
     align-items: center;
     gap: 7px;
-    padding: 5px 10px;
-    border: 1px solid color-mix(in srgb, var(--status-color) 38%, var(--cn-stroke-soft));
+    padding: 5px var(--cn-pad, 10px);
+    border: 1px solid var(--cn-choice-edge, color-mix(in srgb, var(--status-color) 38%, var(--cn-stroke-soft)));
     border-radius: var(--cn-corner-round, 999px);
-    background: color-mix(in srgb, var(--status-color) 9%, var(--cn-card));
+    background: var(--cn-group, color-mix(in srgb, var(--status-color) 9%, var(--cn-card)));
     color: var(--cn-text);
-    font: var(--cn-size-s, 12px)/1 var(--cn-font);
+    font: var(--cn-size-tag, 12px)/1 var(--cn-font);
     white-space: nowrap;
 }
 
@@ -3507,9 +3595,9 @@ tr:hover .cn-task-more,
 
 .cn-status-picker__prefix { color: var(--cn-text-2); }
 .cn-status-picker__trigger strong,
-.cn-status-picker__readonly strong { color: var(--status-color); font-weight: var(--cn-weight-head, 750); }
+.cn-status-picker__readonly strong { color: var(--cn-tag-ink, var(--status-color)); font-weight: var(--cn-weight-head, 750); }
 .cn-status-picker__trigger.is-accent strong,
-.cn-status-picker__readonly.is-accent strong { color: var(--cn-accent-text, var(--cn-accent)); }
+.cn-status-picker__readonly.is-accent strong { color: var(--cn-tag-ink, var(--cn-accent-text, var(--cn-accent))); }
 
 .cn-status-picker__chevron {
     width: 6px;
@@ -3770,9 +3858,9 @@ tr:hover .cn-task-more,
 .cn-accordion__count {
     font: var(--cn-weight-head, 600) var(--cn-size-s, 11.5px)/1 var(--cn-font);
     color: var(--cn-text-2);
-    background: var(--cn-ground);
+    background: var(--cn-tag, var(--cn-ground));
     border-radius: var(--cn-corner-round, 9px);
-    padding: 2px 7px;
+    padding: var(--cn-tag-pad, 2px 7px);
 }
 
 .cn-accordion__panel { padding: 0 4px 12px; }
@@ -3795,13 +3883,13 @@ tr:hover .cn-task-more,
     gap: 2px;
     padding: 3px;
     border-radius: var(--cn-radius);
-    background: var(--cn-card);
-    border: 1px solid var(--cn-stroke-soft);
+    background: var(--cn-group, var(--cn-card));
+    border: 1px solid var(--cn-choice-edge, var(--cn-stroke-soft));
 }
 
 .cn-view-switch__option {
     min-height: var(--cn-h-s, 28px);
-    padding: 0 12px;
+    padding: 0 var(--cn-pad, 12px);
     border: 0;
     border-radius: var(--cn-corner-s, 6px);
     background: transparent;
@@ -3815,7 +3903,7 @@ tr:hover .cn-task-more,
 .cn-view-switch__option--active {
     color: var(--cn-chosen-ink, var(--cn-accent-hover));
     background: var(--cn-chosen, var(--cn-accent-tint));
-    box-shadow: none;
+    box-shadow: var(--cn-chosen-lift, none);
 }
 
 .cn-view-switch__option:focus-visible {
@@ -4043,7 +4131,7 @@ tr:hover .cn-task-more,
     top: 0; bottom: 0; left: 0;
     width: 36%;
     border-radius: var(--cn-corner-xs, 2px);
-    background: var(--cn-accent);
+    background: var(--cn-bar, var(--cn-accent));
     animation: cn-loading-slide 1.2s ease-in-out infinite;
 }
 @keyframes cn-loading-slide {
@@ -4060,6 +4148,23 @@ tr:hover .cn-task-more,
 
 /* Shared dimensional icon family. Outline consumers retain the original glyphs. */
 .cn-icon-scope { display: contents; }
+/* Soft: one colour in three strengths, that of the part of the application a thing belongs to. */
+.cn-icon--soft {
+    --cn-icon-light: color-mix(in srgb, var(--cn-icon-hue) 17%, var(--cn-card));
+    --cn-icon-strong: color-mix(in srgb, var(--cn-icon-hue) 42%, var(--cn-card));
+    color: var(--cn-icon-hue);
+}
+
+/* On a tile of its own colour: above a page and in a window. */
+.cn-icon--tile {
+    --cn-icon-light: color-mix(in srgb, var(--cn-icon-hue) 9%, var(--cn-card));
+    box-sizing: border-box;
+    width: var(--cn-h-tile, 40px) !important;
+    height: var(--cn-h-tile, 40px) !important;
+    padding: calc(var(--cn-h-tile, 40px) * .205);
+    border-radius: calc(var(--cn-h-tile, 40px) * .3);
+    background: color-mix(in srgb, var(--cn-icon-hue) 13%, var(--cn-card));
+}
 .cn-icon--quiet { filter: saturate(.56); }
 .cn-icon--flat .cn-icon-shadow { filter: none; }
 .cn-icon--flat .cn-icon-bevel { opacity: 0; }

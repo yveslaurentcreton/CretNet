@@ -1,0 +1,42 @@
+@* A group of the menu that folds. Its icon and name stay in sight; the places in it show when it
+   is open. In a rail (.cn-shell.rail) there is only room for the icon: then the places open
+   beside it, until one picks a place, clicks elsewhere or presses Escape. *@
+
+<div class="cn-nav-fold @(Open ? "is-open" : null)" @onkeydown="CloseOnEscape">
+    <button type="button" class="cn-nav-item @(Current && !Open ? "active" : null)" title="@Label"
+            aria-expanded="@(Open ? "true" : "false")" @onclick="() => OpenChanged.InvokeAsync(!Open)">
+        <CnIcon Kind="Icon" Role="CnIconRole.Entity" />
+        <span class="cn-nav-label">@Label</span>
+        <span class="cn-nav-fold__sign" aria-hidden="true"></span>
+    </button>
+    <div class="cn-nav-fold__places">
+        <div role="group" aria-label="@Label">
+            <span class="cn-nav-fold__name" aria-hidden="true">@Label</span>
+            @ChildContent
+        </div>
+    </div>
+    @if (Open)
+    {
+        @* In a rail a click anywhere else closes it. In the wide menu it is not there. *@
+        <button type="button" class="cn-nav-fold__away" tabindex="-1" aria-hidden="true" @onclick="Close"></button>
+    }
+</div>
+
+@code {
+    /// <summary>The name of the group.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The icon of the group, which is all that shows in a rail.</summary>
+    [Parameter, EditorRequired] public CnIconKind Icon { get; set; }
+    /// <summary>Whether its places show. The host decides, for example to open the group of the present page.</summary>
+    [Parameter] public bool Open { get; set; }
+    /// <summary>Raised with the new state when a person opens or closes the group.</summary>
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    /// <summary>The present page is in this group. While it is closed the group itself stands out.</summary>
+    [Parameter] public bool Current { get; set; }
+    /// <summary>The places: links with the class <c>cn-nav-item</c>.</summary>
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private Task Close() => OpenChanged.InvokeAsync(false);
+
+    private Task CloseOnEscape(KeyboardEventArgs args) => Open && args.Key == "Escape" ? Close() : Task.CompletedTask;
+}

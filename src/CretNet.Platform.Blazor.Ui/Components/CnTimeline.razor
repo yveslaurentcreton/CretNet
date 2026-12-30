@@ -84,7 +84,7 @@ else
                             <span class="cn-gantt-lane-tags" aria-hidden="true">
                                 @foreach (var lane in row.Lanes!)
                                 {
-                                    <span class="cn-gantt-lane-tag @(lane.Thin ? "cn-gantt-lane--thin" : null)">@lane.Label</span>
+                                    <span class="cn-gantt-lane-tag @(lane.IsLow ? "cn-gantt-lane--thin" : null)">@lane.Label</span>
                                 }
                             </span>
                         }
@@ -97,7 +97,7 @@ else
                             {
                                 @foreach (var lane in row.Lanes!)
                                 {
-                                    <div class="cn-gantt-lane @(lane.Thin ? "cn-gantt-lane--thin" : null)">
+                                    <div class="cn-gantt-lane @(lane.IsLow ? "cn-gantt-lane--thin" : null)">
                                         @foreach (var segment in lane.Segments)
                                         {
                                             if (Place(segment) is not { } place)
@@ -109,14 +109,14 @@ else
                                             if (OnSegmentClick.HasDelegate)
                                             {
                                                 var (r, l, s) = (row, lane, segment);
-                                                <button type="button" class="@SegmentClass(segment, lane.Thin, place)"
+                                                <button type="button" class="@SegmentClass(segment, lane.IsLow, place)"
                                                         style="@SegmentStyle(place)" title="@title" aria-label="@title"
                                                         aria-current="@(IsSelected(segment.Key) ? "true" : null)"
                                                         @onclick="() => SegmentClicked(r, l, s)" @onclick:stopPropagation="true">@segment.Text</button>
                                             }
                                             else
                                             {
-                                                <span class="@SegmentClass(segment, lane.Thin, place)"
+                                                <span class="@SegmentClass(segment, lane.IsLow, place)"
                                                       style="@SegmentStyle(place)" title="@title" role="img" aria-label="@title">@segment.Text</span>
                                             }
                                         }

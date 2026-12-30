@@ -10,6 +10,13 @@
     <CnCheckbox Label="Ik heb de voorwaarden gelezen en ga ermee akkoord dat de offerte dertig dagen geldig blijft." @bind-Value="_agreed" Class="example-agreed" />
 </div>
 <table class="cn-grid-table demo-narrow">
+    <thead>
+        <tr>
+            <th><CnCheckbox Value="_chosen.Count == Invoices.Count" Partly="@(_chosen.Count > 0)" ValueChanged="ChooseAll" aria-label="Alle facturen kiezen" Class="example-all" /></th>
+            <th>Factuur</th>
+            <th>Klant</th>
+        </tr>
+    </thead>
     <tbody>
         @foreach (var invoice in Invoices)
         {

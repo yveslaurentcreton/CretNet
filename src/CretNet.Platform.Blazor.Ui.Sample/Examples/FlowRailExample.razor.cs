@@ -38,6 +38,10 @@ public partial class FlowRailExample
                 "Een stap kan klikbaar zijn en opent dan bijvoorbeeld het document. De andere stappen reageren niet.",
                 "A step can be clickable and then opens the document, for example. The other steps do not respond."))
             { Steps = [GalleryStep.Click(".cn-flowrail-step:first-child")], PointsAt = ".cn-flowrail-step:not([disabled])", Height = 150 },
+            new("marks", new("Hoe ver elke stap is", "How far each step is"), new(
+                "In plaats van een nummer kan elke stap een teken tonen dat zich vult. Hier is de levering voor twee vijfde gedaan.",
+                "Instead of a number, every step can show a mark that fills up. Here two fifths of the delivery is done."))
+            { Variant = "marks", PointsAt = ".cn-mark" },
             new("large", new("Groot", "Large"), new(
                 "De reeks kan ook groter, bijvoorbeeld bovenaan een pagina.",
                 "The sequence can also be larger, for example at the top of a page."))
@@ -59,7 +63,7 @@ public partial class FlowRailExample
     [
         new("Offerte", "€ 2.662,00", CnFlowState.Done, () => Toasts.Information("Offerte 2026-014 geopend")),
         new("Order", "bevestigd", CnFlowState.Done, () => Toasts.Information("Order 2026-009 geopend")),
-        new("Levering", "2 van 5", CnFlowState.Current),
+        new("Levering", "2 van 5", CnFlowState.Current) { Done = .4 },
         new("Factuur", null, CnFlowState.Pending),
     ];
 }

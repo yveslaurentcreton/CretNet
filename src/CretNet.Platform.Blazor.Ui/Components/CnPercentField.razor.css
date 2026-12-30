@@ -13,5 +13,5 @@
     right: 11px;
     color: var(--cn-text-muted);
     pointer-events: none;
-    font: 600 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 13px)/1 var(--cn-font);
 }

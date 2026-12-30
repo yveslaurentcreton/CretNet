@@ -9,13 +9,13 @@ public sealed class PickerWithAddAlignmentContractTests
     public void PickerCreateAction_UsesTheSameHeightAsTheFieldControl()
     {
         var css = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "cn-ui.css"));
-        var inputHeight = ReadPixelProperty(css, @"\.cn-input\s*\{", "height");
-        var pickerActionHeight = ReadPixelProperty(css, @"\.cn-picker-with-add\s*>\s*\.cn-btn--icononly\s*\{", "height");
+        var inputHeight = ReadProperty(css, @"\.cn-input\s*\{", "height");
+        var pickerActionHeight = ReadProperty(css, @"\.cn-picker-with-add\s*>\s*\.cn-btn--icononly\s*\{", "height");
 
         pickerActionHeight.ShouldBe(inputHeight);
     }
 
-    private static int ReadPixelProperty(string css, string selectorPattern, string property)
+    private static string ReadProperty(string css, string selectorPattern, string property)
     {
         var match = Regex.Match(
             css,
@@ -26,11 +26,10 @@ public sealed class PickerWithAddAlignmentContractTests
 
         var propertyMatch = Regex.Match(
             match.Groups["body"].Value,
-            $@"\b{Regex.Escape(property)}\s*:\s*(?<value>\d+)px\s*;",
+            $@"\b{Regex.Escape(property)}\s*:\s*(?<value>[^;]+);",
             RegexOptions.CultureInvariant);
 
-        propertyMatch.Success.ShouldBeTrue($"CSS property '{property}' should use a pixel value.");
-        return int.Parse(propertyMatch.Groups["value"].Value, System.Globalization.CultureInfo.InvariantCulture);
+        propertyMatch.Success.ShouldBeTrue($"CSS property '{property}' should be set.");
+        return propertyMatch.Groups["value"].Value.Trim();
     }
-
 }

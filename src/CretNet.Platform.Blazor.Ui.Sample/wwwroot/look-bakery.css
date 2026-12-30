@@ -1,0 +1,62 @@
+/* The look of an invented customer, a bakery. It shows what a look is: a list of values and
+   nothing else. What it does not name keeps the value of cn-ui.css. The first colour of a
+   pair is for the day, the second for the night. */
+
+:root[data-look="bakery"] {
+    color-scheme: light dark;
+
+    /* colours */
+    --cn-accent: light-dark(#a8431f, #e58353);
+    --cn-accent-hover: light-dark(#8a3416, #f0a37d);
+    --cn-accent-tint: light-dark(rgba(168, 67, 31, .09), rgba(240, 163, 125, .12));
+    --cn-accent-ink: light-dark(#fffdf8, #1c1410);
+    --cn-ground: light-dark(#fbf5ea, #1c1410);
+    --cn-card: light-dark(#fffdf8, #271c16);
+    --cn-text: light-dark(#35241b, #f6ebdd);
+    --cn-text-2: light-dark(#6b5547, #c9b5a2);
+    --cn-text-3: light-dark(#7b6555, #a8937f);
+    --cn-stroke: light-dark(#d3bfa8, #5b483b);
+    --cn-stroke-soft: light-dark(#eadcc8, #3d2f26);
+    --cn-row-hover: light-dark(rgba(120, 72, 30, .06), rgba(246, 235, 221, .06));
+    --cn-danger: light-dark(#9b1c1c, #ff9d8c);
+    --cn-danger-ink: light-dark(#fffdf8, #1c1410);
+    --cn-warn: light-dark(#8a5a00, #e2b55b);
+    --cn-chosen: var(--cn-accent);
+    --cn-chosen-ink: var(--cn-accent-ink);
+    --cn-wait: light-dark(#d6c5b0, #5c4a3d);
+    --cn-veil: light-dark(rgba(53, 36, 27, .42), rgba(10, 6, 4, .62));
+
+    /* corners, edges and what floats above the page */
+    --cn-corner-xs: 1px;
+    --cn-corner-s: 2px;
+    --cn-corner: 3px;
+    --cn-corner-round: 3px;
+    --cn-line: 0 0 0 1px var(--cn-stroke-soft);
+    --cn-lift: 0 0 0 1px var(--cn-stroke-soft), 0 14px 34px -10px light-dark(rgba(80, 45, 15, .28), rgba(0, 0, 0, .5));
+    --cn-ring: 0 0 0 3px light-dark(rgba(168, 67, 31, .24), rgba(240, 163, 125, .3));
+
+    /* heights */
+    --cn-h: 36px;
+    --cn-h-s: 30px;
+    --cn-h-field: 38px;
+    --cn-h-row: 40px;
+
+    /* letters */
+    --cn-size-s: 13px;
+    --cn-size: 14px;
+    --cn-size-field: 15px;
+    --cn-font-title: Georgia, "Times New Roman", serif;
+    --cn-weight-title: 400;
+    --cn-weight-head: 500;
+    --cn-caps: none;
+    --cn-caps-gap: 0;
+
+    /* the mark that says how far something is: a loaf */
+    --cn-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1 8.500C1 4 4.500 1 9 1s8 3 8 7.500c0 1.700-.8 2.500-2.200 2.500H3.200C1.800 11 1 10.200 1 8.500z'/%3E%3C/svg%3E");
+    --cn-mark-w: 16px;
+    --cn-mark-h: 11px;
+}
+
+/* A choice for day or night, over what the device says. */
+:root[data-look="bakery"][data-cn-theme="light"] { color-scheme: light; }
+:root[data-look="bakery"][data-cn-theme="dark"] { color-scheme: dark; }

@@ -12,6 +12,7 @@ internal static class ListsGroup
         TimelineNavigatorExample.Entry,
         ProgressBarExample.Entry,
         BadgeExample.Entry,
+        MarkExample.Entry,
         AvatarExample.Entry,
         CardExample.Entry,
         ReorderExample.Entry,

@@ -1,0 +1,21 @@
+@using System.Globalization
+
+@* How far something is, as a mark that fills up from left to right. A look gives it another
+   shape (--cn-mark). The words beside it say the same: a mark alone is not clear to everybody. *@
+
+<span class="cn-mark @Class" style="--cn-done:@Value;@Style" role="@(Label is null ? null : "img")" aria-label="@Label" aria-hidden="@(Label is null ? "true" : null)"></span>
+
+@code {
+    /// <summary>How far it is: 0 is not started, 1 is done, and what lies between is partly done.
+    /// A number outside that counts as the nearest end.</summary>
+    [Parameter, EditorRequired] public double Done { get; set; }
+    /// <summary>What a screen reader says. Leave it out when the text beside the mark says it.</summary>
+    [Parameter] public string? Label { get; set; }
+    /// <summary>Extra CSS classes.</summary>
+    [Parameter] public string? Class { get; set; }
+    /// <summary>Inline CSS on the mark.</summary>
+    [Parameter] public string? Style { get; set; }
+
+    // A style sheet reads a number with a point, in every culture.
+    private string Value => Math.Clamp(Done, 0, 1).ToString("0.###", CultureInfo.InvariantCulture);
+}

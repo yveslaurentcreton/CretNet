@@ -9,6 +9,8 @@ window.cnTheme = (function () {
     // nothing is stored is the host's business, and arrives as an argument to
     // load() — assuming it here is how a blue app opened green.
     const FALLBACK_ACCENT = '#17af3d';
+    // The host's look, a style sheet, has the accent and its shades; nobody chooses another.
+    const ACCENT_OF_LOOK = 'look';
 
     function shade(hex, factor) {
         const n = parseInt(hex.slice(1), 16);
@@ -19,6 +21,10 @@ window.cnTheme = (function () {
     }
 
     function applyAccent(accent) {
+        if (accent === ACCENT_OF_LOOK) {
+            for (const shade of ['', '-hover', '-tint']) document.documentElement.style.removeProperty('--cn-accent' + shade);
+            return;
+        }
         if (!/^#[0-9a-fA-F]{6}$/.test(accent)) accent = FALLBACK_ACCENT;
         const root = document.documentElement.style;
         root.setProperty('--cn-accent', accent);
@@ -44,14 +50,15 @@ window.cnTheme = (function () {
     return {
         load: function (defaultAccent) {
             const mode = localStorage.getItem(THEME_KEY) || 'system';
-            const accent = localStorage.getItem(ACCENT_KEY) || defaultAccent || FALLBACK_ACCENT;
+            const accent = defaultAccent === ACCENT_OF_LOOK ? ACCENT_OF_LOOK
+                : localStorage.getItem(ACCENT_KEY) || defaultAccent || FALLBACK_ACCENT;
             applyMode(mode);
             applyAccent(accent);
             return { mode: mode, accent: accent };
         },
         apply: function (mode, accent) {
             localStorage.setItem(THEME_KEY, mode);
-            localStorage.setItem(ACCENT_KEY, accent);
+            if (accent !== ACCENT_OF_LOOK) localStorage.setItem(ACCENT_KEY, accent);
             applyMode(mode);
             applyAccent(accent);
         },

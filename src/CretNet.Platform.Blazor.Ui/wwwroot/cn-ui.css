@@ -1,8 +1,6 @@
 ﻿/* ============================================================
-   cn-ui — own component library styles (ADR-011, M-014/S-073).
-   Design tokens taken from the owner-approved composer mockup:
-   accent #17af3d, 4px grid, compact 28/32px controls, light+dark.
-   Lifted into CretNet.Platform.Blazor.Ui later (S-076).
+   cn-ui: the styles of the Cn controls, and of a few patterns that
+   hosts build from them (chips, a form grid, an address row, a board).
    ============================================================ */
 
 :root {
@@ -37,8 +35,7 @@
     --cn-lane-fin: #3159a7;
     --cn-lane-fin-tint: rgba(49, 89, 167, .10);
     --cn-lane-ink: #ffffff;
-    /* Google Calendar-inspired event palette (BUG-048). Stored enum names
-       stay stable; labels, outlines and billing edges remain authoritative. */
+    /* The colours of events in a calendar. The names an application stores stay stable. */
     --cn-tag-blue: #3f51b5;
     --cn-tag-purple: #8e24aa;
     --cn-tag-teal: #33b679;
@@ -55,16 +52,18 @@
     --cn-md-oranje: #b35f00;
     --cn-md-rood: #c42b2f;
     --cn-shadow: 0 0 2px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .10);
-    --cn-radius: 8px;
-    --cn-radius-s: 4px;
+    --cn-radius: var(--cn-corner, 8px);
+    --cn-radius-s: var(--cn-corner-s, 4px);
     --cn-font: "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
-/* Theme resolution (S-083): the user's stored choice stamps
+/* Theme: the user's stored choice stamps
    data-cn-theme="light|dark" on <html> and must win in both directions;
-   without the attribute (system) the media query decides. */
+   without the attribute (system) the media query decides. The conditions
+   stand in :where(), so the night weighs no more than the day and the look
+   of a host, which comes later, wins over both. */
 @media (prefers-color-scheme: dark) {
-    :root:not([data-cn-theme="light"]) {
+    :root:where(:not([data-cn-theme="light"])) {
         --cn-ground: #1f1f1f;
         --cn-card: #2b2b2b;
         --cn-text: #f0f0f0;
@@ -96,7 +95,7 @@
     }
 }
 
-:root[data-cn-theme="dark"] {
+:root:where([data-cn-theme="dark"]) {
     --cn-ground: #1f1f1f;
     --cn-card: #2b2b2b;
     --cn-text: #f0f0f0;
@@ -127,7 +126,7 @@
     --cn-md-rood: #e4696d;
 }
 
-/* ---------- CnProgressBar (M-019/S-178) ----------
+/* ---------- CnProgressBar ----------
    The budget line sits at 70% of the track, not at its end. A bar that
    fills to the edge at 100% has nowhere left to show an overrun, so
    "just finished" and "well over" look identical - which is exactly the
@@ -135,7 +134,7 @@
 .cn-bar {
     position: relative;
     height: 10px;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: var(--cn-stroke-soft);
     overflow: hidden;
 }
@@ -167,9 +166,9 @@
     background: var(--cn-text-3);
 }
 
-.cn-bar--lg { height: 16px; border-radius: 8px; }
+.cn-bar--lg { height: 16px; border-radius: var(--cn-corner, 8px); }
 
-/* ---------- CnTimeline (M-019/S-178) ----------
+/* ---------- CnTimeline ----------
    The class prefix is .cn-gantt, not .cn-timeline: cn-shell.css already
    owns both .cn-timeline and .cn-tl, and a duplicate class name does not
    error - it quietly wins the cascade and flattens the grid. Both were
@@ -189,9 +188,9 @@
     padding: 0 0 6px;
     border-bottom: 1px solid var(--cn-stroke);
     color: var(--cn-text-2);
-    font: 600 11px/1.3 var(--cn-font);
-    letter-spacing: .5px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 11px)/1.3 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .5px);
+    text-transform: var(--cn-caps, uppercase);
 }
 
 .cn-gantt-h--r { text-align: right; }
@@ -217,13 +216,13 @@
     padding-left: 4px;
     border-left: 1px solid var(--cn-stroke-soft);
     color: var(--cn-text-3);
-    font: 400 10px/14px var(--cn-font);
+    font: 400 var(--cn-size-xs, 10px)/14px var(--cn-font);
     text-transform: none;
     letter-spacing: 0;
     white-space: nowrap;
 }
 
-.cn-gantt-mo--year { color: var(--cn-text-2); font-weight: 700; border-left-color: var(--cn-stroke); }
+.cn-gantt-mo--year { color: var(--cn-text-2); font-weight: var(--cn-weight-head, 700); border-left-color: var(--cn-stroke); }
 
 @container (max-width: 560px) {
     .cn-gantt-mo--alt { color: transparent; }
@@ -238,12 +237,12 @@
     align-items: center;
     gap: 8px;
     padding: 9px 12px 9px 2px;
-    font: 400 13px/1.3 var(--cn-font);
+    font: 400 var(--cn-size, 13px)/1.3 var(--cn-font);
 }
 
 .cn-gantt-note {
     color: var(--cn-text-3);
-    font-size: 11px;
+    font-size: var(--cn-size-s, 11px);
     font-variant-numeric: tabular-nums;
 }
 
@@ -271,7 +270,7 @@
     background: var(--cn-accent);
 }
 
-.cn-gantt-bar.cn-gantt--over { border-color: var(--cn-danger); background: rgba(209, 52, 56, .10); }
+.cn-gantt-bar.cn-gantt--over { border-color: var(--cn-danger); background: var(--cn-danger-tint, rgba(209, 52, 56, .10)); }
 .cn-gantt-bar.cn-gantt--over i { background: var(--cn-danger); }
 .cn-gantt-bar.cn-gantt--pending { border-style: dashed; }
 
@@ -292,11 +291,11 @@
     align-items: flex-end;
     padding: 8px 0 8px 10px;
     font-variant-numeric: tabular-nums;
-    font-size: 12.5px;
+    font-size: var(--cn-size-s, 12.5px);
 }
 
-.cn-gantt-n small { color: var(--cn-text-3); font-size: 11px; }
-.cn-gantt-n.cn-gantt--over { color: var(--cn-danger); font-weight: 600; }
+.cn-gantt-n small { color: var(--cn-text-3); font-size: var(--cn-size-s, 11px); }
+.cn-gantt-n.cn-gantt--over { color: var(--cn-danger); font-weight: var(--cn-weight-strong, 600); }
 .cn-gantt-n.cn-gantt--pending { color: var(--cn-text-2); }
 .cn-gantt-n.cn-gantt--muted { color: var(--cn-text-3); }
 
@@ -314,7 +313,7 @@
 
 .cn-gantt-row > * {
     border-bottom: 1px solid var(--cn-stroke-soft);
-    transition: background-color .12s ease;
+    transition: background-color var(--cn-speed, .12s) var(--cn-ease, ease);
 }
 
 .cn-gantt-row--lanes .cn-gantt-name {
@@ -359,7 +358,7 @@ button.cn-gantt-label:hover { text-decoration: underline; }
     justify-content: center;
     gap: 4px;
     color: var(--cn-text-3);
-    font: 600 9px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-xs, 9px)/1 var(--cn-font);
 }
 
 .cn-gantt-lane-tag { height: 13px; line-height: 13px; }
@@ -385,13 +384,13 @@ button.cn-gantt-label:hover { text-decoration: underline; }
     margin: 0;
     padding: 0;
     border: 1px solid var(--cn-accent);
-    border-radius: 3px;
+    border-radius: var(--cn-corner-xs, 3px);
     background: var(--cn-accent-tint);
     font: inherit;
-    transition: box-shadow .12s ease;
+    transition: box-shadow var(--cn-speed, .12s) var(--cn-ease, ease);
 }
 
-.cn-gantt-seg--thin { border-radius: 2px; }
+.cn-gantt-seg--thin { border-radius: var(--cn-corner-xs, 2px); }
 .cn-gantt-seg--concept { border-style: dashed; }
 .cn-gantt-seg--due { background: var(--cn-accent); }
 .cn-gantt-seg--later { border-style: dashed; background: transparent; }
@@ -423,7 +422,7 @@ button.cn-gantt-label:hover { text-decoration: underline; }
     padding: 0 4px;
     overflow: hidden;
     color: var(--cn-text-2);
-    font: 600 9.5px/11px var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-xs, 9.5px)/11px var(--cn-font);
     font-variant-numeric: tabular-nums;
     text-align: left;
     text-overflow: ellipsis;
@@ -462,8 +461,8 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 .cn-gantt-row--group .cn-gantt-name {
     grid-column: 1 / 3;
     padding: 6px 2px;
-    font-size: 12.5px;
-    font-weight: 600;
+    font-size: var(--cn-size-s, 12.5px);
+    font-weight: var(--cn-weight-strong, 600);
 }
 
 .cn-gantt-group-title {
@@ -476,7 +475,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
     max-width: 100%;
 }
 
-.cn-gantt-row--group .cn-gantt-n { color: var(--cn-text-2); font-weight: 600; }
+.cn-gantt-row--group .cn-gantt-n { color: var(--cn-text-2); font-weight: var(--cn-weight-strong, 600); }
 
 .cn-gantt-row--click { cursor: pointer; }
 .cn-gantt-row--click:hover > * { background-color: var(--cn-row-hover); }
@@ -512,7 +511,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 .cn-gantt-range {
     min-width: 0;
     color: var(--cn-text);
-    font: 600 12.5px/1.3 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px)/1.3 var(--cn-font);
     font-variant-numeric: tabular-nums;
 }
 
@@ -529,13 +528,13 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
     align-items: center;
     justify-content: center;
     min-width: 28px;
-    height: 28px;
+    height: var(--cn-h-s, 28px);
     padding: 0 9px;
     border: 1px solid var(--cn-stroke);
-    border-radius: 6px;
+    border-radius: var(--cn-corner-s, 6px);
     background: var(--cn-card);
     color: var(--cn-text);
-    font: 600 12.5px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px)/1 var(--cn-font);
     cursor: pointer;
 }
 
@@ -622,7 +621,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
    column, and a row of months under it. */
 .cn-gantt--scroll .cn-gantt-axis { height: 34px; container-type: normal; }
 .cn-gantt--scroll .cn-gantt-mo { top: 18px; overflow: hidden; }
-.cn-gantt--scroll .cn-gantt-mo--now { color: var(--cn-warn); font-weight: 700; }
+.cn-gantt--scroll .cn-gantt-mo--now { color: var(--cn-warn); font-weight: var(--cn-weight-strong, 700); }
 
 .cn-gantt-yr {
     position: absolute;
@@ -638,7 +637,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
     padding: 0 6px;
     background: var(--cn-gantt-bg, var(--cn-card));
     color: var(--cn-text-2);
-    font: 700 11px/16px var(--cn-font);
+    font: var(--cn-weight-head, 700) var(--cn-size-s, 11px)/16px var(--cn-font);
     font-variant-numeric: tabular-nums;
     letter-spacing: 0;
     text-transform: none;
@@ -673,13 +672,13 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 
 /* ---------- CnButton ---------- */
 .cn-btn {
-    height: 32px;
+    height: var(--cn-h, 32px);
     padding: 0 12px;
     border-radius: var(--cn-radius-s);
     border: 1px solid var(--cn-stroke);
     background: var(--cn-card);
     color: var(--cn-text);
-    font: 600 14px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 14px)/1 var(--cn-font);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -692,7 +691,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 .cn-btn--accent {
     background: var(--cn-accent);
     border-color: var(--cn-accent);
-    color: #fff;
+    color: var(--cn-accent-ink, #fff);
 }
 
 .cn-btn--accent:hover {
@@ -719,14 +718,14 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 }
 
 .cn-btn--danger:hover {
-    background: rgba(209, 52, 56, .10);
+    background: var(--cn-danger-tint, rgba(209, 52, 56, .10));
     border-color: transparent;
     color: var(--cn-danger);
 }
 
 .cn-btn--icononly {
-    width: 28px;
-    height: 28px;
+    width: var(--cn-h-s, 28px);
+    height: var(--cn-h-s, 28px);
     padding: 0;
     justify-content: center;
 }
@@ -740,7 +739,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 
 .cn-btn--dashed:hover {
     border-color: var(--cn-accent);
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
     background: var(--cn-accent-tint);
 }
 
@@ -778,7 +777,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 .cn-card {
     background: var(--cn-card);
     border-radius: var(--cn-radius);
-    box-shadow: var(--cn-shadow);
+    box-shadow: var(--cn-line, var(--cn-shadow));
     padding: 16px;
     display: flex;
     flex-direction: column;
@@ -793,7 +792,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 }
 
 .cn-card-title {
-    font: 600 16px/1.3 var(--cn-font);
+    font: var(--cn-weight-title, 600) var(--cn-size-l, 16px)/1.3 var(--cn-font-title, var(--cn-font));
     margin: 0;
 }
 
@@ -801,7 +800,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 
 .cn-card-hint {
     color: var(--cn-text-2);
-    font-size: 12.5px;
+    font-size: var(--cn-size-s, 12.5px);
 }
 
 .cn-card-content {
@@ -820,8 +819,7 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
        any field shorter than its row-mates (e.g. .cn-picker-with-add, whose
        inner flex uses align-items:flex-end to line up its "+" button with
        the input) down inside that extra space. Top-align every grid item so
-       all fields in a row start flush with each other (owner bug: customer
-       picker hanging low on Sales/PurchaseOrder detail). */
+       all fields in a row start flush with each other . */
     align-items: start;
 }
 
@@ -849,19 +847,19 @@ button.cn-gantt-seg--warn:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(-
 }
 
 .cn-label {
-    font: 600 13px/1.3 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size, 13px)/1.3 var(--cn-font);
     color: var(--cn-text);
 }
 
 .cn-input {
-    height: 32px;
+    height: var(--cn-h-field, 32px);
     width: 100%;
     border: 1px solid var(--cn-stroke);
     border-radius: var(--cn-radius-s);
-    background: var(--cn-card);
+    background: var(--cn-field-ground, var(--cn-card));
     color: var(--cn-text);
     padding: 0 8px;
-    font: 14px var(--cn-font);
+    font: var(--cn-size-field, 14px) var(--cn-font);
     box-sizing: border-box;
 }
 
@@ -874,13 +872,13 @@ textarea.cn-input {
 .cn-input:focus {
     outline: none;
     border-color: var(--cn-accent);
-    box-shadow: 0 0 0 1px var(--cn-accent) inset;
+    box-shadow: var(--cn-ring, 0 0 0 1px var(--cn-accent) inset);
 }
 
 .cn-input[readonly],
 .cn-input:disabled {
     color: var(--cn-text-2);
-    background: var(--cn-ground);
+    background: var(--cn-field-locked, var(--cn-ground));
 }
 
 .cn-input--right { text-align: right; font-variant-numeric: tabular-nums; }
@@ -888,12 +886,12 @@ textarea.cn-input {
 .cn-input--invalid,
 .cn-input--invalid:focus {
     border-color: var(--cn-danger);
-    box-shadow: 0 0 0 1px var(--cn-danger) inset;
+    box-shadow: var(--cn-ring-danger, 0 0 0 1px var(--cn-danger) inset);
 }
 
 .cn-field-error {
     color: var(--cn-danger);
-    font: 12px var(--cn-font);
+    font: var(--cn-size-s, 12px) var(--cn-font);
     margin-top: 2px;
 }
 
@@ -901,16 +899,16 @@ textarea.cn-input {
 .cn-input--subtle {
     border-color: transparent;
     background: transparent;
-    height: 28px;
+    height: var(--cn-h-s, 28px);
     padding: 0 6px;
-    font-size: 13.5px;
+    font-size: var(--cn-size, 13.5px);
 }
 
 .cn-input--subtle:hover:not([readonly]):not(:disabled) { border-color: var(--cn-stroke); }
 
 .cn-input--subtle:focus {
     border-color: var(--cn-accent);
-    background: var(--cn-card);
+    background: var(--cn-field-ground, var(--cn-card));
 }
 
 .cn-input--subtle[readonly],
@@ -922,13 +920,13 @@ select.cn-input { cursor: pointer; }
 select.cn-input:disabled { cursor: default; }
 
 /* ---------- CnCheckbox ----------
-   Custom box per the mockup: 20px, 4px radius, generous room around the
+   The box: 20px, 4px radius, generous room around the
    check. The native input stays (invisible) for a11y and focus. */
 .cn-check-wrap {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    font: 14px var(--cn-font);
+    font: var(--cn-size, 14px) var(--cn-font);
     cursor: pointer;
     position: relative;
 }
@@ -951,8 +949,10 @@ select.cn-input:disabled { cursor: default; }
     width: 20px;
     height: 20px;
     border: 1px solid var(--cn-stroke);
-    border-radius: 4px;
-    background: var(--cn-card);
+    /* A box stays a box, also in a look with round corners. */
+    border-radius: min(var(--cn-corner-s, 4px), 28%);
+    background: var(--cn-field-ground, var(--cn-card));
+    color: var(--cn-accent-ink, #fff);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -984,11 +984,31 @@ select.cn-input:disabled { cursor: default; }
 
 .cn-check:disabled + .cn-check-box { opacity: .55; }
 
+/* ---------- CnMark ----------
+   How far something is, from 0 to 1 (--cn-done): it fills up from left to right.
+   Of the picture in --cn-mark only the outline counts. */
+@property --cn-done { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.cn-mark {
+    display: inline-block;
+    flex: none;
+    width: var(--cn-mark-w, 10px);
+    height: var(--cn-mark-h, 10px);
+    background: linear-gradient(90deg, var(--cn-accent) calc(var(--cn-done) * 100%), var(--cn-wait, var(--cn-stroke)) 0);
+    -webkit-mask: var(--cn-mark, radial-gradient(closest-side, #000 95%, transparent)) center / 100% 100% no-repeat;
+    mask: var(--cn-mark, radial-gradient(closest-side, #000 95%, transparent)) center / 100% 100% no-repeat;
+    transition: --cn-done .6s var(--cn-ease, ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cn-mark { transition: none; }
+}
+
 /* ---------- CnBadge ---------- */
 .cn-badge {
-    font: 600 12px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
     padding: 3px 8px;
-    border-radius: 10px;
+    border-radius: var(--cn-corner-round, 10px);
     background: var(--cn-ground);
     color: var(--cn-text-2);
     border: 1px solid var(--cn-stroke-soft);
@@ -997,9 +1017,11 @@ select.cn-input:disabled { cursor: default; }
     white-space: nowrap;
 }
 
+.cn-badge > .cn-mark { margin-right: 6px; }
+
 .cn-badge--accent {
     background: var(--cn-accent-tint);
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
     border-color: var(--cn-accent);
 }
 
@@ -1009,16 +1031,16 @@ select.cn-input:disabled { cursor: default; }
     align-items: center;
     gap: 10px;
     border: 1px solid var(--cn-danger);
-    background: rgba(209, 52, 56, .08);
+    background: var(--cn-danger-tint, rgba(209, 52, 56, .08));
     color: var(--cn-text);
     border-radius: var(--cn-radius-s);
     padding: 6px 6px 6px 12px;
-    font: 13.5px var(--cn-font);
+    font: var(--cn-size, 13.5px) var(--cn-font);
 }
 
 .cn-messagebar--warning {
-    border-color: #b8860b;
-    background: rgba(184, 134, 11, .08);
+    border-color: var(--cn-warn-edge, #b8860b);
+    background: var(--cn-warn-tint, rgba(184, 134, 11, .08));
 }
 
 .cn-messagebar--info {
@@ -1042,14 +1064,14 @@ select.cn-input:disabled { cursor: default; }
 .cn-overlay-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0, 0, 0, .4);
+    background: var(--cn-veil, rgba(0, 0, 0, .4));
 }
 
 .cn-dialog {
     position: relative;
-    background: var(--cn-card);
+    background: var(--cn-float, var(--cn-card));
     border-radius: var(--cn-radius);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, .28);
+    box-shadow: var(--cn-lift, 0 8px 32px rgba(0, 0, 0, .28));
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -1064,7 +1086,7 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-dialog-title {
-    font: 600 16px/1.3 var(--cn-font);
+    font: var(--cn-weight-title, 600) var(--cn-size-l, 16px)/1.3 var(--cn-font-title, var(--cn-font));
     margin: 0;
 }
 
@@ -1094,13 +1116,13 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-chip {
-    height: 26px;
+    height: var(--cn-h-s, 26px);
     padding: 0 12px;
     border: 1px solid var(--cn-stroke);
-    border-radius: 13px;
+    border-radius: var(--cn-corner-round, 13px);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 12.5px var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 12.5px) var(--cn-font);
     cursor: pointer;
 }
 
@@ -1110,9 +1132,9 @@ select.cn-input:disabled { cursor: default; }
 }
 
 .cn-chip--on {
-    background: var(--cn-accent-tint);
-    border-color: var(--cn-accent);
-    color: var(--cn-accent);
+    background: var(--cn-chosen, var(--cn-accent-tint));
+    border-color: var(--cn-chosen-edge, var(--cn-accent));
+    color: var(--cn-chosen-ink, var(--cn-accent));
 }
 
 /* ---------- Party address editor (edit/add card, in-grid) ---------- */
@@ -1127,18 +1149,18 @@ select.cn-input:disabled { cursor: default; }
     background: var(--cn-card);
 }
 
-/* S-263: done rows stay visible but recede; the footer carries totals. */
+/* Done rows stay visible but recede; the footer carries totals. */
 .cn-grid-table tr.cn-grid-row--done td { color: var(--cn-text-2); }
-.cn-grid-summary { color: var(--cn-text-2); font-size: 12px; margin-right: 12px; }
+.cn-grid-summary { color: var(--cn-text-2); font-size: var(--cn-size-s, 12px); margin-right: 12px; }
 
-/* S-261: two short fields sharing one full-width line (firstname/lastname). */
+/* Two short fields sharing one full-width line (firstname/lastname). */
 .cn-form-row2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
 }
 
-/* S-261: the VAT field carries its lookup button; the outcome is an inline
+/* The VAT field carries its lookup button; the outcome is an inline
    status line, never only a toast. */
 .cn-vat-row {
     display: grid;
@@ -1151,14 +1173,14 @@ select.cn-input:disabled { cursor: default; }
     display: flex;
     align-items: center;
     gap: 6px;
-    font: 600 12px/1.4 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px)/1.4 var(--cn-font);
 }
 
-.cn-vat-status--ok { color: var(--cn-accent-hover); }
+.cn-vat-status--ok { color: var(--cn-accent-text, var(--cn-accent-hover)); }
 .cn-vat-status--warn { color: var(--cn-warn); }
 .cn-vat-status--error { color: var(--cn-danger); }
 
-/* S-261: the editor lists addresses as full-width rows (mock anatomy); the
+/* The editor lists addresses as full-width rows; the
    tile grid stays for read-only detail pages. */
 .cn-addrlist {
     display: flex;
@@ -1188,7 +1210,7 @@ select.cn-input:disabled { cursor: default; }
 
 .cn-addrrow-main b {
     overflow: hidden;
-    font: 600 13px/1.35 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1.35 var(--cn-font);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -1196,7 +1218,7 @@ select.cn-input:disabled { cursor: default; }
 .cn-addrrow-main small {
     overflow: hidden;
     color: var(--cn-text-2);
-    font-size: 11.5px;
+    font-size: var(--cn-size-s, 11.5px);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -1206,23 +1228,23 @@ select.cn-input:disabled { cursor: default; }
     align-items: center;
     justify-content: center;
     gap: 7px;
-    min-height: 36px;
+    min-height: var(--cn-h-row, 36px);
     width: 100%;
     border: 1px dashed var(--cn-stroke);
     border-radius: var(--cn-radius-s);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 12.5px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px)/1 var(--cn-font);
     cursor: pointer;
 }
 
 .cn-addrrow-add:hover {
     border-color: var(--cn-accent);
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
     background: var(--cn-accent-tint);
 }
 
-/* S-261: address draft lines at natural widths (street wide + nr/bus narrow;
+/* Address draft lines at natural widths (street wide + nr/bus narrow;
    postal narrow + city wide; country picker + role chips). */
 .cn-addr-line1 {
     display: grid;
@@ -1261,14 +1283,14 @@ select.cn-input:disabled { cursor: default; }
 
 .cn-country-flag {
     flex: none;
-    font-size: 15px;
+    font-size: var(--cn-size-l, 15px);
     font-family: "Cn Country Flags", var(--cn-font);
 }
 
 /* ---------- Party contact information editor ---------- */
 .cn-contactinfo-list { display: flex; flex-direction: column; gap: 8px; }
 
-/* S-261: icon-prefixed rows added per type — no type dropdown. */
+/* Icon-prefixed rows added per type — no type dropdown. */
 .cn-contactinfo-row {
     display: grid;
     grid-template-columns: 30px minmax(0, 1fr) auto auto;
@@ -1280,12 +1302,12 @@ select.cn-input:disabled { cursor: default; }
     display: grid;
     place-items: center;
     width: 30px;
-    height: 32px;
+    height: var(--cn-h, 32px);
     border: 1px solid var(--cn-stroke-soft);
     border-radius: var(--cn-radius-s);
     background: var(--cn-ground);
     color: var(--cn-text-2);
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
 .cn-contactinfo-add {
@@ -1303,7 +1325,7 @@ select.cn-input:disabled { cursor: default; }
     border-radius: var(--cn-radius-s);
     padding: 8px 12px;
     font-variant-numeric: tabular-nums;
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
 .cn-totals-label {
@@ -1311,7 +1333,7 @@ select.cn-input:disabled { cursor: default; }
     margin-right: 6px;
 }
 
-.cn-totals-total { font-weight: 600; }
+.cn-totals-total { font-weight: var(--cn-weight-strong, 600); }
 
 /* ---------- CnDataGrid ---------- */
 .cn-grid {
@@ -1342,12 +1364,12 @@ select.cn-input:disabled { cursor: default; }
 
 .cn-grid-scroll { overflow-x: auto; }
 
-/* S-263: the mock's table idiom — 13px cells on tight rows, uppercase
+/* 13px cells on tight rows, uppercase
    11px letterspaced headers on a single hairline. */
 .cn-grid-table {
     border-collapse: collapse;
     width: 100%;
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
 .cn-grid-table th,
@@ -1361,19 +1383,19 @@ select.cn-input:disabled { cursor: default; }
     border-bottom: 1px solid var(--cn-stroke);
     padding: 7px 12px;
     color: var(--cn-text-2);
-    font: 600 11px/1.3 var(--cn-font);
-    letter-spacing: .5px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 11px)/1.3 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .5px);
+    text-transform: var(--cn-caps, uppercase);
     white-space: nowrap;
 }
 
 .cn-grid-table tbody tr:hover { background: var(--cn-row-hover); }
 
-/* S-263: action controls inside rows stay within the row rhythm — the row,
+/* Action controls inside rows stay within the row rhythm — the row,
    not the button, decides the height. */
-.cn-grid-table td .cn-icon-btn { width: 26px; height: 26px; border-radius: 5px; }
+.cn-grid-table td .cn-icon-btn { width: var(--cn-h-s, 26px); height: var(--cn-h-s, 26px); border-radius: var(--cn-corner-s, 5px); }
 .cn-grid-table td .cn-icon-btn svg { width: 15px; height: 15px; }
-.cn-grid-table td .cn-btn { height: 26px; min-height: 26px; padding: 0 9px; font-size: 12px; }
+.cn-grid-table td .cn-btn { height: var(--cn-h-s, 26px); min-height: var(--cn-h-s, 26px); padding: 0 9px; font-size: var(--cn-size-s, 12px); }
 .cn-grid-table td:has(.cn-icon-btn),
 .cn-grid-table td:has(.cn-btn) { padding-block: 3px; }
 
@@ -1383,31 +1405,20 @@ select.cn-input:disabled { cursor: default; }
 .cn-grid-cell--center { text-align: center !important; }
 
 /* ---------- Lines table: drag reorder, row actions, drop indicator, full-width totals ---------- */
-/* Additive to .cn-grid-table (M-018/F2): draggable rows with a reorder handle and hover-only
-   row actions, plus full-width tfoot totals rows — mirrors the docflow-editors mock's
-   .drag-handle / .row-actions / .totals-row. Do NOT fold into .cn-totals-strip above (dialogs'
-   compact totals line) — that stays as-is. */
+/* Additive to .cn-grid-table: draggable rows with a reorder handle and hover-only
+   row actions. */
 .cn-drag-handle {
     cursor: grab;
     color: var(--cn-text-2);
     user-select: none;
-    font-size: 15px;
+    font-size: var(--cn-size-l, 15px);
     letter-spacing: -1px;
     padding: 0 2px;
     opacity: 0;
 }
 
-.cn-line-row { transition: background .12s; }
+.cn-line-row { transition: background var(--cn-speed, .12s); }
 .cn-line-row:hover .cn-drag-handle { opacity: .9; }
-
-.cn-row-actions {
-    display: flex;
-    gap: 2px;
-    justify-content: flex-end;
-    opacity: 0;
-}
-
-.cn-line-row:hover .cn-row-actions { opacity: 1; }
 
 .cn-line-dragging { opacity: .45; }
 
@@ -1416,14 +1427,14 @@ select.cn-input:disabled { cursor: default; }
 /* Sortable (cn-sortable.js): the lifted item comes out of the flow and
    follows the pointer, a dashed placeholder keeps its place, the rest
    glide to make room. Rows and list items alike. */
-.cn-sort-item { transition: transform .18s ease; }
+.cn-sort-item { transition: transform var(--cn-speed, .18s) var(--cn-ease, ease); }
 .cn-sort-active .cn-sort-item { user-select: none; }
 .cn-sort-active .cn-drag-handle { cursor: grabbing; }
 .cn-sort-lifting {
     transition: none;
     border-radius: var(--cn-radius-s);
     outline: 1px solid var(--cn-accent);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, .14), 0 12px 28px rgba(0, 0, 0, .18);
+    box-shadow: var(--cn-lift, 0 2px 4px rgba(0, 0, 0, .14), 0 12px 28px rgba(0, 0, 0, .18));
     opacity: .97;
 }
 .cn-sort-lifting,
@@ -1452,52 +1463,18 @@ tr.cn-sort-placeholder > td {
 }
 
 .cn-line-sub {
-    font-size: 11.5px;
+    font-size: var(--cn-size-s, 11.5px);
     color: var(--cn-text-2);
     margin-top: 1px;
 }
-
-.cn-line-origin {
-    font-size: 12px;
-    color: var(--cn-text-2);
-    background: var(--cn-ground);
-    border-radius: var(--cn-radius-s);
-    padding: 6px 10px;
-    margin: 0 0 12px;
-}
-
-.cn-totals-row td {
-    background: var(--cn-accent-tint);
-    font-weight: 600;
-    border-bottom: none;
-    padding-top: 10px;
-    font-variant-numeric: tabular-nums;
-}
-
-.cn-totals-row td:first-child { border-radius: 6px 0 0 6px; }
-.cn-totals-row td:last-child { border-radius: 0 6px 6px 0; }
-
-.cn-totals-row-label {
-    color: var(--cn-text-2);
-    font-weight: 600;
-    text-align: right;
-}
-
-.cn-totals-row--grand td {
-    font-size: 15px;
-    font-weight: 700;
-    border-top: 2px solid var(--cn-accent);
-}
-
-.cn-totals-row--grand .cn-totals-row-label { color: var(--cn-text); }
 
 .cn-grid-sort {
     border: none;
     background: transparent;
     padding: 0;
     font: inherit;
-    font-weight: 600;
-    letter-spacing: inherit;
+    font-weight: var(--cn-weight-head, 600);
+    letter-spacing: var(--cn-caps-gap, inherit);
     text-transform: inherit;
     color: inherit;
     cursor: pointer;
@@ -1506,11 +1483,11 @@ tr.cn-sort-placeholder > td {
     gap: 4px;
 }
 
-.cn-grid-sort:hover { color: var(--cn-accent); }
+.cn-grid-sort:hover { color: var(--cn-accent-text, var(--cn-accent)); }
 
-.cn-grid-sort--active { color: var(--cn-accent); }
+.cn-grid-sort--active { color: var(--cn-accent-text, var(--cn-accent)); }
 
-.cn-grid-sort-ind { font-size: 0.65rem; }
+.cn-grid-sort-ind { font-size: var(--cn-size-xs, 0.65rem); }
 
 .cn-grid-empty {
     color: var(--cn-text-2);
@@ -1542,7 +1519,7 @@ tr.cn-sort-placeholder > td {
 .cn-picker-inputwrap:focus-within {
     outline: none;
     border-color: var(--cn-accent);
-    box-shadow: 0 0 0 1px var(--cn-accent) inset;
+    box-shadow: var(--cn-ring, 0 0 0 1px var(--cn-accent) inset);
 }
 
 .cn-picker-input {
@@ -1554,7 +1531,7 @@ tr.cn-sort-placeholder > td {
     background: transparent;
     color: inherit;
     padding: 0 8px;
-    font: 14px var(--cn-font);
+    font: var(--cn-size-field, 14px) var(--cn-font);
     text-overflow: ellipsis;
 }
 
@@ -1563,11 +1540,11 @@ tr.cn-sort-placeholder > td {
 .cn-picker-input:disabled,
 .cn-picker-input[readonly] { cursor: default; }
 
-/* Disabled/readonly pickers must LOOK inert (owner feedback): dimmed field on
+/* Disabled/readonly pickers must look inert: dimmed field on
    the ground tint, muted text, and no text cursor. */
 .cn-picker-inputwrap--disabled,
 .cn-picker-inputwrap--readonly {
-    background: var(--cn-ground);
+    background: var(--cn-field-locked, var(--cn-ground));
     cursor: default;
 }
 
@@ -1611,7 +1588,7 @@ tr.cn-sort-placeholder > td {
     position: absolute;
     top: 100%;
     left: 0;
-    /* S-256: size to content — at least the field, never off-screen. The
+    /* Size to content — at least the field, never off-screen. The
        fixed-position JS placement applies the same rule with viewport math. */
     right: auto;
     min-width: 100%;
@@ -1619,10 +1596,10 @@ tr.cn-sort-placeholder > td {
     max-width: min(460px, 92vw);
     margin-top: 4px;
     z-index: 901;
-    background: var(--cn-card);
+    background: var(--cn-float, var(--cn-card));
     border: 1px solid var(--cn-stroke);
     border-radius: var(--cn-radius-s);
-    box-shadow: var(--cn-shadow);
+    box-shadow: var(--cn-lift, var(--cn-shadow));
     padding: 6px;
     display: flex;
     flex-direction: column;
@@ -1644,7 +1621,7 @@ tr.cn-sort-placeholder > td {
     padding: 6px 10px;
     border-radius: var(--cn-radius-s);
     cursor: pointer;
-    font: 13.5px/1.4 var(--cn-font);
+    font: var(--cn-size, 13.5px)/1.4 var(--cn-font);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1656,18 +1633,18 @@ tr.cn-sort-placeholder > td {
 
 .cn-picker-option--selected {
     background: var(--cn-accent-tint);
-    color: var(--cn-accent);
-    font-weight: 600;
+    color: var(--cn-accent-text, var(--cn-accent));
+    font-weight: var(--cn-weight-strong, 600);
 }
 
 .cn-picker-empty {
     padding: 10px 8px;
     color: var(--cn-text-2);
     text-align: center;
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
-/* S-256: rich rows (title + context + meta), Recent/All groups and the
+/* Rich rows (title + context + meta), Recent/All groups and the
    dropdown footer with advanced search and quick-create. */
 .cn-picker-option {
     display: flex;
@@ -1684,16 +1661,16 @@ tr.cn-sort-placeholder > td {
 }
 
 .cn-picker-option-title {
-    font: 600 13px/1.25 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1.25 var(--cn-font);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.cn-picker-option--selected .cn-picker-option-title { color: var(--cn-accent); }
+.cn-picker-option--selected .cn-picker-option-title { color: var(--cn-accent-text, var(--cn-accent)); }
 
 .cn-picker-option-context {
-    font: 400 11.5px/1.3 var(--cn-font);
+    font: 400 var(--cn-size-s, 11.5px)/1.3 var(--cn-font);
     color: var(--cn-text-2);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1710,15 +1687,15 @@ tr.cn-sort-placeholder > td {
     height: 24px;
     border-radius: 50%;
     background: var(--cn-accent-tint);
-    color: var(--cn-accent-hover);
-    font: 700 10px/1 var(--cn-font);
-    letter-spacing: .3px;
+    color: var(--cn-accent-text, var(--cn-accent-hover));
+    font: var(--cn-weight-strong, 700) var(--cn-size-xs, 10px)/1 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .3px);
 }
 
 .cn-picker-group {
-    font: 700 10px/1 var(--cn-font);
-    letter-spacing: .7px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 700) var(--cn-size-xs, 10px)/1 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .7px);
+    text-transform: var(--cn-caps, uppercase);
     color: var(--cn-text-2);
     padding: 7px 10px 3px;
 }
@@ -1735,12 +1712,12 @@ tr.cn-sort-placeholder > td {
 
 .cn-picker-foot-btn {
     flex: 1;
-    height: 28px;
+    height: var(--cn-h-s, 28px);
     border: none;
-    border-radius: 6px;
+    border-radius: var(--cn-corner-s, 6px);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 12px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -1751,7 +1728,7 @@ tr.cn-sort-placeholder > td {
 
 .cn-picker-foot-btn:hover {
     background: var(--cn-accent-tint);
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
 }
 
 .cn-picker-foot-btn .cn-icon {
@@ -1771,8 +1748,8 @@ tr.cn-sort-placeholder > td {
    32px. A picker-side create/check action is part of the field row, so give it
    the field control height instead of bottom-aligning two unequal controls. */
 .cn-picker-with-add > .cn-btn--icononly {
-    width: 32px;
-    height: 32px;
+    width: var(--cn-h-field, 32px);
+    height: var(--cn-h-field, 32px);
 }
 
 .cn-picker-griddialog { padding-top: 4px; }
@@ -1796,7 +1773,7 @@ tr.cn-sort-placeholder > td {
     border: none;
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 14px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size, 14px)/1 var(--cn-font);
     padding: 10px 4px;
     margin-bottom: -1px;
     border-bottom: 2px solid transparent;
@@ -1809,24 +1786,24 @@ tr.cn-sort-placeholder > td {
 .cn-tab:hover { color: var(--cn-text); }
 
 .cn-tab--active {
-    color: var(--cn-accent);
-    border-bottom-color: var(--cn-accent);
+    color: var(--cn-tab, var(--cn-accent));
+    border-bottom-color: var(--cn-tab, var(--cn-accent));
 }
 
 .cn-tab-count {
-    font: 600 11.5px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 11.5px)/1 var(--cn-font);
     color: var(--cn-text-2);
     background: var(--cn-ground);
-    border-radius: 9px;
+    border-radius: var(--cn-corner-round, 9px);
     padding: 2px 7px;
 }
 
 .cn-tab--active .cn-tab-count {
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
     background: var(--cn-accent-tint);
 }
 
-/* Mock P3: right-aligned content (the period chip) on the tab row. */
+/* Right-aligned content (the period chip) on the tab row. */
 .cn-tabs-right {
     display: flex;
     align-items: center;
@@ -1841,7 +1818,7 @@ tr.cn-sort-placeholder > td {
     gap: 12px;
 }
 
-/* ---------- CustomerDialog ---------- */
+/* ---------- A row of fields at the top of a dialog ---------- */
 .cn-dialog-toprow {
     display: flex;
     align-items: center;
@@ -1851,57 +1828,7 @@ tr.cn-sort-placeholder > td {
 
 .cn-dialog-toprow .cn-seg { width: 220px; }
 
-.cn-vies-hero {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 22px 8px 10px;
-}
-
-.cn-vies-row { display: flex; gap: 8px; align-items: flex-start; }
-.cn-vies-row .cn-field { flex: 1; }
-
-.cn-vies-input .cn-input {
-    height: 38px;
-    font-size: 16px;
-    letter-spacing: .5px;
-}
-
-.cn-vies-row .cn-btn { height: 38px; margin-top: 20px; }
-
-.cn-vies-ok {
-    display: inline-block;
-    margin-top: 3px;
-    color: var(--cn-accent);
-    font-size: 11.5px;
-    font-weight: 600;
-}
-
-.cn-invoicable {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 8px 12px;
-    background: var(--cn-ground);
-    border-radius: var(--cn-radius-s);
-    font-size: 12.5px;
-}
-
-.cn-invoicable-label { font-weight: 600; color: var(--cn-text-2); }
-
-.cn-invoicable-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--cn-text-2);
-}
-
-.cn-invoicable-item--ok { color: var(--cn-accent); }
-
-.cn-invoicable-item .cn-icon { width: 14px; height: 14px; }
-
-/* ============ Flow rail (S-093/M-018, REQ-004 #7) ============ */
+/* ============ Flow rail ============ */
 .cn-flowrail {
     display: flex;
     align-items: stretch;
@@ -1914,7 +1841,7 @@ tr.cn-sort-placeholder > td {
     align-items: center;
     gap: 10px;
     padding: 9px 14px;
-    border-radius: 9px;
+    border-radius: var(--cn-corner, 9px);
     border: 1px solid var(--cn-stroke-soft);
     background: var(--cn-card);
     color: inherit;
@@ -1922,11 +1849,11 @@ tr.cn-sort-placeholder > td {
     text-align: left;
     min-width: 168px;
     cursor: pointer;
-    transition: box-shadow .12s, border-color .12s;
+    transition: box-shadow var(--cn-speed, .12s), border-color var(--cn-speed, .12s);
 }
 
 .cn-flowrail-step:disabled { cursor: default; }
-.cn-flowrail-step:not(:disabled):hover { box-shadow: var(--cn-shadow); }
+.cn-flowrail-step:not(:disabled):hover { box-shadow: var(--cn-line, var(--cn-shadow)); }
 
 .cn-flowrail-step--current {
     border-color: var(--cn-accent);
@@ -1943,8 +1870,8 @@ tr.cn-sort-placeholder > td {
     display: grid;
     place-items: center;
     flex: none;
-    font-size: 12px;
-    font-weight: 800;
+    font-size: var(--cn-size-s, 12px);
+    font-weight: var(--cn-weight-strong, 800);
     border: 2px solid var(--cn-stroke);
     color: var(--cn-text-2);
     background: var(--cn-card);
@@ -1955,22 +1882,22 @@ tr.cn-sort-placeholder > td {
 .cn-flowrail-step--done .cn-flowrail-dot {
     background: var(--cn-accent);
     border-color: var(--cn-accent);
-    color: #fff;
+    color: var(--cn-accent-ink, #fff);
 }
 
 .cn-flowrail-step--current .cn-flowrail-dot {
     border-color: var(--cn-accent);
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
 }
 
 .cn-flowrail-step--pending .cn-flowrail-dot { opacity: .5; }
 
-.cn-flowrail-text b { display: block; font-size: 13px; }
-.cn-flowrail-text small { display: block; font-size: 11px; color: var(--cn-text-2); margin-top: 1px; }
+.cn-flowrail-text b { display: block; font-size: var(--cn-size, 13px); }
+.cn-flowrail-text small { display: block; font-size: var(--cn-size-s, 11px); color: var(--cn-text-2); margin-top: 1px; }
 
 .cn-flowrail-arrow {
     color: var(--cn-stroke);
-    font-size: 16px;
+    font-size: var(--cn-size-l, 16px);
     display: flex;
     align-items: center;
     padding: 0 1px;
@@ -1983,456 +1910,28 @@ tr.cn-sort-placeholder > td {
     .cn-flowrail-arrow { display: none; }
 }
 
-/* Large variant (UI-1 Dossier page): same steps, more presence at the top of the chain view. */
+/* Large variant: same steps, more presence at the top of the chain view. */
 .cn-flowrail--lg { gap: 10px; }
-.cn-flowrail--lg .cn-flowrail-step { padding: 14px 18px; min-width: 200px; gap: 12px; border-radius: 12px; }
-.cn-flowrail--lg .cn-flowrail-dot { width: 32px; height: 32px; font-size: 14px; }
-.cn-flowrail--lg .cn-flowrail-text b { font-size: 14.5px; }
-.cn-flowrail--lg .cn-flowrail-text small { font-size: 12px; }
-.cn-flowrail--lg .cn-flowrail-arrow { font-size: 20px; }
+.cn-flowrail--lg .cn-flowrail-step { padding: 14px 18px; min-width: 200px; gap: 12px; border-radius: var(--cn-corner, 12px); }
+.cn-flowrail--lg .cn-flowrail-dot { width: 32px; height: 32px; font-size: var(--cn-size, 14px); }
+.cn-flowrail--lg .cn-flowrail-text b { font-size: var(--cn-size-l, 14.5px); }
+.cn-flowrail--lg .cn-flowrail-text small { font-size: var(--cn-size-s, 12px); }
+.cn-flowrail--lg .cn-flowrail-arrow { font-size: var(--cn-size-xl, 20px); }
 
 /* Small dialogs opt out of the wide dialog form grid: one full-width column. */
 .cn-dialog-body .cn-form-grid--stack {
     grid-template-columns: 1fr !important;
 }
 
-/* ---------- Billit-style ultrawide split (M-018) ----------
-   Editor column + sticky document pane from ~1500px. Global (not scoped):
-   the wrapper sits directly under <EditForm>, where Blazor's ::deep scoping
-   never matches (no scope-attributed ancestor) — the original scoped rules
-   silently applied nothing, stacking the pane below the editor. */
-.cn-wide-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
-}
-
-@media (min-width: 1500px) {
-    .cn-wide-split {
-        grid-template-columns: minmax(560px, 1fr) minmax(420px, 42%);
-    }
-}
-
-.cn-wide-editor-col {
-    min-width: 0;
-}
-
-/* ---------- Quantity picker dialogs (M-018 register delivery/receipt/invoice) ----------
-   Owner-approved shape: context line, select-all bar, one row card per order line with
-   checkbox + description/progress + a stepper clamped to the remainder, meta fields
-   below, summary in the footer. Shared by the four chain dialogs. */
-.cn-qty-context {
-    font: 600 12.5px var(--cn-font);
-    color: var(--cn-text-2);
-}
-
-.cn-qty-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.cn-qty-selectall {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 10px;
-    font: 600 12px var(--cn-font);
-    color: var(--cn-text-2);
-}
-
-.cn-qty-selectall .cn-qty-count { margin-left: auto; font-weight: 500; }
-
-.cn-qty-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border: 1px solid var(--cn-stroke-soft);
-    border-left: 3px solid transparent;
-    border-radius: var(--cn-radius-s);
-    transition: background .12s, border-color .12s;
-}
-
-.cn-qty-row--on {
-    background: var(--cn-accent-tint);
-    border-left-color: var(--cn-accent);
-}
-
-.cn-qty-row--done {
-    opacity: .55;
-}
-
-.cn-qty-info {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-    flex: 1;
-}
-
-.cn-qty-desc {
-    font-size: 13.5px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cn-qty-sub {
-    font-size: 11.5px;
-    color: var(--cn-text-2);
-}
-
-.cn-qty-ctrl {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex: none;
-}
-
-.cn-qty-step {
-    width: 26px;
-    height: 26px;
-    border: 1px solid var(--cn-stroke);
-    border-radius: var(--cn-radius-s);
-    background: var(--cn-card);
-    color: var(--cn-text-2);
-    font: 600 15px/1 var(--cn-font);
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-}
-
-.cn-qty-step:hover:not(:disabled) {
-    background: var(--cn-accent-tint);
-    color: var(--cn-accent);
-    border-color: var(--cn-accent);
-}
-
-.cn-qty-step:disabled {
-    opacity: .4;
-    cursor: default;
-}
-
-.cn-qty-ctrl .cn-field { width: 64px; }
-.cn-qty-ctrl input { text-align: right; }
-
-.cn-qty-of {
-    font: 500 12px var(--cn-font);
-    color: var(--cn-text-2);
-    min-width: 34px;
-    font-variant-numeric: tabular-nums;
-}
-
-.cn-qty-line-extra {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    margin-top: 6px;
-}
-
-.cn-qty-meta {
-    border-top: 1px solid var(--cn-stroke-soft);
-    padding-top: 12px;
-}
-
-.cn-qty-summary {
-    margin-right: auto;
-    font: 600 12.5px var(--cn-font);
-    color: var(--cn-text-2);
-}
-
-/* ADR-024 serialized receiving: dense, scanner-friendly warehouse workbench. */
-.cn-receive-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 2px 2px 8px;
-}
-
-.cn-receive-head > div { display: flex; flex-direction: column; gap: 2px; }
-
-.cn-receive-kicker {
-    color: var(--cn-text-2);
-    font: 700 10px var(--cn-font);
-    letter-spacing: .09em;
-    text-transform: uppercase;
-}
-
-.cn-receive-total {
-    color: var(--cn-accent);
-    font: 700 22px/1 var(--cn-font);
-    font-variant-numeric: tabular-nums;
-}
-
-.cn-receive-total small {
-    color: var(--cn-text-2);
-    font-size: 10px;
-    letter-spacing: .07em;
-    text-transform: uppercase;
-}
-
-.cn-receive-row { align-items: flex-start; }
-.cn-receive-row > .cn-checkbox { margin-top: 3px; }
-
-.cn-serial-workbench {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-top: 8px;
-    padding: 9px;
-    border: 1px solid color-mix(in srgb, var(--cn-accent) 25%, var(--cn-stroke-soft));
-    border-radius: var(--cn-radius-s);
-    background: color-mix(in srgb, var(--cn-card) 84%, var(--cn-ground));
-}
-
-.cn-serial-entry { display: flex; gap: 6px; }
-
-.cn-serial-input {
-    flex: 1;
-    min-width: 0;
-    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    letter-spacing: .025em;
-    text-transform: uppercase;
-}
-
-.cn-serial-add,
-.cn-serial-bulk-add {
-    border: 1px solid var(--cn-accent);
-    border-radius: var(--cn-radius-s);
-    background: var(--cn-accent);
-    color: white;
-    font: 700 11px var(--cn-font);
-    padding: 0 13px;
-    cursor: pointer;
-}
-
-.cn-serial-add:disabled { opacity: .45; cursor: default; }
-
-.cn-serial-bulk summary {
-    width: max-content;
-    color: var(--cn-accent);
-    font: 600 11px var(--cn-font);
-    cursor: pointer;
-}
-
-.cn-serial-bulk textarea {
-    display: block;
-    width: 100%;
-    min-height: 68px;
-    margin: 7px 0 6px;
-    resize: vertical;
-    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
-
-.cn-serial-bulk-add { min-height: 28px; }
-
-.cn-serial-error {
-    color: var(--cn-danger, #b42318);
-    font: 600 11px var(--cn-font);
-}
-
-.cn-serial-list { display: flex; flex-wrap: wrap; gap: 5px; }
-
-.cn-serial-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    max-width: 100%;
-    padding: 3px 4px 3px 6px;
-    border: 1px solid var(--cn-stroke);
-    border-radius: 4px;
-    background: var(--cn-card);
-    font: 600 11px ui-monospace, "SFMono-Regular", Consolas, monospace;
-}
-
-.cn-serial-chip b { color: var(--cn-text-2); font-size: 9px; }
-.cn-serial-chip span { overflow: hidden; text-overflow: ellipsis; }
-
-.cn-serial-chip button {
-    width: 20px;
-    height: 20px;
-    border: 0;
-    border-radius: 3px;
-    background: transparent;
-    color: var(--cn-text-2);
-    cursor: pointer;
-}
-
-.cn-serial-chip button:hover { background: var(--cn-ground); color: var(--cn-danger, #b42318); }
-.cn-serial-progress { padding-top: 3px; font-weight: 700; }
-
-.cn-stock-state {
-    display: inline-flex;
-    align-items: center;
-    width: max-content;
-    padding: 3px 7px;
-    border-radius: 999px;
-    background: var(--cn-ground);
-    color: var(--cn-text-2);
-    font: 700 10.5px var(--cn-font);
-    white-space: nowrap;
-}
-
-.cn-stock-state--available { background: #e7f7ec; color: #128f32; }
-.cn-stock-state--reserved { background: #fff3d6; color: #9b6100; }
-.cn-stock-state--delivered { background: #e9eef8; color: #405779; }
-.cn-stock-state--pendingreceipt { background: #f2f2f2; color: #6b6b6b; }
-
 .cn-num {
     font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Payment state badges (M-021/S-144, prefix pay-) ---------- */
-/* Variants layered on top of .cn-badge via the Class parameter of
-   PaymentStateBadge: unpaid reads as attention, partial as in-between,
-   paid as done. */
-.cn-badge.pay-state--unpaid {
-    background: rgba(209, 52, 56, 0.08);
-    color: var(--cn-danger);
-    border-color: var(--cn-danger);
-}
-
-.cn-badge.pay-state--partial {
-    background: rgba(184, 134, 11, 0.10);
-    color: var(--cn-warn);
-    border-color: var(--cn-warn);
-}
-
-.cn-badge.pay-state--paid {
-    background: var(--cn-accent-tint);
-    color: var(--cn-accent);
-    border-color: var(--cn-accent);
-}
-
-/* ---------- Reconciliation worklist (M-021, S-143) ---------- */
-.cn-rec {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 14px;
-    align-items: start;
-}
-
-@media (max-width: 1000px) {
-    .cn-rec { grid-template-columns: 1fr; }
-}
-
-.cn-rec-chips { margin-bottom: 4px; }
-
-.cn-rec-list { display: flex; flex-direction: column; gap: 8px; }
-
-.cn-rec-tx {
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: 7px;
-    padding: 9px 11px;
-    cursor: pointer;
-}
-
-.cn-rec-tx:hover { border-color: var(--cn-stroke); }
-
-.cn-rec-tx--sel {
-    border-color: var(--cn-accent);
-    background: var(--cn-accent-tint);
-}
-
-.cn-rec-tx--done { opacity: .6; }
-
-.cn-rec-tx-head { display: flex; align-items: center; gap: 8px; }
-
-.cn-rec-tx-name { font-weight: 700; }
-
-.cn-rec-amt {
-    margin-left: auto;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.cn-rec-sub {
-    font-size: 11.5px;
-    color: var(--cn-text-2);
-    margin-top: 2px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cn-rec-empty { color: var(--cn-text-2); font-size: 12.5px; }
-
-.cn-rec-panel { display: flex; flex-direction: column; gap: 10px; }
-
-.cn-rec-match {
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: 7px;
-    padding: 9px 11px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.cn-rec-match--click { cursor: pointer; }
-
-.cn-rec-match--click:hover { border-color: var(--cn-accent); }
-
-.cn-rec-match-main { flex: 1; min-width: 0; }
-
-.cn-rec-why { font-size: 11px; color: var(--cn-text-2); }
-
-.cn-rec-split {
-    background: var(--cn-ground);
-    border-radius: 7px;
-    padding: 10px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.cn-rec-split-row { display: flex; align-items: center; gap: 10px; }
-
-.cn-rec-split-party { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.cn-rec-split-amt { width: 130px; flex: none; }
-
-.cn-rec-split-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-
-.cn-rec-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.cn-rec-hint { font-size: 11.5px; color: var(--cn-text-2); }
-
-.cn-rec-table { border-collapse: collapse; width: 100%; }
-
-.cn-rec-table th {
-    text-align: left;
-    font-size: 10.5px;
-    text-transform: uppercase;
-    letter-spacing: .6px;
-    color: var(--cn-text-2);
-    padding: 6px 10px;
-    border-bottom: 1px solid var(--cn-stroke);
-}
-
-.cn-rec-table td {
-    padding: 7px 10px;
-    border-bottom: 1px solid var(--cn-stroke-soft);
-}
-
-.cn-rec-r { text-align: right; }
-
-.cn-rec-num { font-variant-numeric: tabular-nums; }
-
-/* ---------- Task board (kanban, M-022 S-153) ---------- */
+/* ---------- Task board ---------- */
 
 .cn-board { display: flex; flex-direction: column; gap: 12px; width: 100%; }
 
-.cn-board-viewtoggle { margin-bottom: 12px; }
-
 .cn-board-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-
-.cn-board-filters { display: flex; align-items: center; gap: 10px; flex: 1; flex-wrap: wrap; }
-
-.cn-board-casefilter { width: 280px; }
 
 .cn-board-cols {
     display: grid;
@@ -2452,14 +1951,12 @@ tr.cn-sort-placeholder > td {
     min-height: 240px;
 }
 
-.cn-board-col--over { border-color: var(--cn-accent); }
-
 .cn-board-col-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px 8px; }
 
 .cn-board-col-title {
-    font: 600 12px var(--cn-font);
-    text-transform: uppercase;
-    letter-spacing: .6px;
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 12px) var(--cn-font);
+    text-transform: var(--cn-caps, uppercase);
+    letter-spacing: var(--cn-caps-gap, .6px);
     color: var(--cn-text-2);
 }
 
@@ -2467,10 +1964,10 @@ tr.cn-sort-placeholder > td {
     min-width: 20px;
     height: 20px;
     padding: 0 6px;
-    border-radius: 10px;
+    border-radius: var(--cn-corner-round, 10px);
     background: var(--cn-card);
     border: 1px solid var(--cn-stroke-soft);
-    font: 600 11.5px var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 11.5px) var(--cn-font);
     color: var(--cn-text-2);
     display: inline-flex;
     align-items: center;
@@ -2480,14 +1977,13 @@ tr.cn-sort-placeholder > td {
 .cn-board-col-body { display: flex; flex-direction: column; gap: 8px; padding: 0 10px 10px; flex: 1; }
 
 /* Drop landing strip below the cards, so an append-at-end target always exists (also in empty columns). */
-.cn-board-col-tail { flex: 1; min-height: 44px; }
 
 .cn-board-card {
     background: var(--cn-card);
     border: 1px solid var(--cn-stroke-soft);
     border-left: 4px solid var(--cn-stroke);
-    border-radius: 7px;
-    box-shadow: var(--cn-shadow);
+    border-radius: var(--cn-corner-s, 7px);
+    box-shadow: var(--cn-line, var(--cn-shadow));
     padding: 9px 11px;
     display: flex;
     flex-direction: column;
@@ -2502,371 +1998,17 @@ tr.cn-sort-placeholder > td {
     background: var(--cn-accent-tint);
 }
 
-.cn-board-card--p-high { border-left-color: var(--cn-danger); }
+.cn-board-card-name { font: var(--cn-weight-strong, 600) var(--cn-size, 13.5px) var(--cn-font); color: var(--cn-text); cursor: pointer; overflow-wrap: anywhere; }
 
-.cn-board-card--p-medium { border-left-color: var(--cn-warn); }
-
-.cn-board-card--p-low { border-left-color: var(--cn-stroke); }
-
-.cn-board-card--dragging { opacity: .45; }
-
-.cn-board-card-name { font: 600 13.5px var(--cn-font); color: var(--cn-text); cursor: pointer; overflow-wrap: anywhere; }
-
-.cn-board-card-name:hover { color: var(--cn-accent); }
-
-.cn-board-card-case { align-self: flex-start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-board-card-name:hover { color: var(--cn-accent-text, var(--cn-accent)); }
 
 .cn-board-card-foot { display: flex; align-items: center; gap: 8px; }
 
 .cn-board-foot-spacer { flex: 1; }
 
-.cn-board-timer { font: 600 12px var(--cn-font); color: var(--cn-accent); font-variant-numeric: tabular-nums; }
+.cn-board-timer { font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px) var(--cn-font); color: var(--cn-accent-text, var(--cn-accent)); font-variant-numeric: tabular-nums; }
 
-.cn-board-avatar {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: var(--cn-accent-tint);
-    border: 1px solid var(--cn-accent);
-    color: var(--cn-accent);
-    font: 600 11px var(--cn-font);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: none;
-}
-
-.cn-board-drop { height: 3px; border-radius: 2px; background: var(--cn-accent); pointer-events: none; flex: none; }
-
-.cn-board-empty { font-size: 12.5px; color: var(--cn-text-2); padding: 8px 2px; }
-
-/* ---------- Timesheet (M-022 S-154, prefix cn-ts-) ---------- */
-
-/* S-244 extends the original week surface into a reusable work ledger. Its
-   fine horizontal rules and dense type deliberately echo a paper timesheet;
-   state colour remains secondary to the readable labels. */
-.cn-ts-workspace { min-width: 0; }
-
-.cn-ts-toolbar {
-    display: flex;
-    align-items: end;
-    gap: 8px;
-    flex-wrap: wrap;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--cn-stroke-soft);
-}
-
-.cn-ts-period { display: flex; align-items: center; gap: 6px; }
-
-.cn-ts-weekbox { display: flex; flex-direction: column; align-items: center; min-width: 112px; }
-
-.cn-ts-weeklabel { font: 600 14px var(--cn-font); }
-
-.cn-ts-weekrange { font: 11.5px var(--cn-font); color: var(--cn-text-2); }
-
-.cn-ts-spacer { flex: 1; }
-
-.cn-ts-worker { width: min(220px, 100%); }
-
-.cn-ts-scope {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 0 10px;
-    border-left: 2px solid var(--cn-accent);
-    color: var(--cn-text-2);
-    font: 600 12px var(--cn-font);
-}
-
-.cn-ts-contextbar {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    min-height: 32px;
-    padding: 7px 4px 2px;
-    color: var(--cn-text-2);
-    font-size: 12px;
-}
-
-.cn-ts-filters {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(220px, 360px));
-    gap: 8px;
-    align-items: end;
-    padding: 10px 0 2px;
-}
-
-.cn-ts-contextbar strong { color: var(--cn-text); font-weight: 650; }
-
-.cn-ts-contextbar-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-
-.cn-ts-switch {
-    display: inline-flex;
-    border: 1px solid var(--cn-stroke);
-    border-radius: var(--cn-radius-s);
-    overflow: hidden;
-}
-
-.cn-ts-switch button {
-    min-height: 40px;
-    padding: 0 14px;
-    border: 0;
-    background: transparent;
-    color: var(--cn-text-2);
-    font: 600 12.5px var(--cn-font);
-    cursor: pointer;
-}
-
-.cn-ts-switch button + button { border-left: 1px solid var(--cn-stroke); }
-
-.cn-ts-switch button.cn-ts-switch--on { background: var(--cn-accent-tint); color: var(--cn-accent); }
-
-.cn-ts-switch button:focus-visible,
-.cn-ts-cal-add:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: -2px; }
-
-.cn-ts-panel { min-width: 0; }
-
-.cn-ts-loading,
-.cn-ts-zero {
-    display: flex;
-    min-height: 120px;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    color: var(--cn-text-2);
-    font-size: 12.5px;
-}
-
-/* Billing badges: orange = closed but not yet invoiced, green = running. */
-.cn-ts-badge--warn { background: rgba(184, 134, 11, .10); color: var(--cn-warn); border-color: var(--cn-warn); }
-
-.cn-ts-badge--run { background: var(--cn-accent-tint); color: var(--cn-accent); border-color: var(--cn-accent); }
-
-/* List view: one group per day with a day total, week total row at the end. */
-.cn-ts-list {
-    display: flex;
-    flex-direction: column;
-    background-image: repeating-linear-gradient(to bottom,
-        transparent 0,
-        transparent 31px,
-        color-mix(in srgb, var(--cn-stroke-soft) 50%, transparent) 32px);
-}
-
-.cn-ts-day { background: var(--cn-card); }
-
-.cn-ts-dayhead { display: flex; align-items: center; gap: 6px; padding: 12px 4px 4px; border-bottom: 1px solid var(--cn-stroke-soft); }
-
-.cn-ts-dayname { font: 600 13px var(--cn-font); text-transform: capitalize; }
-
-.cn-ts-dayhead--today .cn-ts-dayname { color: var(--cn-accent); }
-
-.cn-btn.cn-ts-dayadd { height: 22px; padding: 0 5px; border: 0; }
-
-.cn-ts-dayhours { margin-left: auto; font: 600 13px var(--cn-font); font-variant-numeric: tabular-nums; }
-
-.cn-ts-empty { padding: 6px 4px 10px; color: var(--cn-text-2); font: 12.5px var(--cn-font); }
-
-.cn-ts-row {
-    display: grid;
-    grid-template-columns: minmax(220px, 1.5fr) minmax(120px, .8fr) 96px auto 64px 20px;
-    gap: 8px;
-    align-items: center;
-    width: 100%;
-    padding: 6px 4px;
-    border: 0;
-    border-bottom: 1px solid var(--cn-stroke-soft);
-    background: transparent;
-    color: inherit;
-    text-align: left;
-    font: 13.5px var(--cn-font);
-    cursor: pointer;
-}
-
-.cn-ts-row:hover { background: var(--cn-row-hover); }
-
-.cn-ts-row:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: -2px; }
-
-.cn-ts-entry-main { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
-
-.cn-ts-task { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.cn-ts-context { color: var(--cn-text-2); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.cn-ts-meta { color: var(--cn-text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.cn-ts-time { color: var(--cn-text-2); font-size: 12px; white-space: nowrap; }
-
-.cn-ts-badgecell { justify-self: start; }
-
-.cn-ts-hours { text-align: right; font-variant-numeric: tabular-nums; }
-
-.cn-ts-open { color: var(--cn-text-2); opacity: .45; transition: opacity .12s ease, color .12s ease; }
-
-.cn-ts-row:hover .cn-ts-open,
-.cn-ts-row:focus-visible .cn-ts-open { color: var(--cn-accent); opacity: 1; }
-
-.cn-ts-weektotal { display: flex; justify-content: space-between; padding: 12px 4px 2px; font: 600 14px var(--cn-font); }
-
-/* Classic Entries view: a compact, honest table rather than a card gallery.
-   The provider still owns search, paging and sorting on the server. */
-.cn-ts-entries { padding-top: 8px; }
-
-.cn-ts-entries .cn-grid-toolbar { min-height: 42px; padding-block: 4px; }
-
-.cn-ts-entries .cn-grid-table th {
-    padding-block: 7px;
-    font-size: 11px;
-    letter-spacing: .035em;
-    text-transform: uppercase;
-}
-
-.cn-ts-entries .cn-grid-table td { padding-block: 7px; }
-
-.cn-ts-entries .cn-grid-table { min-width: 1120px; }
-
-.cn-ts-grid-main { font-weight: 600; }
-
-@media (max-width: 760px) {
-    .cn-ts-row { grid-template-columns: minmax(0, 1fr) 88px 54px 20px; }
-    .cn-ts-meta,
-    .cn-ts-badgecell { display: none; }
-}
-
-/* Calendar view: full 00-24 week grid inside a fixed-height scroller
-   (cn-ts-cal-scroll, end of file), hour lines drawn with a repeating
-   gradient (one line every 48px, matching PixelsPerHour in the page).
-   Weekend columns are the two narrow trailing tracks. */
-.cn-ts-cal { min-width: 760px; }
-
-.cn-ts-cal-head,
-.cn-ts-cal-grid {
-    display: grid;
-    grid-template-columns: 48px repeat(5, minmax(96px, 1fr)) minmax(44px, .5fr) minmax(44px, .5fr);
-}
-
-.cn-ts-cal-head { border-bottom: 1px solid var(--cn-stroke); }
-
-.cn-ts-headcell {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    min-width: 0;
-    padding: 4px 6px 6px;
-    border-left: 1px solid var(--cn-stroke-soft);
-    font: 600 12.5px var(--cn-font);
-    color: var(--cn-text-2);
-    text-transform: capitalize;
-}
-
-.cn-ts-headcell--today { color: var(--cn-accent); }
-
-.cn-ts-headtotal { margin-left: auto; font: 600 11px var(--cn-font); }
-
-.cn-ts-cal-add {
-    display: inline-flex;
-    width: 40px;
-    height: 40px;
-    align-items: center;
-    justify-content: center;
-    margin: -10px -8px -10px 0;
-    border: 0;
-    background: transparent;
-    color: var(--cn-text-2);
-    font: 600 16px var(--cn-font);
-    cursor: pointer;
-}
-
-.cn-ts-cal-add:hover { color: var(--cn-accent); }
-
-.cn-ts-hourlabel { height: 48px; padding-right: 6px; text-align: right; font: 10.5px var(--cn-font); color: var(--cn-text-2); }
-
-.cn-ts-daycol {
-    position: relative;
-    height: 1152px; /* 24 hours at 48px per hour */
-    border-left: 1px solid var(--cn-stroke-soft);
-    background-image: repeating-linear-gradient(to bottom,
-        var(--cn-stroke-soft) 0,
-        var(--cn-stroke-soft) 1px,
-        transparent 1px,
-        transparent 48px);
-    cursor: cell;
-}
-
-.cn-ts-daycol--we { background-color: var(--cn-ground); }
-
-.cn-ts-daycol:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: -2px; }
-
-.cn-ts-block {
-    position: absolute;
-    left: 3px;
-    right: 3px;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    overflow: hidden;
-    border: 1px solid var(--cn-stroke-soft);
-    border-left: 3px solid var(--cn-warn);
-    border-radius: 4px;
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow);
-    padding: 2px 6px;
-    font: 11.5px var(--cn-font);
-    user-select: none;
-    touch-action: none;
-    color: inherit;
-    text-align: left;
-    cursor: pointer;
-}
-
-.cn-ts-block[data-draggable="1"] { cursor: grab; }
-
-.cn-ts-block--drag {
-    opacity: .85;
-    z-index: 30;
-    pointer-events: none;
-    cursor: grabbing;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, .28);
-}
-
-.cn-ts-block--running { background: var(--cn-accent-tint); border-color: var(--cn-accent); border-left-color: var(--cn-accent); }
-
-.cn-ts-block--billed { border-left-color: var(--cn-stroke); color: var(--cn-text-2); }
-
-.cn-ts-block--nonbill { border-left-color: var(--cn-text-2); }
-
-.cn-ts-block--continues-before { border-top-left-radius: 0; border-top-right-radius: 0; }
-
-.cn-ts-block--continues-after { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
-
-.cn-ts-block-head {
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    min-width: 0;
-}
-
-.cn-ts-block-customer {
-    min-width: 0;
-    overflow: hidden;
-    color: var(--cn-text);
-    font-weight: 700;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cn-ts-block-time { flex: none; margin-left: auto; font: 600 9.5px var(--cn-font); color: var(--cn-text-2); }
-
-.cn-ts-block--running .cn-ts-block-time { color: var(--cn-accent); }
-
-.cn-ts-block-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.cn-ts-block-context { color: var(--cn-text-2); font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn-board-empty { font-size: var(--cn-size-s, 12.5px); color: var(--cn-text-2); padding: 8px 2px; }
 
 .cn-visually-hidden {
     position: absolute;
@@ -2880,181 +2022,7 @@ tr.cn-sort-placeholder > td {
     border: 0;
 }
 
-@media (max-width: 620px) {
-    .cn-ts-toolbar { align-items: center; }
-    .cn-ts-period { width: 100%; }
-    .cn-ts-weekbox { flex: 1; }
-    .cn-ts-worker { flex: 1 1 100%; width: 100%; }
-    .cn-ts-filters { grid-template-columns: 1fr; }
-    .cn-ts-switch { order: 3; width: 100%; }
-    .cn-ts-switch button { flex: 1; padding-inline: 8px; }
-    .cn-ts-toolbar > .cn-ts-spacer { display: none; }
-    .cn-ts-contextbar { padding-top: 9px; }
-    .cn-ts-cal { min-width: 680px; }
-    .cn-ts-block { min-height: 40px; }
-    .cn-ts-entries .cn-grid-table { min-width: 720px; }
-}
-
-/* S-176: compact editor opened from both timesheet views. */
-.cn-te-context {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2px 10px;
-    padding: 12px 14px;
-    margin-bottom: 14px;
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: var(--cn-radius-s);
-    background: var(--cn-ground);
-}
-
-.cn-te-customer,
-.cn-te-project { grid-column: 1; color: var(--cn-text-2); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.cn-te-task { grid-column: 1; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-.cn-te-context .cn-badge { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
-
-.cn-te-locknote {
-    padding: 8px 10px;
-    margin-bottom: 12px;
-    border-radius: var(--cn-radius-s);
-    background: var(--cn-ground);
-    color: var(--cn-text-2);
-    font-size: 12.5px;
-}
-
-.cn-te-footer-spacer { flex: 1; }
-
-.cn-te-delete-confirm { margin-right: auto; color: var(--cn-danger); font-size: 12.5px; }
-
-/* Timesheet calendar scroller (M-022 owner feedback): the 00-24 grid lives
-   in a fixed-height container that scrolls both ways (it replaces the old
-   cn-grid-scroll wrapper); the day header sticks to the top and covers
-   blocks scrolling underneath it, dragged blocks included. The initial
-   scroll position is set by TimesheetPage.razor.js. */
-.cn-ts-cal-scroll { height: min(72dvh, 900px); min-height: 320px; max-height: 88dvh; overflow: auto; resize: vertical; }
-
-.cn-ts-cal-head { position: sticky; top: 0; z-index: 35; background: var(--cn-card); }
-
-/* ---------- Payment bundle builder (M-021 polish, owner 2026-07-13) ---------- */
-.cn-bundle {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.cn-bundle-cols {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    align-items: start;
-}
-
-@media (max-width: 860px) {
-    .cn-bundle-cols { grid-template-columns: 1fr; }
-}
-
-.cn-bundle-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-
-.cn-bundle-col-title {
-    font: 700 11px var(--cn-font);
-    letter-spacing: .6px;
-    text-transform: uppercase;
-    color: var(--cn-text-2);
-}
-
-.cn-bundle-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    max-height: 260px;
-    overflow-y: auto;
-    padding-right: 2px;
-}
-
-.cn-bundle-row {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: 7px;
-    padding: 7px 10px;
-    cursor: pointer;
-}
-
-.cn-bundle-row:hover { border-color: var(--cn-stroke); }
-
-.cn-bundle-row-head { display: flex; align-items: center; gap: 8px; }
-
-.cn-bundle-row-main { flex: 1; min-width: 0; }
-
-.cn-bundle-row-name {
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cn-bundle-sub {
-    font-size: 11px;
-    color: var(--cn-text-2);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cn-bundle-amt {
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.cn-bundle-lines {
-    background: var(--cn-ground);
-    border-radius: 7px;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.cn-bundle-line { display: flex; align-items: center; gap: 10px; }
-
-.cn-bundle-line-main {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.cn-bundle-line .cn-field { width: 130px; flex: none; }
-
-.cn-bundle-empty { color: var(--cn-text-2); font-size: 12px; }
-
-.cn-bundle-strip {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--cn-ground);
-    border-radius: 7px;
-    padding: 9px 12px;
-    flex-wrap: wrap;
-}
-
-.cn-bundle-strip-part { font-variant-numeric: tabular-nums; font-weight: 600; }
-
-.cn-bundle-diff { font-weight: 700; }
-
-.cn-bundle-diff--ok { color: var(--cn-accent); }
-
-.cn-bundle-diff--off { color: var(--cn-warn); }
-
-.cn-bundle-foot { display: flex; justify-content: flex-end; gap: 8px; }
-
-.cn-rec-tx-check { flex: none; }
-
-/* ---------- Currency field & task-row actions & calendar drag (owner-polish 2026-07-13) ---------- */
+/* ---------- Currency field ---------- */
 .cn-money { position: relative; display: block; }
 
 .cn-money-sign {
@@ -3063,20 +2031,20 @@ tr.cn-sort-placeholder > td {
     top: 50%;
     transform: translateY(-50%);
     color: var(--cn-text-2);
-    font: 13px var(--cn-font);
+    font: var(--cn-size-s, 13px) var(--cn-font);
     pointer-events: none;
 }
 
 .cn-money-input { padding-left: 24px; }
 
-/* Optional unit suffix ("/u") inside the field (owner 2026-08-19). */
+/* Optional unit suffix ("/u") inside the field. */
 .cn-money-unit {
     position: absolute;
     right: 9px;
     top: 50%;
     transform: translateY(-50%);
     color: var(--cn-text-2);
-    font: 12px var(--cn-font);
+    font: var(--cn-size-s, 12px) var(--cn-font);
     pointer-events: none;
 }
 
@@ -3091,57 +2059,28 @@ tr.cn-sort-placeholder > td {
     display: inline-flex;
     gap: 2px;
     opacity: 0;
-    transition: opacity .12s ease;
+    transition: opacity var(--cn-speed, .12s) var(--cn-ease, ease);
 }
 
 tr:hover .cn-task-more,
 .cn-task-more:focus-within { opacity: 1; }
 
-.cn-task-timer--on { color: var(--cn-accent); }
+.cn-task-timer--on { color: var(--cn-accent-text, var(--cn-accent)); }
 
-.cn-ts-ghost {
-    position: absolute;
-    left: 4px;
-    right: 4px;
-    background: var(--cn-accent-tint);
-    border: 1.5px dashed var(--cn-accent);
-    border-radius: 6px;
-    pointer-events: none;
-    z-index: 20;
-}
-
-.cn-ts-ghost::after,
-.cn-ts-block--drag::after {
-    content: attr(data-range);
-    position: absolute;
-    top: 2px;
-    right: 6px;
-    font: 700 10.5px var(--cn-font);
-    color: var(--cn-accent);
-    background: var(--cn-card);
-    border-radius: 6px;
-    padding: 1px 6px;
-    box-shadow: var(--cn-shadow);
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
-}
-
-.cn-ts-block--drag { z-index: 30; }
-
-/* ---------- Header timer pill (rebuild, owner 2026-07-13) ---------- */
+/* ---------- Timer in the top bar ---------- */
 .cn-timerw { position: relative; }
 
 .cn-timerw-pill {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    height: 32px;
+    height: var(--cn-h, 32px);
     padding: 0 12px;
-    border-radius: 16px;
+    border-radius: var(--cn-corner-round, 16px);
     border: 1px solid var(--cn-stroke);
     background: var(--cn-card);
     color: var(--cn-text-2);
-    font: 600 12.5px var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px) var(--cn-font);
     cursor: pointer;
     white-space: nowrap;
 }
@@ -3151,21 +2090,21 @@ tr:hover .cn-task-more,
 .cn-timerw-pill--on {
     background: var(--cn-accent);
     border-color: var(--cn-accent);
-    color: #fff;
+    color: var(--cn-accent-ink, #fff);
     max-width: 340px;
 }
 
 .cn-timerw-pill--on:hover {
     background: var(--cn-accent-hover);
     border-color: var(--cn-accent-hover);
-    color: #fff;
+    color: var(--cn-accent-ink, #fff);
 }
 
 .cn-timerw-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--cn-accent-ink, #fff);
     animation: cn-timerw-pulse 2s ease-in-out infinite;
 }
 
@@ -3181,7 +2120,7 @@ tr:hover .cn-task-more,
     background: none;
     border: 0;
     color: inherit;
-    font: 600 12.5px var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px) var(--cn-font);
     cursor: pointer;
     min-width: 0;
     overflow: hidden;
@@ -3192,7 +2131,7 @@ tr:hover .cn-task-more,
 
 /* Time and stop never shrink: a timer you cannot read or stop is worse than
    one whose name is clipped. */
-.cn-timerw-elapsed { flex: none; font-variant-numeric: tabular-nums; font-weight: 700; }
+.cn-timerw-elapsed { flex: none; font-variant-numeric: tabular-nums; font-weight: var(--cn-weight-strong, 700); }
 
 .cn-timerw-stop {
     background: rgba(255, 255, 255, .18);
@@ -3203,7 +2142,7 @@ tr:hover .cn-task-more,
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #fff;
+    color: var(--cn-accent-ink, #fff);
     cursor: pointer;
     padding: 0;
     flex: none;
@@ -3225,9 +2164,9 @@ tr:hover .cn-task-more,
     right: 0;
     z-index: 95;
     width: 320px;
-    background: var(--cn-card);
+    background: var(--cn-float, var(--cn-card));
     border-radius: var(--cn-radius);
-    box-shadow: var(--cn-shadow), 0 10px 30px rgba(0, 0, 0, .16);
+    box-shadow: var(--cn-lift, var(--cn-shadow), 0 10px 30px rgba(0, 0, 0, .16));
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -3249,15 +2188,15 @@ tr:hover .cn-task-more,
     align-items: center;
     gap: 7px;
     padding: 11px 14px 0;
-    font: 700 10px/1 var(--cn-font);
-    letter-spacing: .7px;
-    text-transform: uppercase;
-    color: var(--cn-accent);
+    font: var(--cn-weight-head, 700) var(--cn-size-xs, 10px)/1 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .7px);
+    text-transform: var(--cn-caps, uppercase);
+    color: var(--cn-accent-text, var(--cn-accent));
 }
 
 .cn-run-head .cn-timerw-dot { background: var(--cn-accent); }
 
-.cn-run-since { margin-left: auto; color: var(--cn-text-2); letter-spacing: .3px; }
+.cn-run-since { margin-left: auto; color: var(--cn-text-2); letter-spacing: var(--cn-caps-gap, .3px); }
 
 .cn-run-body { display: flex; flex-direction: column; gap: 9px; padding: 8px 14px 12px; }
 
@@ -3269,11 +2208,11 @@ tr:hover .cn-task-more,
     background: none;
     text-align: left;
     cursor: pointer;
-    font: 600 15px/1.3 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-l, 15px)/1.3 var(--cn-font);
     color: var(--cn-text);
 }
 
-.cn-run-task:hover { color: var(--cn-accent); text-decoration: underline; }
+.cn-run-task:hover { color: var(--cn-accent-text, var(--cn-accent)); text-decoration: underline; }
 
 .cn-run-meta { display: flex; flex-direction: column; gap: 5px; }
 
@@ -3282,12 +2221,12 @@ tr:hover .cn-task-more,
     grid-template-columns: 16px 1fr;
     gap: 8px;
     align-items: start;
-    font: 400 12px/1.4 var(--cn-font);
+    font: 400 var(--cn-size-s, 12px)/1.4 var(--cn-font);
     color: var(--cn-text-2);
 }
 
 .cn-run-line .cn-icon { width: 13px; height: 13px; margin-top: 1px; }
-.cn-run-line b { color: var(--cn-text); font-weight: 600; }
+.cn-run-line b { color: var(--cn-text); font-weight: var(--cn-weight-strong, 600); }
 
 .cn-run-clock {
     display: flex;
@@ -3300,16 +2239,16 @@ tr:hover .cn-task-more,
 }
 
 .cn-run-clock-n {
-    font: 700 24px/1 var(--cn-font);
+    font: var(--cn-weight-title, 700) var(--cn-size-xl, 24px)/1 var(--cn-font);
     font-variant-numeric: tabular-nums;
     letter-spacing: -.01em;
     color: var(--cn-text);
 }
 
 .cn-run-clock-l {
-    font: 600 10.5px var(--cn-font);
-    letter-spacing: .5px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 600) var(--cn-size-xs, 10.5px) var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .5px);
+    text-transform: var(--cn-caps, uppercase);
     color: var(--cn-text-2);
 }
 
@@ -3322,256 +2261,28 @@ tr:hover .cn-task-more,
     align-items: flex-start;
     gap: 7px;
     padding: 8px 10px;
-    border-radius: 6px;
+    border-radius: var(--cn-corner-s, 6px);
     background: var(--cn-ground);
-    font: 400 11.5px/1.45 var(--cn-font);
+    font: 400 var(--cn-size-s, 11.5px)/1.45 var(--cn-font);
     color: var(--cn-text-2);
 }
 
-.cn-ctx b { color: var(--cn-text); font-weight: 600; }
+.cn-ctx b { color: var(--cn-text); font-weight: var(--cn-weight-strong, 600); }
 .cn-ctx-ico { flex: none; margin-top: 1px; color: var(--cn-text-2); }
 .cn-ctx-ico .cn-icon { width: 13px; height: 13px; }
 
-/* M-035 — Project living ledger. A calm, source-led cockpit with one visual
-   spine; financial meaning remains available in tables and text. */
 .project-kicker {
     display: block;
     color: var(--cn-text-2);
-    font-size: .68rem;
-    font-weight: 700;
-    letter-spacing: .11em;
+    font-size: var(--cn-size-xs, .68rem);
+    font-weight: var(--cn-weight-head, 700);
+    letter-spacing: var(--cn-caps-gap, .11em);
     line-height: 1.2;
-    text-transform: uppercase;
+    text-transform: var(--cn-caps, uppercase);
 }
 
-.project-profit-bridge,
-.project-panel,
-.project-flows {
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: 14px;
-    background: var(--cn-card);
-}
-
-.project-profit-bridge {
-    position: relative;
-    overflow: hidden;
-    padding: clamp(18px, 2.2vw, 30px);
-    box-shadow: 0 18px 45px rgba(18, 29, 25, .055);
-}
-
-.project-profit-bridge::before {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 3px;
-    background: linear-gradient(90deg, var(--cn-accent), color-mix(in srgb, var(--cn-accent) 30%, transparent) 66%, transparent);
-    content: "";
-}
-
-.project-profit-bridge > header,
-.project-panel > header,
-.project-flows > header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.project-profit-bridge h2,
-.project-panel h2,
-.project-flows h2 {
-    margin: 3px 0 0;
-    color: var(--cn-text);
-    font-size: clamp(1rem, 1.5vw, 1.38rem);
-    letter-spacing: -.025em;
-}
-
-.project-profit-bridge header p {
-    margin: 5px 0 0;
-    color: var(--cn-text-2);
-    font-size: .82rem;
-}
-
-.project-profit-result {
-    display: grid;
-    min-width: 160px;
-    padding-left: 18px;
-    border-left: 2px solid var(--cn-stroke-soft);
-    text-align: right;
-}
-
-.project-profit-result span,
-.project-profit-result small { color: var(--cn-text-2); font-size: .72rem; }
-.project-profit-result strong { font-size: clamp(1.35rem, 2.5vw, 2.1rem); font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
-.project-profit-result.is-positive strong { color: var(--cn-accent); }
-.project-profit-result.is-negative strong { color: var(--cn-danger); }
-
-.project-bridge-track {
-    display: grid;
-    grid-template-columns: minmax(130px, 1fr) auto minmax(130px, 1fr) auto minmax(130px, 1fr) auto minmax(150px, 1.15fr);
-    align-items: stretch;
-    gap: 8px;
-    margin: 26px 0 14px;
-}
-
-.project-bridge-step {
-    position: relative;
-    display: grid;
-    min-height: 104px;
-    align-content: end;
-    padding: 14px;
-    overflow: hidden;
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--cn-card) 92%, var(--cn-canvas));
-}
-
-.project-bridge-step[href] {
-    color: inherit;
-    text-decoration: none;
-    transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-}
-
-.project-bridge-step[href]:hover {
-    border-color: color-mix(in srgb, var(--cn-accent) 55%, var(--cn-stroke));
-    box-shadow: 0 8px 22px color-mix(in srgb, var(--cn-text) 9%, transparent);
-    transform: translateY(-2px);
-}
-
-.project-bridge-step[href]:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--cn-accent) 45%, transparent);
-    outline-offset: 2px;
-}
-
-.project-bridge-open { margin-left: .3rem; color: var(--cn-accent); font-weight: 700; }
-
-.project-bridge-step::before {
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: 4px;
-    background: var(--cn-stroke);
-    content: "";
-}
-
-.project-bridge-step.is-revenue::before { background: var(--cn-accent); }
-.project-bridge-step.is-cost::before { background: #c98237; }
-.project-bridge-step.is-result { background: color-mix(in srgb, var(--cn-accent) 7%, var(--cn-card)); }
-.project-bridge-step.is-result::before { background: var(--cn-accent); width: 6px; }
-.project-bridge-step > span { position: absolute; top: 10px; right: 11px; color: var(--cn-text-3, var(--cn-text-2)); font: 600 .65rem/1 monospace; }
-.project-bridge-step strong { font-size: clamp(1rem, 1.6vw, 1.35rem); font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
-.project-bridge-step small { margin-top: 3px; color: var(--cn-text-2); }
-.project-bridge-operator { align-self: center; color: var(--cn-text-2); font-size: 1.25rem; font-weight: 300; }
-
-.project-bridge-below {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1px;
-    overflow: hidden;
-    border: 1px solid var(--cn-stroke-soft);
-    border-radius: 9px;
-    background: var(--cn-stroke-soft);
-}
-
-.project-bridge-below > div { display: grid; padding: 10px 12px; background: var(--cn-card); }
-.project-bridge-below span,
-.project-bridge-below small { color: var(--cn-text-2); font-size: .69rem; }
-.project-bridge-below strong { margin: 2px 0; font-size: .92rem; font-variant-numeric: tabular-nums; }
-
-.project-ledger-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
-.project-ledger-table caption { text-align: left; }
-.project-ledger-table th,
-.project-ledger-table td { padding: 9px 11px; border-bottom: 1px solid var(--cn-stroke-soft); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.project-ledger-table th:first-child { text-align: left; }
-.project-ledger-table thead th { color: var(--cn-text-2); font-size: .67rem; letter-spacing: .06em; text-transform: uppercase; }
-.project-ledger-table tbody th { font-weight: 600; }
-.project-ledger-table tbody tr:last-child > * { border-bottom: 0; }
-.project-ledger-table tr.is-total > * { border-top: 2px solid var(--cn-stroke); font-weight: 700; }
-.project-ledger-table tr.is-variance > * { color: var(--cn-text-2); font-size: .72rem; }
-.project-ledger-table tr.is-muted { opacity: .58; }
-.project-ledger-table--compact { margin-top: 16px; }
-.project-plan-coverage { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 9px; color: var(--cn-text-2); font-size: .67rem; }
-.project-table-scroll { overflow-x: auto; }
-
-.project-overview { display: grid; gap: 14px; }
-.project-overview-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(330px, 1.15fr); gap: 14px; }
-.project-panel,
-.project-flows { padding: 17px; }
-.project-panel > header > strong,
-.project-flows > header > span { color: var(--cn-text-2); font-size: .78rem; }
-
-.project-work-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 17px; border: 1px solid var(--cn-stroke-soft); border-radius: 9px; overflow: hidden; background: var(--cn-stroke-soft); }
-.project-work-metrics div { display: grid; gap: 2px; padding: 13px 10px; background: var(--cn-card); }
-.project-work-metrics strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
-.project-work-metrics span { color: var(--cn-text-2); font-size: .68rem; }
-
-.project-attention ol { display: grid; gap: 1px; margin: 14px 0 0; padding: 0; list-style: none; border: 1px solid var(--cn-stroke-soft); border-radius: 9px; overflow: hidden; background: var(--cn-stroke-soft); }
-.project-attention li { display: grid; grid-template-columns: 5px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px 10px 0; background: var(--cn-card); }
-.project-attention li > span { align-self: stretch; border-radius: 0 3px 3px 0; background: #c98237; }
-.project-attention li.is-critical > span { background: var(--cn-danger); }
-.project-attention p { margin: 2px 0 0; color: var(--cn-text-2); font-size: .72rem; }
-.project-attention a { color: var(--cn-accent); font-size: .73rem; font-weight: 650; text-decoration: none; }
-
-.project-empty { display: grid; gap: 4px; margin: 14px 0 0; padding: 17px; border: 1px dashed var(--cn-stroke); border-radius: 9px; color: var(--cn-text-2); }
-.project-empty strong { color: var(--cn-text); }
-.project-gap { margin-left: 5px; padding: 1px 5px; border-radius: 10px; background: color-mix(in srgb, #c98237 14%, transparent); color: #a45f19; font-size: .58rem; letter-spacing: .04em; text-transform: uppercase; }
-.project-activity-economics .project-table-scroll { margin: 13px -17px -17px; }
-
-.project-flows { display: grid; gap: 12px; }
-
-@media (max-width: 900px) {
-    .project-overview-grid { grid-template-columns: 1fr; }
-    .project-bridge-track { grid-template-columns: 1fr; }
-    .project-bridge-operator { display: none; }
-    .project-bridge-step { min-height: 78px; }
-    .project-bridge-below { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 520px) {
-    .project-profit-bridge > header { align-items: stretch; flex-direction: column; }
-    .project-profit-result { padding: 10px 0 0; border-top: 1px solid var(--cn-stroke-soft); border-left: 0; text-align: left; }
-    .project-bridge-below,
-    .project-work-metrics { grid-template-columns: repeat(2, 1fr); }
-    .project-ledger-table--compact { display: block; overflow-x: auto; }
-}
-
-.project-commercial { display: grid; gap: 14px; }
-.project-commercial-head { padding: 4px 2px; }
-.project-commercial-head h2 { margin: 3px 0; font-size: 1.25rem; }
-.project-commercial-head p { margin: 0; color: var(--cn-text-2); font-size: .8rem; }
-.project-commercial-layout { display: grid; grid-template-columns: minmax(300px, .72fr) minmax(390px, 1.28fr); gap: 14px; align-items: start; }
-.project-commercial-editor,
-.project-commercial-record { border: 1px solid var(--cn-stroke-soft); border-radius: 13px; background: var(--cn-card); }
-.project-commercial-editor > nav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px; border-bottom: 1px solid var(--cn-stroke-soft); }
-.project-commercial-editor > nav button { padding: 8px 6px; border: 0; border-radius: 7px; background: transparent; color: var(--cn-text-2); font: inherit; font-size: .72rem; cursor: pointer; }
-.project-commercial-editor > nav button.is-active { background: color-mix(in srgb, var(--cn-accent) 10%, transparent); color: var(--cn-accent); font-weight: 700; }
-.project-commercial-form { display: grid; gap: 11px; padding: 18px; }
-.project-commercial-form h3 { margin: -5px 0 3px; font-size: 1rem; }
-.project-commercial-form > label,
-.project-form-split > label { display: grid; gap: 4px; color: var(--cn-text-2); font-size: .7rem; font-weight: 600; }
-.project-commercial-form input:not([type=checkbox]),
-.project-commercial-form select,
-.project-cycle-control input { min-height: 36px; padding: 6px 9px; border: 1px solid var(--cn-stroke); border-radius: 7px; background: var(--cn-card); color: var(--cn-text); font: inherit; font-size: .8rem; }
-.project-form-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.project-check { display: flex !important; align-items: center; gap: 7px !important; }
-.project-policy-note { margin: 0; padding: 10px; border-left: 3px solid var(--cn-accent); background: color-mix(in srgb, var(--cn-accent) 6%, transparent); color: var(--cn-text-2); font-size: .72rem; }
-.project-commercial-record { display: grid; gap: 0; overflow: hidden; }
-.project-commercial-record-group { padding: 15px; border-bottom: 1px solid var(--cn-stroke-soft); }
-.project-commercial-record-group:last-child { border-bottom: 0; }
-.project-commercial-record-group > header { display: flex; justify-content: space-between; margin-bottom: 8px; }
-.project-commercial-record-group > header > strong { color: var(--cn-text-2); font-size: .75rem; }
-.project-commercial-record-group > p { margin: 8px 0 0; color: var(--cn-text-2); font-size: .76rem; }
-.project-commercial-record article { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--cn-stroke-soft); }
-.project-commercial-record article > div { display: grid; }
-.project-commercial-record article span { color: var(--cn-text-2); font-size: .67rem; }
-.project-commercial-record article strong { font-size: .8rem; }
-.project-commercial-values { text-align: right; }
-.project-commercial-record article.project-arrangement { grid-template-columns: minmax(0, 1fr) auto; }
-.project-cycle-control { grid-column: 1 / -1; display: flex !important; flex-direction: row; gap: 7px; }
-.project-cycle { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 8px 10px; border: 1px solid var(--cn-stroke-soft); border-radius: 7px; color: inherit; text-decoration: none; }
-.project-cycle small { grid-column: 1 / -1; }
-
-/* S-254 pointer artifacts are created by the collocated JS module and do not
-   receive Blazor's CSS-isolation attribute. Keep only those transient nodes
-   global; the actual timesheet surface remains component-scoped. */
+/* Dragging in a week view: a script makes these nodes, so they do not get the
+   attribute of Blazor's scoped styles. */
 .tsw-ghost {
     position: absolute;
     z-index: 7;
@@ -3579,47 +2290,35 @@ tr:hover .cn-task-more,
     right: 4px;
     min-height: 12px;
     border: 1px dashed var(--cn-accent);
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: color-mix(in srgb, var(--cn-accent) 13%, var(--cn-card));
     pointer-events: none;
 }
 
 .tsw-ghost::after,
-.tsw-block--drag::after,
-.tsw-block--resize::after {
+.tsw-block--drag::after {
     content: attr(data-range);
     position: absolute;
     z-index: 10;
     left: 50%;
     bottom: calc(100% + 5px);
     padding: 4px 7px;
-    border-radius: 4px;
+    border-radius: var(--cn-corner-s, 4px);
     background: var(--cn-text);
     color: var(--cn-card);
-    font: 700 11px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 700) var(--cn-size-s, 11px)/1 var(--cn-font);
     white-space: nowrap;
     transform: translateX(-50%);
 }
 
-.tsw-block--drag,
-.tsw-block--resize {
+.tsw-block--drag {
     z-index: 9 !important;
-    box-shadow: var(--cn-shadow) !important;
+    box-shadow: var(--cn-line, var(--cn-shadow)) !important;
 }
 
-@media (max-width: 900px) {
-    .project-commercial-layout { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 520px) {
-    .project-commercial-editor > nav { grid-template-columns: 1fr; }
-    .project-form-split { grid-template-columns: 1fr; }
-}
-
-/* ---------------------------------------------------------------------------
-   Party cockpit (S-262): the shared detail-page idiom for customer, vendor
-   and worker — head with kicker, a calm read-only profile column (editing is
-   the dialog) and every linked entity in tabs on one card. */
+/* ---------- A page about one thing ----------
+   A calm column that says who or what it is (editing is a dialog), and
+   beside it everything that belongs to it, in tabs on one card. */
 .ccd {
     min-width: 0;
 }
@@ -3627,9 +2326,9 @@ tr:hover .cn-task-more,
 .ccd-kicker {
     display: block;
     color: var(--cn-text-2);
-    font: 700 10.5px/1.3 var(--cn-font);
-    letter-spacing: .7px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 700) var(--cn-size-xs, 10.5px)/1.3 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .7px);
+    text-transform: var(--cn-caps, uppercase);
 }
 
 .ccd-sub {
@@ -3639,7 +2338,7 @@ tr:hover .cn-task-more,
     flex-wrap: wrap;
     margin: 3px 0 0;
     color: var(--cn-text-2);
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
 .ccd-layout {
@@ -3666,7 +2365,7 @@ tr:hover .cn-task-more,
     padding: 13px 15px;
     border-radius: var(--cn-radius);
     background: var(--cn-card);
-    box-shadow: var(--cn-shadow);
+    box-shadow: var(--cn-line, var(--cn-shadow));
 }
 
 .ccd-card h3 {
@@ -3674,13 +2373,13 @@ tr:hover .cn-task-more,
     align-items: baseline;
     gap: 8px;
     margin: 0;
-    font: 600 13.5px/1.3 var(--cn-font);
+    font: var(--cn-weight-title, 600) var(--cn-size, 13.5px)/1.3 var(--cn-font-title, var(--cn-font));
 }
 
 .ccd-card h3 small {
     color: var(--cn-text-2);
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: var(--cn-size-s, 11.5px);
+    font-weight: var(--cn-weight-strong, 600);
 }
 
 .ccd-kv {
@@ -3688,13 +2387,13 @@ tr:hover .cn-task-more,
     grid-template-columns: auto 1fr;
     gap: 4px 14px;
     margin: 0;
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
-.ccd-kv dt { color: var(--cn-text-2); font-size: 12px; font-weight: 600; }
+.ccd-kv dt { color: var(--cn-text-2); font-size: var(--cn-size-s, 12px); font-weight: var(--cn-weight-head, 600); }
 .ccd-kv dd { margin: 0; }
 
-/* Owner note: the invoice badge sits right of the address, like the
+/* The invoice badge sits right of the address, like the
    contact-info rows. */
 .ccd-addr {
     display: grid;
@@ -3703,13 +2402,13 @@ tr:hover .cn-task-more,
     align-items: center;
     padding: 7px 0;
     border-top: 1px solid var(--cn-stroke-soft);
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
 .ccd-addr:first-of-type { border-top: 0; padding-top: 2px; }
 .ccd-addr-main { display: grid; gap: 1px; min-width: 0; }
-.ccd-addr b { font-weight: 600; }
-.ccd-addr small { color: var(--cn-text-2); font-size: 11.5px; }
+.ccd-addr b { font-weight: var(--cn-weight-strong, 600); }
+.ccd-addr small { color: var(--cn-text-2); font-size: var(--cn-size-s, 11.5px); }
 
 .ccd-ci {
     display: flex;
@@ -3717,7 +2416,7 @@ tr:hover .cn-task-more,
     gap: 9px;
     padding: 5px 0;
     border-top: 1px solid var(--cn-stroke-soft);
-    font-size: 13px;
+    font-size: var(--cn-size, 13px);
 }
 
 .ccd-ci:first-of-type { border-top: 0; }
@@ -3729,10 +2428,10 @@ tr:hover .cn-task-more,
     width: 22px;
     height: 22px;
     border: 1px solid var(--cn-stroke-soft);
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: var(--cn-ground);
     color: var(--cn-text-2);
-    font-size: 11px;
+    font-size: var(--cn-size-s, 11px);
     font-style: normal;
 }
 
@@ -3763,7 +2462,7 @@ tr:hover .cn-task-more,
 }
 
 .ccd-person:first-of-type { border-top: 0; }
-.ccd-person:hover .ccd-person-name { color: var(--cn-accent-hover); }
+.ccd-person:hover .ccd-person-name { color: var(--cn-accent-text, var(--cn-accent-hover)); }
 
 .ccd-person-av {
     display: grid;
@@ -3772,25 +2471,25 @@ tr:hover .cn-task-more,
     height: 30px;
     border-radius: 50%;
     background: var(--cn-accent-tint);
-    color: var(--cn-accent-hover);
-    font: 700 10px/1 var(--cn-font);
+    color: var(--cn-accent-text, var(--cn-accent-hover));
+    font: var(--cn-weight-strong, 700) var(--cn-size-xs, 10px)/1 var(--cn-font);
 }
 
 .ccd-person-main { display: grid; gap: 0; min-width: 0; }
-.ccd-person-name { overflow: hidden; font: 600 13px/1.35 var(--cn-font); text-overflow: ellipsis; white-space: nowrap; }
-.ccd-person-sub { overflow: hidden; color: var(--cn-text-2); font-size: 11.5px; text-overflow: ellipsis; white-space: nowrap; }
-.ccd-person-go { color: var(--cn-text-2); font-size: 14px; }
+.ccd-person-name { overflow: hidden; font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1.35 var(--cn-font); text-overflow: ellipsis; white-space: nowrap; }
+.ccd-person-sub { overflow: hidden; color: var(--cn-text-2); font-size: var(--cn-size-s, 11.5px); text-overflow: ellipsis; white-space: nowrap; }
+.ccd-person-go { color: var(--cn-text-2); font-size: var(--cn-size, 14px); }
 
 /* Main column without the tabs card (worker: the cost-rate card). */
 .ccd-main { display: grid; gap: 14px; min-width: 0; align-items: start; }
 
-/* Owner note: the linked tabs live on one white card, like the mockup. */
+/* The linked tabs live on one white card. */
 .ccd-linked {
     min-width: 0;
     padding: 6px 14px 14px;
     border-radius: var(--cn-radius);
     background: var(--cn-card);
-    box-shadow: var(--cn-shadow);
+    box-shadow: var(--cn-line, var(--cn-shadow));
 }
 
 .ccd-add {
@@ -3801,16 +2500,16 @@ tr:hover .cn-task-more,
     margin-left: auto;
     padding: 0;
     border: 1px dashed var(--cn-stroke);
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1 var(--cn-font);
     cursor: pointer;
 }
 
 .ccd-add:hover {
     border-color: var(--cn-accent);
-    color: var(--cn-accent);
+    color: var(--cn-accent-text, var(--cn-accent));
     background: var(--cn-accent-tint);
 }
 
@@ -3819,10 +2518,10 @@ tr:hover .cn-task-more,
 }
 
 /* ---------------------------------------------------------------------------
-   CnRichTextBox (S-264): closed = one calm frame; open = the RichTextEditor
+   CnRichTextBox : closed = one calm frame; open = the RichTextEditor
    with a Post/Cancel foot — the DevOps-comment idiom. */
-.cn-rtb { border: 1px solid var(--cn-stroke); border-radius: 8px; background: var(--cn-card); min-width: 0; }
-.cn-rtb--open { border-color: var(--cn-accent); box-shadow: 0 0 0 2px var(--cn-accent-tint); }
+.cn-rtb { border: 1px solid var(--cn-stroke); border-radius: var(--cn-corner, 8px); background: var(--cn-card); min-width: 0; }
+.cn-rtb--open { border-color: var(--cn-accent); box-shadow: var(--cn-ring, 0 0 0 2px var(--cn-accent-tint)); }
 
 .cn-rtb-closed {
     display: block;
@@ -3831,12 +2530,10 @@ tr:hover .cn-task-more,
     border: 0;
     background: transparent;
     color: var(--cn-text-2);
-    font: 400 13px/1.4 var(--cn-font);
+    font: 400 var(--cn-size, 13px)/1.4 var(--cn-font);
     text-align: left;
     cursor: text;
 }
-
-
 
 .cn-rtb-foot {
     display: flex;
@@ -3846,16 +2543,15 @@ tr:hover .cn-task-more,
     border-top: 1px solid var(--cn-stroke-soft);
 }
 
-.cn-rtb-foot small { margin-left: auto; color: var(--cn-text-2); font-size: 11px; }
+.cn-rtb-foot small { margin-left: auto; color: var(--cn-text-2); font-size: var(--cn-size-s, 11px); }
 
 /* ---------------------------------------------------------------------------
-   Row actions reveal on hover everywhere (owner 2026-08-19) — the projects
-   idiom generalized: quiet rows, actions appear on the row you're on.
+   Row actions show on the row you are on: quiet rows.
    Keyboard focus reveals them too; touch devices keep them visible. */
 .cn-grid-table tbody td .cn-btn,
 .cn-grid-table tbody td .cn-icon-btn {
     opacity: 0;
-    transition: opacity .12s ease;
+    transition: opacity var(--cn-speed, .12s) var(--cn-ease, ease);
 }
 
 .cn-grid-table tbody tr:hover .cn-btn,
@@ -3869,13 +2565,6 @@ tr:hover .cn-task-more,
     .cn-grid-table tbody td .cn-btn,
     .cn-grid-table tbody td .cn-icon-btn { opacity: 1; }
 }
-
-/* S-265 (owner 2026-08-20): a photo avatar replaces the tinted human circle
-   on the timeline entirely — without this the 22px ring shows a 1px accent
-   halo around the 20px photo. Global on purpose (the wrapper and the avatar
-   belong to different scoped components); the doubled class outranks the
-   scoped [b-…] attribute selector that ties on specificity otherwise. */
-.pe-ico.pe-ico--human:has(.cn-avatar--photo) { border-color: transparent; background: var(--cn-card); color: transparent; }
 
 /* ---------- CnDateField / CnDateRangeField ----------
    One field holding one date, or two with a dash between them. The inputs are
@@ -3892,22 +2581,23 @@ tr:hover .cn-task-more,
     padding: 0 10px;
 }
 
-.cn-date-shell--open { border-color: var(--cn-accent); box-shadow: 0 0 0 2px var(--cn-accent-tint); }
+.cn-date-shell--open { border-color: var(--cn-accent); box-shadow: var(--cn-ring, 0 0 0 2px var(--cn-accent-tint)); }
 .cn-date-shell--disabled { opacity: .6; }
 
 .cn-date-icon { width: 15px; height: 15px; flex: none; color: var(--cn-text-2); cursor: pointer; }
 
+/* As wide as a whole date in its own letters: 5.7em, and more when the figures of the font are wide. */
 .cn-date-input {
     /* Sized on the placeholder rather than the value: "dd/mm/yyyy" is 73px of
        proportional letters where "05/08/2026" is 67px of tabular digits, so
        the hint is what would get clipped. */
-    width: 74px;
+    width: max(5.6924em, 10.3ch);
     border: 0;
     outline: none;
     padding: 0;
     background: transparent;
     color: var(--cn-text);
-    font: 13px/1 var(--cn-font);
+    font: var(--cn-size-field, 13px)/1 var(--cn-font);
     font-variant-numeric: tabular-nums;
 }
 
@@ -3915,8 +2605,8 @@ tr:hover .cn-task-more,
 
 /* A single date: the text takes the room up to the clear button, so a click
    right of the date lands in the field with the caret at the end. */
-.cn-date-input--fill { flex: 1 1 74px; min-width: 74px; }
-.cn-date-sep { color: var(--cn-text-2); font-size: 13px; }
+.cn-date-input--fill { flex: 1 1 max(5.6924em, 10.3ch); min-width: max(5.6924em, 10.3ch); }
+.cn-date-sep { color: var(--cn-text-2); font-size: var(--cn-size, 13px); }
 
 .cn-date-pop {
     position: absolute;
@@ -3926,8 +2616,8 @@ tr:hover .cn-task-more,
     display: flex;
     border: 1px solid var(--cn-stroke);
     border-radius: var(--cn-radius);
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow);
+    background: var(--cn-float, var(--cn-card));
+    box-shadow: var(--cn-lift, var(--cn-shadow));
 }
 
 .cn-date-presets {
@@ -3945,13 +2635,13 @@ tr:hover .cn-task-more,
     border-radius: var(--cn-radius-s);
     background: transparent;
     color: var(--cn-text);
-    font: 500 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 500) var(--cn-size, 13px)/1 var(--cn-font);
     padding: 7px 9px;
     cursor: pointer;
 }
 
 .cn-date-preset:hover { background: var(--cn-row-hover); }
-.cn-date-preset[aria-pressed="true"] { background: var(--cn-accent-tint); color: var(--cn-accent-hover); font-weight: 600; }
+.cn-date-preset[aria-pressed="true"] { background: var(--cn-accent-tint); color: var(--cn-accent-text, var(--cn-accent-hover)); font-weight: var(--cn-weight-strong, 600); }
 
 /* ---------- CnCalendarPanel ---------- */
 .cn-cal { padding: 10px 12px 12px; }
@@ -3959,13 +2649,13 @@ tr:hover .cn-task-more,
 
 .cn-cal-nav {
     width: 26px;
-    height: 26px;
+    height: var(--cn-h-s, 26px);
     flex: none;
     border: 0;
     border-radius: var(--cn-radius-s);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 14px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 14px)/1 var(--cn-font);
     cursor: pointer;
 }
 
@@ -3973,19 +2663,19 @@ tr:hover .cn-task-more,
 
 .cn-cal-titles { flex: 1; display: flex; justify-content: space-around; gap: 24px; }
 .cn-cal-titles--zoom { justify-content: center; }
-.cn-cal-titles span { font: 600 13.5px/1 var(--cn-font); }
+.cn-cal-titles span { font: var(--cn-weight-strong, 600) var(--cn-size, 13.5px)/1 var(--cn-font); }
 
 .cn-cal-title {
     border: 0;
     background: transparent;
     color: inherit;
-    font: 600 13.5px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 13.5px)/1 var(--cn-font);
     padding: 5px 8px;
     border-radius: var(--cn-radius-s);
     cursor: pointer;
 }
 
-.cn-cal-title:hover { background: var(--cn-row-hover); color: var(--cn-accent-hover); }
+.cn-cal-title:hover { background: var(--cn-row-hover); color: var(--cn-accent-text, var(--cn-accent-hover)); }
 
 .cn-cal-body { display: flex; gap: 22px; }
 .cn-cal-month { width: 224px; }
@@ -3996,7 +2686,7 @@ tr:hover .cn-task-more,
     height: 24px;
     display: grid;
     place-items: center;
-    font: 600 11px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 11px)/1 var(--cn-font);
     color: var(--cn-text-2);
 }
 
@@ -4005,9 +2695,9 @@ tr:hover .cn-task-more,
 .cn-cal-cell { position: relative; height: 32px; display: grid; place-items: center; }
 .cn-cal-cell::before { content: ""; position: absolute; inset: 2px 0; background: transparent; }
 .cn-cal-cell--in::before { background: color-mix(in srgb, var(--cn-accent) 12%, var(--cn-card)); }
-.cn-cal-cell--edge-start::before { left: 2px; border-radius: 999px 0 0 999px; }
-.cn-cal-cell--edge-end::before { right: 2px; border-radius: 0 999px 999px 0; }
-.cn-cal-cell--solo::before { left: 2px; right: 2px; border-radius: 999px; }
+.cn-cal-cell--edge-start::before { left: 2px; border-radius: var(--cn-corner-round, 999px) 0 0 var(--cn-corner-round, 999px); }
+.cn-cal-cell--edge-end::before { right: 2px; border-radius: 0 var(--cn-corner-round, 999px) var(--cn-corner-round, 999px) 0; }
+.cn-cal-cell--solo::before { left: 2px; right: 2px; border-radius: var(--cn-corner-round, 999px); }
 
 .cn-cal-day {
     position: relative;
@@ -4015,18 +2705,18 @@ tr:hover .cn-task-more,
     width: 28px;
     height: 28px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--cn-corner-round, 999px);
     background: transparent;
     color: var(--cn-text);
-    font: 500 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 500) var(--cn-size, 13px)/1 var(--cn-font);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
 }
 
 .cn-cal-day:hover { background: var(--cn-row-hover); }
-.cn-cal-day--today { box-shadow: inset 0 0 0 1.5px var(--cn-stroke); font-weight: 700; }
-.cn-cal-day--sel { background: var(--cn-accent); color: #fff; font-weight: 700; }
-.cn-cal-day--sel:hover { background: var(--cn-accent-hover); }
+.cn-cal-day--today { box-shadow: inset 0 0 0 1.5px var(--cn-stroke); font-weight: var(--cn-weight-strong, 700); }
+.cn-cal-day--sel { background: var(--cn-day, var(--cn-accent)); color: var(--cn-day-ink, #fff); font-weight: var(--cn-weight-strong, 700); }
+.cn-cal-day--sel:hover { background: var(--cn-day, var(--cn-accent-hover)); }
 .cn-cal-day:disabled { color: var(--cn-text-2); opacity: .45; cursor: default; }
 .cn-cal-day:disabled:hover { background: transparent; }
 
@@ -4049,14 +2739,14 @@ tr:hover .cn-task-more,
     border-radius: var(--cn-radius-s);
     background: transparent;
     color: var(--cn-text);
-    font: 500 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 500) var(--cn-size, 13px)/1 var(--cn-font);
     cursor: pointer;
 }
 
 .cn-cal-zoom button:hover { background: var(--cn-row-hover); }
-.cn-cal-zoom--today { box-shadow: inset 0 0 0 1.5px var(--cn-stroke); font-weight: 700; }
-.cn-cal-zoom--sel { background: var(--cn-accent); color: #fff; font-weight: 700; }
-.cn-cal-zoom--sel:hover { background: var(--cn-accent-hover); }
+.cn-cal-zoom--today { box-shadow: inset 0 0 0 1.5px var(--cn-stroke); font-weight: var(--cn-weight-strong, 700); }
+.cn-cal-zoom--sel { background: var(--cn-day, var(--cn-accent)); color: var(--cn-day-ink, #fff); font-weight: var(--cn-weight-strong, 700); }
+.cn-cal-zoom--sel:hover { background: var(--cn-day, var(--cn-accent-hover)); }
 
 .cn-cal-foot {
     display: flex;
@@ -4068,21 +2758,21 @@ tr:hover .cn-task-more,
 }
 
 .cn-cal-foot-spacer { flex: 1; }
-.cn-cal-readout { font: 13px/1 var(--cn-font); color: var(--cn-text-2); font-variant-numeric: tabular-nums; }
-.cn-cal-readout b { color: var(--cn-text); font-weight: 600; }
-.cn-cal-hint { font: 12px/1 var(--cn-font); color: var(--cn-text-2); }
+.cn-cal-readout { font: var(--cn-size, 13px)/1 var(--cn-font); color: var(--cn-text-2); font-variant-numeric: tabular-nums; }
+.cn-cal-readout b { color: var(--cn-text); font-weight: var(--cn-weight-strong, 600); }
+.cn-cal-hint { font: var(--cn-size-s, 12px)/1 var(--cn-font); color: var(--cn-text-2); }
 
 .cn-cal-action {
     border: 0;
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1 var(--cn-font);
     padding: 6px 8px;
     border-radius: var(--cn-radius-s);
     cursor: pointer;
 }
 
-.cn-cal-action:hover { background: var(--cn-row-hover); color: var(--cn-accent-hover); }
+.cn-cal-action:hover { background: var(--cn-row-hover); color: var(--cn-accent-text, var(--cn-accent-hover)); }
 
 @media (max-width: 720px) {
     .cn-date-pop { flex-direction: column; }
@@ -4125,7 +2815,7 @@ tr:hover .cn-task-more,
 .cn-field--compact > .cn-label {
     flex: none;
     color: var(--cn-text-2);
-    font: 13px/1.3 var(--cn-font);
+    font: var(--cn-size, 13px)/1.3 var(--cn-font);
     white-space: nowrap;
 }
 
@@ -4135,15 +2825,15 @@ tr:hover .cn-task-more,
 
 /* A compact date is as wide as a full date with its icon and clear button,
    whether or not it holds a value, so clearing it does not shift the row. */
-.cn-field--compact > .cn-date-anchor { flex: 0 0 136px; max-width: 100%; }
+.cn-field--compact > .cn-date-anchor { flex: 0 0 calc(62px + max(5.6924em, 10.3ch)); max-width: 100%; font-family: var(--cn-font); font-size: var(--cn-size-field, 13px); }
 
 .cn-field--compact > .cn-field-error { flex-basis: 100%; margin-top: 0; }
 
-.cn-field--compact .cn-input { height: 26px; font-size: 13px; }
-.cn-field--compact .cn-money-sign { left: 8px; font-size: 12px; }
+.cn-field--compact .cn-input { height: var(--cn-h-s, 26px); font-size: var(--cn-size-field, 13px); }
+.cn-field--compact .cn-money-sign { left: 8px; font-size: var(--cn-size-s, 12px); }
 .cn-field--compact .cn-money-input { padding-left: 21px; }
-.cn-field--compact .cn-money-unit { right: 8px; font-size: 11.5px; }
-.cn-field--compact .cn-percent-sign { right: 9px; font-size: 12px; }
+.cn-field--compact .cn-money-unit { right: 8px; font-size: var(--cn-size-s, 11.5px); }
+.cn-field--compact .cn-percent-sign { right: 9px; font-size: var(--cn-size-s, 12px); }
 .cn-field--compact .cn-date-shell { gap: 6px; padding: 0 3px 0 8px; }
 .cn-field--compact .cn-date-icon { width: 13px; height: 13px; }
 .cn-field--compact .cn-date-clear { width: 18px; height: 18px; }
@@ -4163,20 +2853,20 @@ tr:hover .cn-task-more,
 
 .cn-quantity-frame:focus-within {
     border-color: var(--cn-accent);
-    box-shadow: 0 0 0 1px var(--cn-accent) inset;
+    box-shadow: var(--cn-ring, 0 0 0 1px var(--cn-accent) inset);
 }
 
 .cn-quantity-frame.cn-input--invalid:focus-within {
     border-color: var(--cn-danger);
-    box-shadow: 0 0 0 1px var(--cn-danger) inset;
+    box-shadow: var(--cn-ring-danger, 0 0 0 1px var(--cn-danger) inset);
 }
 
-.cn-input--subtle.cn-quantity-frame:focus-within { background: var(--cn-card); }
+.cn-input--subtle.cn-quantity-frame:focus-within { background: var(--cn-field-ground, var(--cn-card)); }
 
 .cn-quantity-frame--disabled,
 .cn-quantity-frame--readonly {
     color: var(--cn-text-2);
-    background: var(--cn-ground);
+    background: var(--cn-field-locked, var(--cn-ground));
     cursor: default;
 }
 
@@ -4215,7 +2905,7 @@ tr:hover .cn-task-more,
     padding: 0 4px 0 8px;
     background: transparent;
     color: var(--cn-text-2);
-    font: 13px var(--cn-font);
+    font: var(--cn-size-s, 13px) var(--cn-font);
     text-overflow: ellipsis;
     cursor: pointer;
 }
@@ -4234,13 +2924,13 @@ tr:hover .cn-task-more,
 /* Beside its label the frame sizes on its content and then grows: a 100%
    basis would wrap it under the label. */
 .cn-field--compact > .cn-quantity-frame { width: auto; }
-.cn-field--compact .cn-quantity-unit { padding-left: 6px; font-size: 12px; }
+.cn-field--compact .cn-quantity-unit { padding-left: 6px; font-size: var(--cn-size-s, 12px); }
 
 /* ---------- CnTimeField / CnDateTimeField ----------
    Sized on the placeholder rather than the value: "hh:mm" is proportional
    letters where "09:30" is tabular digits, so the hint is what would clip. */
-.cn-time-input { width: 42px; }
-.cn-time-input--seconds { width: 58px; }
+.cn-time-input { width: max(3.2308em, 5.9ch); }
+.cn-time-input--seconds { width: max(4.4616em, 8.2ch); }
 
 /* The last half of a field takes the room up to the clear button, so a wider
    font does not cut off the hint and a click there lands in the time. */
@@ -4261,7 +2951,7 @@ tr:hover .cn-task-more,
     border: 0;
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 26px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-xl, 26px)/1 var(--cn-font);
     font-variant-numeric: tabular-nums;
     padding: 2px 4px;
     border-radius: var(--cn-radius-s);
@@ -4269,10 +2959,10 @@ tr:hover .cn-task-more,
 }
 
 .cn-clock-part:hover { color: var(--cn-text); }
-.cn-clock-part--active { color: var(--cn-accent); }
+.cn-clock-part--active { color: var(--cn-day, var(--cn-accent)); }
 
 .cn-clock-colon {
-    font: 600 26px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-xl, 26px)/1 var(--cn-font);
     color: var(--cn-text-2);
 }
 
@@ -4292,7 +2982,7 @@ tr:hover .cn-task-more,
     top: calc(50% - 1px);
     height: 2px;
     transform-origin: 0 50%;
-    background: var(--cn-accent);
+    background: var(--cn-day, var(--cn-accent));
     pointer-events: none;
 }
 
@@ -4304,7 +2994,7 @@ tr:hover .cn-task-more,
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--cn-accent);
+    background: var(--cn-day, var(--cn-accent));
     transform: translateY(-50%);
 }
 
@@ -4316,7 +3006,7 @@ tr:hover .cn-task-more,
     height: 7px;
     margin: -3.5px 0 0 -3.5px;
     border-radius: 50%;
-    background: var(--cn-accent);
+    background: var(--cn-day, var(--cn-accent));
     pointer-events: none;
 }
 
@@ -4329,15 +3019,15 @@ tr:hover .cn-task-more,
     place-items: center;
     border-radius: 50%;
     color: var(--cn-text);
-    font: 500 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 500) var(--cn-size, 13px)/1 var(--cn-font);
     font-variant-numeric: tabular-nums;
     pointer-events: none;
 }
 
 /* The hand to an hour of the outer ring passes behind the number of the inner
    one; the ground around that number keeps it readable. */
-.cn-clock-num--inner { background: radial-gradient(circle, var(--cn-ground) 10px, transparent 11px); font-size: 12px; color: var(--cn-text-2); }
-.cn-clock-num--sel { background: var(--cn-accent); color: #fff; font-weight: 700; }
+.cn-clock-num--inner { background: radial-gradient(circle, var(--cn-ground) 10px, transparent 11px); font-size: var(--cn-size-s, 12px); color: var(--cn-text-2); }
+.cn-clock-num--sel { background: var(--cn-day, var(--cn-accent)); color: var(--cn-day-ink, #fff); font-weight: var(--cn-weight-strong, 700); }
 
 .cn-clock-foot {
     display: flex;
@@ -4348,7 +3038,7 @@ tr:hover .cn-task-more,
     border-top: 1px solid var(--cn-stroke-soft);
 }
 
-/* ---------- Toasts (S-167) ---------- */
+/* ---------- Toasts ---------- */
 .cn-toast-host {
     position: fixed;
     z-index: 950;
@@ -4381,10 +3071,10 @@ tr:hover .cn-task-more,
     align-items: start;
     padding: 10px 10px 11px 0;
     border-radius: var(--cn-radius);
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow), 0 8px 22px rgba(0, 0, 0, .14);
+    background: var(--cn-float, var(--cn-card));
+    box-shadow: var(--cn-lift, var(--cn-shadow), 0 8px 22px rgba(0, 0, 0, .14));
     overflow: hidden;
-    animation: cn-toast-in .18s ease-out;
+    animation: cn-toast-in var(--cn-speed, .18s) var(--cn-ease, ease-out);
 }
 
 @keyframes cn-toast-in { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
@@ -4408,8 +3098,8 @@ tr:hover .cn-task-more,
 .cn-toast-ico .cn-icon { width: 16px; height: 16px; }
 
 .cn-toast-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.cn-toast-title { font: 600 13px/1.35 var(--cn-font); color: var(--cn-text); }
-.cn-toast-msg { font: 400 12px/1.45 var(--cn-font); color: var(--cn-text-2); overflow-wrap: anywhere; }
+.cn-toast-title { font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1.35 var(--cn-font); color: var(--cn-text); }
+.cn-toast-msg { font: 400 var(--cn-size-s, 12px)/1.45 var(--cn-font); color: var(--cn-text-2); overflow-wrap: anywhere; }
 
 .cn-toast-act {
     margin-top: 5px;
@@ -4417,8 +3107,8 @@ tr:hover .cn-task-more,
     padding: 0;
     border: 0;
     background: none;
-    font: 600 12px var(--cn-font);
-    color: var(--cn-accent);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px) var(--cn-font);
+    color: var(--cn-accent-text, var(--cn-accent));
     cursor: pointer;
 }
 
@@ -4430,7 +3120,7 @@ tr:hover .cn-task-more,
     margin-top: -1px;
     padding: 0;
     border: 0;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: none;
     color: var(--cn-text-2);
     cursor: pointer;
@@ -4465,19 +3155,19 @@ tr:hover .cn-task-more,
     align-self: inherit;
     padding: 5px 12px;
     border: 0;
-    border-radius: 999px;
+    border-radius: var(--cn-corner-round, 999px);
     background: var(--cn-text);
     color: var(--cn-card);
-    font: 600 11px var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 11px) var(--cn-font);
     cursor: pointer;
-    box-shadow: var(--cn-shadow);
+    box-shadow: var(--cn-lift, var(--cn-shadow));
 }
 
 @media (prefers-reduced-motion: reduce) {
     .cn-toast { animation: none; }
 }
 
-/* ---------- Notification bell + inbox (S-167) ---------- */
+/* ---------- Notification bell + inbox ---------- */
 .cn-bell-wrap { position: relative; display: inline-flex; }
 
 .cn-bell { position: relative; }
@@ -4490,10 +3180,10 @@ tr:hover .cn-task-more,
     height: 15px;
     padding: 0 4px;
     border: 1.5px solid var(--cn-card);
-    border-radius: 8px;
+    border-radius: var(--cn-corner-round, 8px);
     background: var(--cn-danger);
-    color: #fff;
-    font: 700 9px/13px var(--cn-font);
+    color: var(--cn-accent-ink, #fff);
+    font: var(--cn-weight-strong, 700) var(--cn-size-xs, 9px)/13px var(--cn-font);
     text-align: center;
 }
 
@@ -4503,7 +3193,7 @@ tr:hover .cn-task-more,
     position: fixed;
     inset: 0;
     z-index: 940;
-    background: rgba(20, 26, 22, .32);
+    background: var(--cn-veil, rgba(20, 26, 22, .32));
 }
 
 .cn-panel {
@@ -4514,15 +3204,14 @@ tr:hover .cn-task-more,
     width: min(420px, 100vw);
     display: flex;
     flex-direction: column;
-    background: var(--cn-card);
-    animation: cn-panel-in .2s ease-out;
+    background: var(--cn-float, var(--cn-card));
+    animation: cn-panel-in var(--cn-speed, .2s) var(--cn-ease, ease-out);
 }
 
-.cn-panel--right { right: 0; box-shadow: -6px 0 24px rgba(0, 0, 0, .18); }
-.cn-panel--left { left: 0; box-shadow: 6px 0 24px rgba(0, 0, 0, .18); }
+.cn-panel--right { right: 0; box-shadow: var(--cn-lift, -6px 0 24px rgba(0, 0, 0, .18)); }
 
 @keyframes cn-panel-in { from { transform: translateX(100%); } }
-.cn-panel--left { animation-name: cn-panel-in-left; }
+
 @keyframes cn-panel-in-left { from { transform: translateX(-100%); } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4532,14 +3221,14 @@ tr:hover .cn-task-more,
 .cn-nc { display: flex; flex-direction: column; height: 100%; min-height: 0; }
 
 .cn-nc-head { display: flex; align-items: center; gap: 8px; padding: 12px 14px 10px; }
-.cn-nc-head h4 { margin: 0; font: 600 15px/1.2 var(--cn-font); }
+.cn-nc-head h4 { margin: 0; font: var(--cn-weight-title, 600) var(--cn-size-l, 15px)/1.2 var(--cn-font-title, var(--cn-font)); }
 
 .cn-nc-allread {
     margin-left: auto;
     border: 0;
     background: none;
-    color: var(--cn-accent-hover);
-    font: 600 12px/1 var(--cn-font);
+    color: var(--cn-accent-text, var(--cn-accent-hover));
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
     cursor: pointer;
 }
 
@@ -4553,7 +3242,7 @@ tr:hover .cn-task-more,
     place-items: center;
     padding: 3px;
     border: 0;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: none;
     color: var(--cn-text-2);
     cursor: pointer;
@@ -4570,19 +3259,19 @@ tr:hover .cn-task-more,
 }
 
 .cn-nc-chip {
-    height: 24px;
+    height: var(--cn-h-s, 24px);
     padding: 0 10px;
     border: 1px solid var(--cn-stroke);
-    border-radius: 12px;
+    border-radius: var(--cn-corner-round, 12px);
     background: none;
     color: var(--cn-text-2);
-    font: 600 11.5px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 11.5px)/1 var(--cn-font);
     cursor: pointer;
     white-space: nowrap;
 }
 
 .cn-nc-chip b { margin-left: 4px; }
-.cn-nc-chip.on { border-color: var(--cn-accent); background: var(--cn-accent-tint); color: var(--cn-accent-hover); }
+.cn-nc-chip.on { border-color: var(--cn-chosen-edge, var(--cn-accent)); background: var(--cn-chosen, var(--cn-accent-tint)); color: var(--cn-chosen-ink, var(--cn-accent-hover)); }
 
 .cn-nc-body { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
 
@@ -4591,9 +3280,9 @@ tr:hover .cn-task-more,
     align-items: center;
     gap: 6px;
     padding: 10px 14px 4px;
-    font: 700 10px/1 var(--cn-font);
-    letter-spacing: .6px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 700) var(--cn-size-xs, 10px)/1 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .6px);
+    text-transform: var(--cn-caps, uppercase);
     color: var(--cn-text-2);
 }
 
@@ -4603,10 +3292,10 @@ tr:hover .cn-task-more,
     min-width: 16px;
     height: 16px;
     padding: 0 4px;
-    border-radius: 8px;
+    border-radius: var(--cn-corner-round, 8px);
     background: var(--cn-accent);
-    color: #fff;
-    font: 700 9.5px/1 var(--cn-font);
+    color: var(--cn-accent-ink, #fff);
+    font: var(--cn-weight-strong, 700) var(--cn-size-xs, 9.5px)/1 var(--cn-font);
     letter-spacing: 0;
 }
 
@@ -4634,7 +3323,7 @@ tr:hover .cn-task-more,
     top: 6px;
     bottom: 6px;
     width: 3px;
-    border-radius: 0 2px 2px 0;
+    border-radius: 0 var(--cn-corner-xs, 2px) var(--cn-corner-xs, 2px) 0;
     background: var(--cn-accent);
 }
 
@@ -4658,36 +3347,36 @@ tr:hover .cn-task-more,
 .cn-nc-row--info { --cn-nc-tone: var(--cn-text-2); }
 
 .cn-nc-copy { display: grid; gap: 2px; min-width: 0; }
-.cn-nc-title { font: 400 13px/1.35 var(--cn-font); color: var(--cn-text); }
-.cn-nc-row.unread .cn-nc-title { font-weight: 600; }
-.cn-nc-msg { font: 400 11.5px/1.35 var(--cn-font); color: var(--cn-text-2); }
+.cn-nc-title { font: 400 var(--cn-size, 13px)/1.35 var(--cn-font); color: var(--cn-text); }
+.cn-nc-row.unread .cn-nc-title { font-weight: var(--cn-weight-strong, 600); }
+.cn-nc-msg { font: 400 var(--cn-size-s, 11.5px)/1.35 var(--cn-font); color: var(--cn-text-2); }
 
 .cn-nc-meta {
     display: flex;
     align-items: center;
     gap: 7px;
     margin-top: 2px;
-    font: 400 11px/1.3 var(--cn-font);
+    font: 400 var(--cn-size-s, 11px)/1.3 var(--cn-font);
     color: var(--cn-text-2);
 }
 
 .cn-nc-cat {
     padding: 1px 6px;
-    border-radius: 8px;
+    border-radius: var(--cn-corner-round, 8px);
     background: var(--cn-ground);
-    font: 700 9.5px/1.5 var(--cn-font);
-    letter-spacing: .4px;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 700) var(--cn-size-xs, 9.5px)/1.5 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .4px);
+    text-transform: var(--cn-caps, uppercase);
 }
 
 .cn-nc-act {
     justify-self: start;
     margin-top: 3px;
     padding: 2px 7px;
-    border-radius: 9px;
+    border-radius: var(--cn-corner-round, 9px);
     background: color-mix(in srgb, var(--cn-warn) 14%, transparent);
     color: var(--cn-warn);
-    font: 700 10px/1.4 var(--cn-font);
+    font: var(--cn-weight-strong, 700) var(--cn-size-xs, 10px)/1.4 var(--cn-font);
 }
 
 .cn-nc-side { display: flex; align-items: center; gap: 7px; }
@@ -4719,7 +3408,7 @@ tr:hover .cn-task-more,
     height: 20px;
     padding: 0;
     border: 0;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: none;
     color: var(--cn-text-2);
     cursor: pointer;
@@ -4738,11 +3427,11 @@ tr:hover .cn-task-more,
     border-top: 1px solid var(--cn-stroke-soft);
     background: none;
     color: var(--cn-text-2);
-    font: 600 12px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
     cursor: pointer;
 }
 
-.cn-nc-more:hover { color: var(--cn-accent-hover); background: var(--cn-row-hover); }
+.cn-nc-more:hover { color: var(--cn-accent-text, var(--cn-accent-hover)); background: var(--cn-row-hover); }
 
 .cn-nc-empty {
     display: grid;
@@ -4751,10 +3440,10 @@ tr:hover .cn-task-more,
     padding: 34px 16px;
     text-align: center;
     color: var(--cn-text-2);
-    font: 400 12.5px/1.4 var(--cn-font);
+    font: 400 var(--cn-size-s, 12.5px)/1.4 var(--cn-font);
 }
 
-.cn-nc-empty strong { font: 600 13px/1.3 var(--cn-font); color: var(--cn-text); }
+.cn-nc-empty strong { font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1.3 var(--cn-font); color: var(--cn-text); }
 
 .cn-nc-empty-mark {
     display: grid;
@@ -4779,15 +3468,15 @@ tr:hover .cn-task-more,
 .cn-status-picker__readonly {
     --status-color: var(--cn-text-2);
     display: inline-flex;
-    min-height: 34px;
+    min-height: var(--cn-h, 34px);
     align-items: center;
     gap: 7px;
     padding: 5px 10px;
     border: 1px solid color-mix(in srgb, var(--status-color) 38%, var(--cn-stroke-soft));
-    border-radius: 999px;
+    border-radius: var(--cn-corner-round, 999px);
     background: color-mix(in srgb, var(--status-color) 9%, var(--cn-card));
     color: var(--cn-text);
-    font: 12px/1 var(--cn-font);
+    font: var(--cn-size-s, 12px)/1 var(--cn-font);
     white-space: nowrap;
 }
 
@@ -4818,7 +3507,9 @@ tr:hover .cn-task-more,
 
 .cn-status-picker__prefix { color: var(--cn-text-2); }
 .cn-status-picker__trigger strong,
-.cn-status-picker__readonly strong { color: var(--status-color); font-weight: 750; }
+.cn-status-picker__readonly strong { color: var(--status-color); font-weight: var(--cn-weight-head, 750); }
+.cn-status-picker__trigger.is-accent strong,
+.cn-status-picker__readonly.is-accent strong { color: var(--cn-accent-text, var(--cn-accent)); }
 
 .cn-status-picker__chevron {
     width: 6px;
@@ -4849,9 +3540,9 @@ tr:hover .cn-task-more,
     overflow: auto;
     padding: 6px;
     border: 1px solid var(--cn-stroke-soft);
-    border-radius: 11px;
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow), 0 16px 38px rgb(0 0 0 / 16%);
+    border-radius: var(--cn-corner, 11px);
+    background: var(--cn-float, var(--cn-card));
+    box-shadow: var(--cn-lift, var(--cn-shadow), 0 16px 38px rgb(0 0 0 / 16%));
 }
 
 .cn-status-picker__menu-head {
@@ -4861,16 +3552,16 @@ tr:hover .cn-task-more,
     gap: 12px;
     padding: 7px 8px 9px;
     color: var(--cn-text-2);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: .07em;
-    text-transform: uppercase;
+    font-size: var(--cn-size-s, 11px);
+    font-weight: var(--cn-weight-head, 700);
+    letter-spacing: var(--cn-caps-gap, .07em);
+    text-transform: var(--cn-caps, uppercase);
 }
 
 .cn-status-picker__menu-head small {
     overflow: hidden;
-    font-size: 10px;
-    font-weight: 600;
+    font-size: var(--cn-size-xs, 10px);
+    font-weight: var(--cn-weight-head, 600);
     letter-spacing: 0;
     text-overflow: ellipsis;
     text-transform: none;
@@ -4879,13 +3570,13 @@ tr:hover .cn-task-more,
 
 .cn-status-picker__option {
     display: grid;
-    grid-template-columns: 8px minmax(0, 1fr) 16px;
+    grid-template-columns: minmax(8px, auto) minmax(0, 1fr) 16px;
     align-items: center;
     gap: 10px;
-    min-height: 38px;
+    min-height: var(--cn-h-row, 38px);
     padding: 7px 9px;
     border: 0;
-    border-radius: 7px;
+    border-radius: var(--cn-corner-s, 7px);
     background: transparent;
     color: var(--cn-text);
     text-align: left;
@@ -4898,8 +3589,8 @@ tr:hover .cn-task-more,
 .cn-status-picker__option:disabled { cursor: not-allowed; opacity: .45; }
 
 .cn-status-picker__option-text { display: grid; gap: 2px; min-width: 0; }
-.cn-status-picker__option strong { overflow: hidden; font: 650 12.5px/1.2 var(--cn-font); text-overflow: ellipsis; white-space: nowrap; }
-.cn-status-picker__option small { overflow: hidden; color: var(--cn-text-2); font: 11px/1.25 var(--cn-font); text-overflow: ellipsis; white-space: nowrap; }
+.cn-status-picker__option strong { overflow: hidden; font: var(--cn-weight-strong, 650) var(--cn-size-s, 12.5px)/1.2 var(--cn-font); text-overflow: ellipsis; white-space: nowrap; }
+.cn-status-picker__option small { overflow: hidden; color: var(--cn-text-2); font: var(--cn-size-s, 11px)/1.25 var(--cn-font); text-overflow: ellipsis; white-space: nowrap; }
 .cn-status-picker__option-check { width: 14px; height: 14px; color: var(--cn-accent); }
 
 .cn-status-picker__option-mark {
@@ -4960,8 +3651,8 @@ tr:hover .cn-task-more,
     padding: 4px;
     border: 1px solid var(--cn-stroke-soft);
     border-radius: var(--cn-radius);
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow);
+    background: var(--cn-float, var(--cn-card));
+    box-shadow: var(--cn-lift, var(--cn-shadow));
 }
 
 .cn-action-menu--start .cn-action-menu__list { right: auto; left: 0; }
@@ -4971,13 +3662,13 @@ tr:hover .cn-task-more,
     grid-template-columns: 16px minmax(0, 1fr) auto;
     align-items: center;
     gap: 8px;
-    min-height: 32px;
+    min-height: var(--cn-h-row, 32px);
     padding: 6px 8px;
     border: 0;
     border-radius: var(--cn-radius-s);
     background: transparent;
     color: var(--cn-text);
-    font: 13px/1.2 var(--cn-font);
+    font: var(--cn-size, 13px)/1.2 var(--cn-font);
     text-align: left;
     cursor: pointer;
 }
@@ -5003,7 +3694,7 @@ tr:hover .cn-task-more,
     max-width: 18ch;
     overflow: hidden;
     color: var(--cn-text-3);
-    font: 11px/1.2 var(--cn-font);
+    font: var(--cn-size-s, 11px)/1.2 var(--cn-font);
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -5046,14 +3737,14 @@ tr:hover .cn-task-more,
 .cn-accordion__header {
     display: flex;
     width: 100%;
-    min-height: 40px;
+    min-height: var(--cn-h-row, 40px);
     align-items: center;
     gap: 8px;
     padding: 8px 4px;
     border: 0;
     background: transparent;
     color: var(--cn-text);
-    font: 600 14px/1.2 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 14px)/1.2 var(--cn-font);
     text-align: left;
     cursor: pointer;
 }
@@ -5069,7 +3760,7 @@ tr:hover .cn-task-more,
     border-right: 1.5px solid var(--cn-text-2);
     border-bottom: 1.5px solid var(--cn-text-2);
     transform: rotate(-45deg);
-    transition: transform .15s ease;
+    transition: transform var(--cn-speed, .15s) var(--cn-ease, ease);
 }
 
 .cn-accordion__item.is-open > .cn-accordion__header .cn-accordion__chevron { transform: rotate(45deg); }
@@ -5077,10 +3768,10 @@ tr:hover .cn-task-more,
 .cn-accordion__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .cn-accordion__count {
-    font: 600 11.5px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 11.5px)/1 var(--cn-font);
     color: var(--cn-text-2);
     background: var(--cn-ground);
-    border-radius: 9px;
+    border-radius: var(--cn-corner-round, 9px);
     padding: 2px 7px;
 }
 
@@ -5109,21 +3800,21 @@ tr:hover .cn-task-more,
 }
 
 .cn-view-switch__option {
-    min-height: 28px;
+    min-height: var(--cn-h-s, 28px);
     padding: 0 12px;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--cn-corner-s, 6px);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 12.5px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 12.5px)/1 var(--cn-font);
     cursor: pointer;
 }
 
 .cn-view-switch__option:hover { color: var(--cn-text); }
 
 .cn-view-switch__option--active {
-    color: var(--cn-accent-hover);
-    background: var(--cn-accent-tint);
+    color: var(--cn-chosen-ink, var(--cn-accent-hover));
+    background: var(--cn-chosen, var(--cn-accent-tint));
     box-shadow: none;
 }
 
@@ -5150,7 +3841,7 @@ tr:hover .cn-task-more,
     color: var(--cn-danger-ink);
 }
 
-/* ---------- Company identity bits (M-018) ----------
+/* ---------- Company identity bits ----------
    A colour swatch and the palette that picks it. Global rather than scoped
    because the swatch shows up in a grid cell, a dialog and a page head. */
 
@@ -5159,7 +3850,7 @@ tr:hover .cn-task-more,
     width: 16px;
     height: 16px;
     flex: none;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     border: 1px solid color-mix(in srgb, var(--cn-text) 12%, transparent);
 }
 
@@ -5170,7 +3861,7 @@ tr:hover .cn-task-more,
     height: 26px;
     padding: 0;
     border: 2px solid transparent;
-    border-radius: 7px;
+    border-radius: var(--cn-corner-s, 7px);
     cursor: pointer;
 }
 
@@ -5181,9 +3872,9 @@ tr:hover .cn-task-more,
 .cn-company-accent-value {
     padding: 4px 9px;
     border: 1px solid var(--cn-stroke-soft);
-    border-radius: 6px;
+    border-radius: var(--cn-corner-s, 6px);
     color: var(--cn-text-2);
-    font-size: 12px;
+    font-size: var(--cn-size-s, 12px);
 }
 
 /* The company badge. Takes its colour from a custom property the host sets
@@ -5194,10 +3885,10 @@ tr:hover .cn-task-more,
     align-items: center;
     gap: 6px;
     padding: 2px 9px 2px 7px;
-    border-radius: 999px;
+    border-radius: var(--cn-corner-round, 999px);
     background: color-mix(in srgb, var(--company-accent) 11%, transparent);
     color: var(--company-accent);
-    font: 600 11px/1.6 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 11px)/1.6 var(--cn-font);
     white-space: nowrap;
 }
 
@@ -5209,7 +3900,7 @@ tr:hover .cn-task-more,
     background: currentColor;
 }
 
-/* ---------- Company switcher (M-018) ----------
+/* ---------- Company switcher ----------
    Sits in the sidebar under the brand. The identity block above it carries
    the accent; this is the control that changes it. */
 
@@ -5224,10 +3915,10 @@ tr:hover .cn-task-more,
     min-height: 42px;
     padding: 6px 8px 7px 10px;
     border: 1px solid color-mix(in srgb, var(--company-accent, var(--cn-text-2)) 30%, var(--cn-stroke));
-    border-radius: 7px;
+    border-radius: var(--cn-corner-s, 7px);
     background: var(--cn-card);
     color: var(--company-accent, var(--cn-text));
-    font: 600 12.5px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size-s, 12.5px)/1 var(--cn-font);
     text-align: left;
     cursor: pointer;
 }
@@ -5239,9 +3930,9 @@ tr:hover .cn-task-more,
     display: block;
     margin-bottom: 3px;
     color: var(--cn-text-3);
-    font: 500 9.5px/1 var(--cn-font);
-    letter-spacing: .1em;
-    text-transform: uppercase;
+    font: var(--cn-weight-head, 500) var(--cn-size-xs, 9.5px)/1 var(--cn-font);
+    letter-spacing: var(--cn-caps-gap, .1em);
+    text-transform: var(--cn-caps, uppercase);
 }
 
 .cn-company-switch-chevron {
@@ -5277,29 +3968,29 @@ tr:hover .cn-task-more,
     gap: 1px;
     padding: 6px;
     border: 1px solid var(--cn-stroke-soft);
-    border-radius: 10px;
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow), 0 16px 38px rgb(0 0 0 / 16%);
+    border-radius: var(--cn-corner, 10px);
+    background: var(--cn-float, var(--cn-card));
+    box-shadow: var(--cn-lift, var(--cn-shadow), 0 16px 38px rgb(0 0 0 / 16%));
 }
 
 .cn-company-switch-option {
     display: flex;
     align-items: center;
     gap: 9px;
-    min-height: 34px;
+    min-height: var(--cn-h-row, 34px);
     padding: 6px 9px;
     border: 0;
-    border-radius: 7px;
+    border-radius: var(--cn-corner-s, 7px);
     background: transparent;
     color: var(--cn-text);
-    font: 500 12.5px/1.3 var(--cn-font);
+    font: var(--cn-weight-strong, 500) var(--cn-size-s, 12.5px)/1.3 var(--cn-font);
     text-align: left;
     cursor: pointer;
 }
 
 .cn-company-switch-option:hover,
 .cn-company-switch-option:focus-visible { background: var(--cn-ground); outline: none; }
-.cn-company-switch-option.is-on { background: var(--cn-accent-tint); font-weight: 600; }
+.cn-company-switch-option.is-on { background: var(--cn-accent-tint); font-weight: var(--cn-weight-strong, 600); }
 .cn-company-switch-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cn-company-switch-check { width: 13px; height: 13px; flex: none; color: var(--cn-accent); }
 .cn-company-switch-sep { height: 1px; margin: 4px 2px; background: var(--cn-stroke-soft); }
@@ -5344,14 +4035,14 @@ tr:hover .cn-task-more,
     height: 3px;
     margin: 4px 0;
     overflow: hidden;
-    border-radius: 2px;
+    border-radius: var(--cn-corner-xs, 2px);
     background: var(--cn-accent-tint);
 }
 .cn-loading-bar {
     position: absolute;
     top: 0; bottom: 0; left: 0;
     width: 36%;
-    border-radius: 2px;
+    border-radius: var(--cn-corner-xs, 2px);
     background: var(--cn-accent);
     animation: cn-loading-slide 1.2s ease-in-out infinite;
 }
@@ -5375,29 +4066,29 @@ tr:hover .cn-task-more,
 .cn-icon--flat .cn-icon-tone-hi,
 .cn-icon--flat .cn-icon-tone-lo { stop-color: var(--cn-icon-mid); }
 .cn-icon-settings { display: grid; gap: 8px; min-width: 0; }
-.cn-icon-settings-label { font: 600 11px/1.3 var(--cn-font); color: var(--cn-text-2); margin-top: 4px; }
+.cn-icon-settings-label { font: var(--cn-weight-head, 600) var(--cn-size-s, 11px)/1.3 var(--cn-font); color: var(--cn-text-2); margin-top: 4px; }
 .cn-icon-choices { display: flex; gap: 4px; }
-.cn-icon-choices button { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--cn-stroke-soft); border-radius: 7px; padding: 8px 5px; background: var(--cn-card); color: var(--cn-text-2); font: 600 11px/1.3 var(--cn-font); cursor: pointer; }
+.cn-icon-choices button { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; border: 1px solid var(--cn-stroke-soft); border-radius: var(--cn-corner-s, 7px); padding: 8px 5px; background: var(--cn-card); color: var(--cn-text-2); font: var(--cn-weight-strong, 600) var(--cn-size-s, 11px)/1.3 var(--cn-font); cursor: pointer; }
 .cn-icon-choices button:hover { background: var(--cn-row-hover); }
-.cn-icon-choices button[aria-pressed=true] { color: var(--cn-text); border-color: var(--cn-accent); background: var(--cn-accent-tint); }
+.cn-icon-choices button[aria-pressed=true] { color: var(--cn-chosen-ink, var(--cn-text)); border-color: var(--cn-chosen-edge, var(--cn-accent)); background: var(--cn-chosen, var(--cn-accent-tint)); }
 .cn-icon-choices button:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: 2px; }
 /* Style and colour axes: one compact segmented row each, icon beside its label. */
 .cn-icon-choices--compact button { flex-wrap: nowrap; gap: 5px; padding: 5px 4px; }
-.cn-icon-settings .cn-check-wrap { margin-top: 4px; font-size: 12px; }
+.cn-icon-settings .cn-check-wrap { margin-top: 4px; font-size: var(--cn-size-s, 12px); }
 
 /* The role chooses the visual vocabulary; host applications own entity mappings. */
 .cn-icon--danger { color: var(--cn-danger); }
 .cn-icon--warning { color: var(--cn-warn); }
 .cn-icon--success { color: var(--cn-lane-phys); }
 .cn-icon--info { color: var(--cn-lane-fin); }
-.cn-icon-settings-heading { margin: 0; font: 600 12px/1.4 var(--cn-font); color: var(--cn-text); }
+.cn-icon-settings-heading { margin: 0; font: var(--cn-weight-strong, 600) var(--cn-size-s, 12px)/1.4 var(--cn-font); color: var(--cn-text); }
 .cn-icon-settings-heading--actions { border-top: 1px solid var(--cn-stroke-soft); padding-top: 13px; margin-top: 6px; }
 .cn-icon-action-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cn-icon-action-choices button { flex-direction: column; }
 .cn-icon-action-sample { display: flex; align-items: center; gap: 10px; height: 24px; }
 .cn-icon-action-sample .cn-icon { width: 18px; height: 18px; }
 
-/* ---------- CnMarkdownEditor (S-349, mock "Markdown-editor v1") ----------
+/* ---------- CnMarkdownEditor ----------
    One field frame around toolbar, textarea/preview and footer, with the
    focus and invalid treatment of .cn-input. Modes live on data-mode; side by
    side stacks below tablet width. */
@@ -5407,22 +4098,22 @@ tr:hover .cn-task-more,
     min-width: 0;
     border: 1px solid var(--cn-stroke);
     border-radius: var(--cn-radius-s);
-    background: var(--cn-card);
+    background: var(--cn-field-ground, var(--cn-card));
     font-family: var(--cn-font);
 }
 
 .cn-md:focus-within {
     border-color: var(--cn-accent);
-    box-shadow: 0 0 0 1px var(--cn-accent) inset;
+    box-shadow: var(--cn-ring, 0 0 0 1px var(--cn-accent) inset);
 }
 
 .cn-md--invalid,
 .cn-md--invalid:focus-within {
     border-color: var(--cn-danger);
-    box-shadow: 0 0 0 1px var(--cn-danger) inset;
+    box-shadow: var(--cn-ring-danger, 0 0 0 1px var(--cn-danger) inset);
 }
 
-.cn-md--disabled { background: var(--cn-ground); }
+.cn-md--disabled { background: var(--cn-field-locked, var(--cn-ground)); }
 
 .cn-md-bar {
     display: flex;
@@ -5435,14 +4126,14 @@ tr:hover .cn-task-more,
 
 .cn-md-btn {
     position: relative;
-    height: 28px;
+    height: var(--cn-h-s, 28px);
     min-width: 28px;
     padding: 0 6px;
     border: 0;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 13px/1 var(--cn-font);
+    font: var(--cn-weight-strong, 600) var(--cn-size, 13px)/1 var(--cn-font);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -5478,26 +4169,26 @@ tr:hover .cn-task-more,
     display: inline-flex;
     gap: 2px;
     padding: 2px;
-    border-radius: 7px;
+    border-radius: var(--cn-corner-s, 7px);
     background: var(--cn-ground);
 }
 
 .cn-md-mode {
-    height: 24px;
+    height: var(--cn-h-s, 24px);
     padding: 0 9px;
     border: 0;
-    border-radius: 5px;
+    border-radius: var(--cn-corner-s, 5px);
     background: transparent;
     color: var(--cn-text-2);
-    font: 600 12px/1 var(--cn-font);
+    font: var(--cn-weight-head, 600) var(--cn-size-s, 12px)/1 var(--cn-font);
     white-space: nowrap;
     cursor: pointer;
 }
 
 .cn-md-mode[aria-pressed="true"] {
-    background: var(--cn-card);
-    color: var(--cn-text);
-    box-shadow: 0 0 0 1px var(--cn-stroke-soft);
+    background: var(--cn-chosen, var(--cn-card));
+    color: var(--cn-chosen-ink, var(--cn-text));
+    box-shadow: var(--cn-line, 0 0 0 1px var(--cn-stroke-soft));
 }
 
 .cn-md-mode:focus-visible { outline: 2px solid var(--cn-accent); outline-offset: -2px; }
@@ -5521,7 +4212,7 @@ tr:hover .cn-task-more,
     padding: 10px 12px;
     background: transparent;
     color: var(--cn-text);
-    font: 13px/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font: var(--cn-size, 13px)/1.6 ui-monospace, "Cascadia Mono", Consolas, monospace;
     tab-size: 2;
     overflow: hidden;
 }
@@ -5546,16 +4237,16 @@ tr:hover .cn-task-more,
     padding: 5px 10px;
     border-top: 1px solid var(--cn-stroke-soft);
     color: var(--cn-text-3);
-    font-size: 11.5px;
+    font-size: var(--cn-size-s, 11.5px);
 }
 
 .cn-md-spacer { flex: 1; }
 .cn-md-count { font-variant-numeric: tabular-nums; }
-.cn-md-count--over { color: var(--cn-danger); font-weight: 600; }
+.cn-md-count--over { color: var(--cn-danger); font-weight: var(--cn-weight-strong, 600); }
 
 /* Compact: comments and short notes, write/preview only. */
 .cn-md--compact .cn-md-body { min-height: 0; }
-.cn-md--compact .cn-md-input { min-height: 70px; font-size: 12.5px; }
+.cn-md--compact .cn-md-input { min-height: 70px; font-size: var(--cn-size-s, 12.5px); }
 .cn-md--compact .cn-md-preview { padding: 10px 12px; background: var(--cn-card); }
 
 @media (max-width: 760px) {
@@ -5571,7 +4262,7 @@ tr:hover .cn-task-more,
     width: 12px;
     height: 12px;
     flex: none;
-    border-radius: 3px;
+    border-radius: var(--cn-corner-xs, 3px);
     background: var(--cn-swatch);
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
 }
@@ -5601,29 +4292,29 @@ tr:hover .cn-task-more,
     min-width: 170px;
     padding: 5px;
     border: 1px solid var(--cn-stroke-soft);
-    border-radius: 9px;
-    background: var(--cn-card);
-    box-shadow: var(--cn-shadow), 0 10px 26px rgb(0 0 0 / 14%);
+    border-radius: var(--cn-corner, 9px);
+    background: var(--cn-float, var(--cn-card));
+    box-shadow: var(--cn-lift, var(--cn-shadow), 0 10px 26px rgb(0 0 0 / 14%));
 }
 
 .cn-palette__item {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 30px;
+    height: var(--cn-h-row, 30px);
     padding: 0 8px;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--cn-corner-s, 6px);
     background: transparent;
     color: var(--cn-text);
-    font: 500 12.5px var(--cn-font);
+    font: var(--cn-weight-strong, 500) var(--cn-size-s, 12.5px) var(--cn-font);
     text-align: left;
     cursor: pointer;
 }
 
 .cn-palette__item:hover,
 .cn-palette__item:focus-visible { background: var(--cn-ground); outline: none; }
-.cn-palette__item code { margin-left: auto; color: var(--cn-text-3); font: 11px ui-monospace, Consolas, monospace; }
+.cn-palette__item code { margin-left: auto; color: var(--cn-text-3); font: var(--cn-size-s, 11px) ui-monospace, Consolas, monospace; }
 
 /* ---------- Rendered Markdown (CnMarkdownView) ----------
    Palette classes resolve to the theme's screen colours; a paper sheet

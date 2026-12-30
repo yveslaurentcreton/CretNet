@@ -16,7 +16,14 @@
                 aria-controls="@_menuId"
                 disabled="@Loading"
                 @onclick="ToggleAsync">
-            <span class="cn-status-picker__dot" aria-hidden="true"></span>
+            @if (CurrentOption?.Done is { } done)
+            {
+                <CnMark Done="done" />
+            }
+            else
+            {
+                <span class="cn-status-picker__dot" aria-hidden="true"></span>
+            }
             @if (!string.IsNullOrWhiteSpace(Prefix))
             {
                 <span class="cn-status-picker__prefix">@Prefix</span>
@@ -47,7 +54,14 @@
                             disabled="@item.Option.Disabled"
                             @onkeydown="args => HandleOptionKeyDownAsync(args, currentIndex)"
                             @onclick="() => SelectAsync(item.Option)">
-                        <span class="cn-status-picker__option-mark @ToneClass(item.Option.Tone)" aria-hidden="true"></span>
+                        @if (item.Option.Done is { } optionDone)
+                        {
+                            <CnMark Done="optionDone" />
+                        }
+                        else
+                        {
+                            <span class="cn-status-picker__option-mark @ToneClass(item.Option.Tone)" aria-hidden="true"></span>
+                        }
                         <span class="cn-status-picker__option-text">
                             <strong>@item.Option.Label</strong>
                             @if (!string.IsNullOrWhiteSpace(item.Option.Description))
@@ -67,7 +81,14 @@
     else
     {
         <span class="cn-status-picker__readonly @ToneClass(CurrentOption?.Tone)" aria-label="@AriaLabel">
-            <span class="cn-status-picker__dot" aria-hidden="true"></span>
+            @if (CurrentOption?.Done is { } done)
+            {
+                <CnMark Done="done" />
+            }
+            else
+            {
+                <span class="cn-status-picker__dot" aria-hidden="true"></span>
+            }
             @if (!string.IsNullOrWhiteSpace(Prefix))
             {
                 <span class="cn-status-picker__prefix">@Prefix</span>

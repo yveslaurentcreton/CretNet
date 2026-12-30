@@ -47,6 +47,10 @@ public partial class StatusPickerExample
                 "De app geeft elke status een kleur: grijs, de accentkleur, oker of rood. Het bolletje, de rand, de achtergrond en de tekst kleuren samen.",
                 "The application gives every status a colour: grey, the accent colour, ochre or red. The dot, the border, the background and the text take it together."))
             { PointsAt = ".cn-status-picker:has(.cn-status-picker__readonly)" },
+            new("marks", new("Hoe ver het is", "How far it is"), new(
+                "In plaats van een bolletje kan een status een teken tonen dat zich vult, ook in het menu.",
+                "Instead of a dot, a status can show a mark that fills up, in the menu as well."))
+            { Variant = "marks", Steps = [GalleryStep.Click(Trigger)], PointsAt = ".cn-mark", Height = 290 },
             new("prefix", new("Woord ervoor", "Word before it"), new(
                 "Een woord vóór de status zegt waarover het gaat.",
                 "A word before the status says what it is about."))
@@ -63,6 +67,10 @@ public partial class StatusPickerExample
     };
 
     private static readonly IReadOnlyList<CnStatusOption<SampleStatus>> Overdue = [new(SampleStatus.Sent, "Te laat", CnStatusTone.Warning)];
+
+    // How far an invoice with this status is on its way to paid.
+    private static readonly IReadOnlyList<CnStatusOption<SampleStatus>> Marked =
+        [.. SampleInvoices.Statuses.Select(status => status with { Done = status.Value switch { SampleStatus.Paid => 1, SampleStatus.Sent => .5, _ => 0 } })];
 
     private SampleStatus _status = SampleStatus.Sent;
 

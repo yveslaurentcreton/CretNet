@@ -19,6 +19,7 @@
     <None Include="../CretNet.Platform.Blazor.Ui/wwwroot/cn-shell.css" Link="cn-shell.css" CopyToOutputDirectory="PreserveNewest" />
     <!-- The scoped styles, as the build of the library bundles them. -->
     <None Include="../CretNet.Platform.Blazor.Ui/obj/$(Configuration)/$(TargetFramework)/scopedcss/projectbundle/CretNet.Platform.Blazor.Ui.bundle.scp.css" Link="cn-ui.scoped.css" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../CretNet.Platform.Blazor.Ui.Sample/wwwroot/look-bakery.css" Link="look-bakery.css" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../CretNet.Platform.Blazor.Ui.Sample/wwwroot/gallery.css" Link="gallery.css" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../CretNet.Platform.Blazor.Ui.Sample/wwwroot/gallery.js" Link="gallery.js" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../CretNet.Platform.Blazor.Ui.Sample/wwwroot/static-clock.js" Link="static-clock.js" CopyToOutputDirectory="PreserveNewest" />

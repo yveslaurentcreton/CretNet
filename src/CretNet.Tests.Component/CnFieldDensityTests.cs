@@ -122,9 +122,9 @@ public sealed class CnFieldDensityTests : CnTestContext
 
         css.ShouldContain(".cn-money-input--unit { padding-right: max(30px, calc(var(--cn-unit-chars, 2) * .5em + 18px)); }");
         css.ShouldNotContain(".cn-money-input--unit { padding-right: 30px; }");
-        css.ShouldContain(".cn-date-input--fill { flex: 1 1 74px; min-width: 74px; }");
+        css.ShouldContain(".cn-date-input--fill { flex: 1 1 max(5.6924em, 10.3ch); min-width: max(5.6924em, 10.3ch); }");
         css.ShouldContain(".cn-field--compact {");
-        css.ShouldContain(".cn-field--compact .cn-input { height: 26px; font-size: 13px; }");
+        css.ShouldContain(".cn-field--compact .cn-input { height: var(--cn-h-s, 26px); font-size: var(--cn-size-field, 13px); }");
     }
 
     private static AngleSharp.Dom.IElement Wrapper<TComponent>(IRenderedComponent<TComponent> cut)

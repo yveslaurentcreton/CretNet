@@ -1,3 +1,10 @@
+# [0.19.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.18.1...v0.19.0) (2026-12-30)
+
+
+### Features
+
+* **ui:** let a host choose the whole look of the controls ([#28](https://github.com/yveslaurentcreton/CretNet/issues/28)) ([0657b8e](https://github.com/yveslaurentcreton/CretNet/commit/0657b8e85f48597c9fbe5ce2023ad25123868961))
+
 ## [0.18.1](https://github.com/yveslaurentcreton/CretNet/compare/v0.18.0...v0.18.1) (2026-12-27)
 
 

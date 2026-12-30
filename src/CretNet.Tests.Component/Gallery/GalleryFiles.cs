@@ -154,7 +154,7 @@ internal sealed partial class GalleryFiles
               Generated from the running controls; do not edit. Open it in a browser, no server needed.
               Renew this file with: CN_UPDATE_GALLERY=1 dotnet test src/CretNet.Tests.Component
             """,
-            [Asset("gallery.css")],
+            [Asset("look-bakery.css"), Asset("gallery.css")],
             $"<body data-static class=\"cn-body\">\n{document.Body!.InnerHtml}\n<script>\n{Asset("gallery.js")}\n</script>\n{Clock()}\n</body>");
     }
 

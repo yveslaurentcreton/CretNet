@@ -22,4 +22,8 @@ public sealed record CnStatusOption<TStatus>(
     string Label,
     CnStatusTone Tone = CnStatusTone.Neutral,
     bool Disabled = false,
-    string? Description = null);
+    string? Description = null)
+{
+    /// <summary>How far something with this status is, from 0 to 1. A mark that fills up then takes the place of the dot.</summary>
+    public double? Done { get; init; }
+}

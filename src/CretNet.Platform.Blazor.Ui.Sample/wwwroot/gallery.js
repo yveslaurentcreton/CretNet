@@ -1,5 +1,5 @@
 // The gallery's own behaviour, the same in the running gallery and in the static
-// file: turning to the page that the address names, language, theme, search and
+// file: turning to the page that the address names, language, look, theme, search and
 // showing a feature. The static file (data-static on the body) shows stored
 // states of an example; the running gallery does the steps to the real control.
 (() => {
@@ -12,7 +12,7 @@
     const recall = key => { try { return localStorage.getItem(`cn-gallery-${key}`); } catch { return null; } };
     const pause = time => new Promise(done => setTimeout(done, time));
 
-    // ---------- Language and theme ----------
+    // ---------- Language, look and theme ----------
 
     function press(kind, value) {
         for (const button of document.querySelectorAll(`.gallery-head [data-${kind}]`)) {
@@ -27,6 +27,13 @@
         root.lang = language;
         press('language', language);
         nameTab();
+    }
+
+    // CretNet's own look, or that of an invented customer (look-bakery.css).
+    function setLook(look) {
+        if (look === 'own') delete root.dataset.look;
+        else root.dataset.look = look;
+        press('look', look);
     }
 
     function setTheme(theme) {
@@ -218,8 +225,9 @@
 
     document.addEventListener('click', event => {
         const target = event.target;
-        const choice = target.closest('.gallery-head [data-language], .gallery-head [data-theme]');
+        const choice = target.closest('.gallery-head :is([data-language], [data-look], [data-theme])');
         if (choice?.dataset.language) return setLanguage(choice.dataset.language);
+        if (choice?.dataset.look) return setLook(choice.dataset.look);
         if (choice?.dataset.theme) return setTheme(choice.dataset.theme);
 
         const isAnswered = event.defaultPrevented; // by the clock of the static file
@@ -254,6 +262,7 @@
 
     function start() {
         setLanguage(recall('language') ?? (navigator.language?.toLowerCase().startsWith('nl') ? 'nl' : 'en'));
+        setLook(recall('look') ?? 'own');
         setTheme(recall('theme') ?? 'system');
         if (!searchBox()) return; // the running gallery is still loading
         addEventListener('hashchange', turn);

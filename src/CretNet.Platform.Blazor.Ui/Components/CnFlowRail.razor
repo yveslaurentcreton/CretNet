@@ -1,7 +1,6 @@
-@* Document-lifecycle flow rail (S-093/M-018, REQ-004 #7): order/quote status plus the
-   delivery/billing chain as a row of clickable steps. Mirrors the approved docflow mockup's
-   .flow-rail / .flow-step markup — dot shows a checkmark once done, otherwise the 1-based
-   step index; the current step is accent-highlighted and never clickable. *@
+@* The way of a document, as a row of steps that can be clicked. A step shows its number, or a
+   checkmark once it is done; with Marks it shows how far it is instead. The current step stands
+   out and is never clickable. *@
 
 <div class="cn-flowrail @Class">
     @for (var i = 0; i < Steps.Count; i++)
@@ -16,16 +15,23 @@
                 class="cn-flowrail-step @StateClass(step.State)"
                 disabled="@(step.OnClick is null)"
                 @onclick="() => step.OnClick?.Invoke()">
-            <span class="cn-flowrail-dot">
-                @if (step.State == CnFlowState.Done)
-                {
-                    <CnIcon Kind="CnIconKind.Checkmark" />
-                }
-                else
-                {
-                    @(index + 1)
-                }
-            </span>
+            @if (Marks)
+            {
+                <CnMark Done="@(step.Done ?? (step.State == CnFlowState.Done ? 1 : 0))" />
+            }
+            else
+            {
+                <span class="cn-flowrail-dot">
+                    @if (step.State == CnFlowState.Done)
+                    {
+                        <CnIcon Kind="CnIconKind.Checkmark" />
+                    }
+                    else
+                    {
+                        @(index + 1)
+                    }
+                </span>
+            }
             <span class="cn-flowrail-text">
                 <b>@step.Label</b>
                 @if (!string.IsNullOrEmpty(step.Detail))
@@ -41,6 +47,8 @@
     /// <summary>The steps from first to last, each with a name, an optional detail, a state and what
     /// a click does. A step without a click action does not respond.</summary>
     [Parameter, EditorRequired] public List<CnFlowStep> Steps { get; set; } = [];
+    /// <summary>Shows for every step how far it is, with the mark of the look, instead of its number.</summary>
+    [Parameter] public bool Marks { get; set; }
     /// <summary>Extra CSS classes on the row of steps. <c>cn-flowrail--lg</c> makes the steps larger.</summary>
     [Parameter] public string? Class { get; set; }
 

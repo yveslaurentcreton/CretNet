@@ -64,8 +64,11 @@ public sealed class CnTimeFieldTests : CnTestContext
 
         ClickInto(cut, ".cn-date-input");
 
-        cut.FindAll(".cn-cal").Count.ShouldBe(1);
-        cut.FindAll(".cn-clock").ShouldBeEmpty();
+        cut.WaitForAssertion(() =>
+        {
+            cut.FindAll(".cn-cal").Count.ShouldBe(1);
+            cut.FindAll(".cn-clock").ShouldBeEmpty();
+        });
     }
 
     [Fact]

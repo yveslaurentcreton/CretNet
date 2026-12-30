@@ -14,7 +14,8 @@ public static class ServiceCollectionExtensions
     /// </remarks>
     /// <param name="accent">
     /// This host's accent, used until the user picks one. Omit it and every
-    /// first visit opens in <see cref="Theme.CnThemeService.DefaultAccent"/>.
+    /// first visit opens in <see cref="Theme.CnThemeService.DefaultAccent"/>. With
+    /// <see cref="Theme.CnThemeService.AccentOfLook"/> the host's look decides it.
     /// </param>
     public static IServiceCollection AddCretNetBlazorUi(this IServiceCollection services, string? accent = null)
     {

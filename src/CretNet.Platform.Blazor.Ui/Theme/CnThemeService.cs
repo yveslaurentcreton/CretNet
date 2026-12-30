@@ -24,6 +24,12 @@ public class CnThemeService
     /// </summary>
     public const string DefaultAccent = "#17af3d";
 
+    /// <summary>
+    /// The accent and its shades come from the host's look, a style sheet with its values,
+    /// and nobody chooses another. Give it as the accent when registering the library.
+    /// </summary>
+    public const string AccentOfLook = "look";
+
     private readonly IJSRuntime _jsRuntime;
     private readonly string _fallbackAccent;
 

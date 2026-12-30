@@ -8,7 +8,11 @@ public enum CnFlowState
     Done,
 }
 
-/// <summary>One step of a <see cref="CnFlowRail"/> — mirrors the approved mockup's
-/// renderFlowRail(steps): a short label, a detail line (amount, progress, count...), a
-/// lifecycle state, and an optional click-through to the connected document/section.</summary>
-public sealed record CnFlowStep(string Label, string? Detail, CnFlowState State, Action? OnClick = null);
+/// <summary>One step of a <see cref="CnFlowRail"/>: a short label, a line below it (an amount, a
+/// count), its state, and what a click opens.</summary>
+public sealed record CnFlowStep(string Label, string? Detail, CnFlowState State, Action? OnClick = null)
+{
+    /// <summary>How far this step is, from 0 to 1, for a row with <see cref="CnFlowRail.Marks"/>.
+    /// Without it a step that is done counts as 1 and every other as 0.</summary>
+    public double? Done { get; init; }
+}

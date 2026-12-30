@@ -1,11 +1,13 @@
 @* Small status pill,
    styled by .cn-badge / .cn-badge--accent in cn-ui.css. *@
 
-<span class="cn-badge @(Accent ? "cn-badge--accent" : null) @Class" style="@Style">@ChildContent</span>
+<span class="cn-badge @(Accent ? "cn-badge--accent" : null) @Class" style="@Style">@if (Done is { } done) {<CnMark Done="done" />}@ChildContent</span>
 
 @code {
     /// <summary>Shows the badge in the accent colour instead of grey.</summary>
     [Parameter] public bool Accent { get; set; }
+    /// <summary>How far it is, from 0 to 1: a mark before the text fills up. The text still says it in words.</summary>
+    [Parameter] public double? Done { get; set; }
     /// <summary>What the badge says: a short text, with or without an icon.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
     /// <summary>Extra CSS classes, for example for a colour of the host's own.</summary>

@@ -14,6 +14,8 @@
       href: query-first-migration.md
 - name: Cn design system
   items:
+    - name: A look of your own
+      href: cn-look.md
     - name: Date fields
       href: cn-date-fields.md
     - name: Picking an entity

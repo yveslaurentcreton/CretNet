@@ -9,6 +9,20 @@ The controls reference neither a host nor FluentUI. Resource-backed defaults
 can be overridden by explicitly supplied host labels. New resource keys need
 both translations and a strongly typed CnLabels accessor.
 
+## Looks
+
+A control owns how it works; a host owns how it looks, with a list of values that every
+control reads. See [A look of your own](cn-look.md). A colour, a letter, a corner or a shadow
+that is written out in the style sheet of a control fails the component tests.
+
+`CnMark` shows how far something is, from 0 to 1, as a mark that fills up. `CnBadge.Done`,
+`CnStatusOption.Done` and `CnFlowStep.Done` (with `CnFlowRail.Marks`) show the same mark. The
+words beside it say it too; without words, give `Label` to a screen reader.
+
+The style sheets hold the styles of the controls and of a few patterns that hosts build
+from them, such as chips, a form grid and an address row. The styles of a single screen
+belong in the host that has the screen.
+
 ## Numeric input
 
 Nullable values distinguish an empty field from zero. Parsing and precision are
@@ -283,8 +297,8 @@ counts the hits; `CnGridPage.Matches(search, texts…)` is a case-insensitive
 contains over any of the texts. Call `ReloadAsync()` after the host's list
 changes.
 
-The catalogue styles of one host (`cn-prod`, `cn-pp`, `cn-onb`, `cn-cmp`, `cn-refresh`)
-moved to that host; the generic `.cn-num` stays here.
+The styles of the screens of one host moved to that host, and those that no screen used any
+more are gone; the generic `.cn-num` stays here.
 
 ### Timeline lanes, segments and groups
 

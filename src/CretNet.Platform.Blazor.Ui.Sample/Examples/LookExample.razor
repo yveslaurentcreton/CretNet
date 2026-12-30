@@ -1,0 +1,50 @@
+@implements IGalleryExample
+
+<div class="demo-stack" style="gap:20px">
+    <div class="demo-cards example-parts" style="grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))">
+        <CnCard Title="Levering 2026-031">
+            <CnTextField Label="Referentie" Value="Bestelling 44" />
+            <CnCheckbox Label="Alles is nageteld" Value="true" />
+            <div class="demo-row">
+                <CnButton Label="Bewaren" Role="CnButtonRole.Accent" />
+                <CnButton Label="Annuleren" />
+            </div>
+        </CnCard>
+        <CnCard Title="Opvolging">
+            <div class="demo-row">
+                <button type="button" class="cn-chip cn-chip--on" aria-pressed="true">Open</button>
+                <button type="button" class="cn-chip" aria-pressed="false">Klaar</button>
+            </div>
+            <div class="demo-row">
+                <CnBadge Done="0">Wacht</CnBadge>
+                <CnBadge Done="0.5">Deels geleverd</CnBadge>
+                <CnBadge Done="1">Betaald</CnBadge>
+            </div>
+            <CnProgressBar Value="24" Maximum="40" Title="24 van 40 uur" />
+        </CnCard>
+    </div>
+    @foreach (var group in LookValues.Groups)
+    {
+        <div class="cn-grid-scroll example-@group.Id">
+            <table class="cn-grid-table">
+                <thead>
+                    <tr>
+                        <th><GalleryWords Text="group.Title" /></th>
+                        <th><GalleryWords Text="@(new("Waarvoor", "What for"))" /></th>
+                        <th><GalleryWords Text="@(new("Zonder stijl", "Without a look"))" /></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var value in group.Values)
+                    {
+                        <tr>
+                            <td style="width:170px"><code>@value.Name</code></td>
+                            <td><GalleryWords Text="value.Use" /></td>
+                            <td class="gallery-type">@value.Default</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

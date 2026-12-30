@@ -1,0 +1,14 @@
+@implements IGalleryExample
+
+<div class="demo-stack" style="gap:16px">
+    <div class="demo-row" style="gap:20px">
+        <span class="demo-row example-waiting"><CnMark Done="0" />Nog te leveren</span>
+        <span class="demo-row example-partly"><CnMark Done="0.4" />2 van 5 geleverd</span>
+        <span class="demo-row example-done"><CnMark Done="1" />Geleverd</span>
+    </div>
+    <div class="demo-row example-moves" style="gap:14px">
+        <CnMark Done="_done / 5.0" Label="@($"{_done} van 5 stappen klaar")" />
+        <span>@_done van 5 stappen</span>
+        <CnButton Label="Volgende stap" OnClick="() => _done = (_done + 1) % 6" Class="example-next" />
+    </div>
+</div>

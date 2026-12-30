@@ -4,7 +4,7 @@
     background: var(--cn-accent-tint);
     color: var(--cn-accent-hover);
     font-family: var(--cn-font);
-    font-weight: 700;
+    font-weight: var(--cn-weight-strong, 700);
     line-height: 1;
 }
 

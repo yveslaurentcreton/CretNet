@@ -28,10 +28,14 @@ public partial class BadgeExample
                 "Er past een korte tekst in, een aantal of een icoon. De tekst blijft altijd op één regel.",
                 "It holds a short text, a number or an icon. The text always stays on one line."))
             { PointsAt = ".cn-badge:nth-child(3), .example-icon" },
+            new("done", new("Hoe ver het is", "How far it is"), new(
+                "Een teken vóór de tekst vult zich: half voor deels, vol voor klaar.",
+                "A mark before the text fills up: half for partly, full for done."))
+            { PointsAt = ".example-done" },
             new("own", new("Eigen kleur", "A colour of its own"), new(
-                "De app kan een andere kleur meegeven, zoals hier rood en oker voor betalingen.",
-                "The application can supply another colour, such as red and ochre for payments here."))
-            { PointsAt = ".pay-state--unpaid, .pay-state--partial" },
+                "De app kan een andere kleur meegeven, zoals hier rood voor wat te laat is.",
+                "The application can supply another colour, such as red here for what is late."))
+            { PointsAt = ".example-own" },
             new("plain", new("Geen knop", "Not a button"), new(
                 "Een label toont alleen iets. Erop klikken doet niets.",
                 "A badge only shows something. Clicking it does nothing."))

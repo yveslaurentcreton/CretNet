@@ -1,3 +1,10 @@
+# [0.21.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.20.0...v0.21.0) (2026-12-31)
+
+
+### Features
+
+* **ui:** keep an error in its place, and make the controls fit one thumb ([#30](https://github.com/yveslaurentcreton/CretNet/issues/30)) ([f3ba39f](https://github.com/yveslaurentcreton/CretNet/commit/f3ba39fdad453c7327eb8510a70e603d44307ea1))
+
 # [0.20.0](https://github.com/yveslaurentcreton/CretNet/compare/v0.19.0...v0.20.0) (2026-12-30)
 
 

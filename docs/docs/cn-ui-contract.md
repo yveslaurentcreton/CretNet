@@ -487,6 +487,56 @@ explanation, and when a page no longer matches the controls, their examples or
 their styles. Use invented names and data, such as Microsoft's fictional
 companies.
 
+## When something goes wrong
+
+An error that nobody expected stops a Blazor application, unless something keeps it to its own place.
+
+- `CnErrorBoundary` goes around a page (`Page`), a panel or a small part of a bar (`Compact`). What was in it makes room
+  for what went wrong and a button that opens it again. Going to another page does that too.
+- `CnDialogHost` does this for every window by itself. The others stay as they are, and the cross still closes it.
+- `CnDataGrid` and `CnPicker` say so when their `Provider` throws. So let it throw: an empty page would say that there is
+  nothing. A slow answer to an earlier search never takes the place of a newer one.
+
+The words are general, in English and Dutch. A host that knows more registers an `ICnErrorHandler`. It hears of every
+error once, so it can log it too, and it can offer something better than trying again:
+
+```csharp
+public sealed class ShopErrors(ILogger<ShopErrors> logger) : ICnErrorHandler
+{
+    public CnErrorWords Handle(Exception exception, string? part)
+    {
+        logger.LogError(exception, "{Part} went wrong", part ?? "A page");
+        return exception is SignedOutException
+            ? new("You are signed out", "Sign in to go on.") { Action = new("Sign in", SignInAsync) }
+            : new("Something went wrong", "The rest of the shop keeps working.");
+    }
+}
+```
+
+```csharp
+builder.Services.AddScoped<ICnErrorHandler, ShopErrors>();
+```
+
+## On a phone
+
+Up to 760 pixels wide, the layout is for one thumb. A host that uses `cn-shell.css` gets most of it by itself.
+
+| What | How |
+|---|---|
+| The places one goes to most | `CnBottomBar` with at most five `CnBottomBarItem`s, at the end of `.cn-shell`. The menu beside the page becomes a drawer, or the host opens it as a window from an item of the bar. |
+| What a page is for | `CnButton.Thumb`: `Corner` for adding something to a list, `Wide` for the next step of one thing. A wide one takes the place of the bar. |
+| A window | Comes from below, stays above the keyboard and closes when it is pulled down by its title. |
+| A shortcut with a finger | `CnSwipe`, around a row or a page. The same must be possible in another way. |
+| Short messages | Stand above the bar and the buttons. |
+| Fields | Have letters of 16 pixels, because an iPhone enlarges the page for smaller ones. |
+
+Two values say what lies at the bottom, for a host that places something there itself: `--cn-below` is how much the bar
+covers, and a host sets `--cn-over-bar` on `:root` when it puts a strip above that bar. For the safe areas of a phone the
+page needs `viewport-fit=cover` in its viewport.
+
+`AddCretNetBlazorUi` registers `CnTouch`, which loads `cn-touch.js` for the first control that needs it. One script listens
+for the whole page, so a list with a thousand rows costs no more than one with three.
+
 ## Feature validation
 
 Temporarily, automatic CI/release runs on main pushes only. Feature commits do

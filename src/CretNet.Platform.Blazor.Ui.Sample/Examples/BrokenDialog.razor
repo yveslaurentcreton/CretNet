@@ -1,0 +1,4 @@
+@* The content of a window that does not get what it needs. *@
+@code {
+    protected override void OnInitialized() => throw new HttpRequestException("Failed to fetch");
+}

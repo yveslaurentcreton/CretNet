@@ -1,5 +1,7 @@
 @typeparam TItem
+@using CretNet.Platform.Blazor.Ui.Errors
 @implements IDisposable
+@inject IServiceProvider Services
 
 @* Own data grid (ADR-011, S-080): a light render layer over a server-side
    provider callback — search (debounced), allow-listed sort, paging. Columns
@@ -25,9 +27,26 @@
         }
     </div>
 
+    @if (_failed is not null)
+    {
+        @* What was there before stays, and it never looks as if there is nothing. *@
+        <div class="cn-grid-failed" role="alert">
+            <CnIcon Kind="CnIconKind.Warning" />
+            <span><b>@_failed.Title.</b> @_failed.Text</span>
+            @if (_failed.Action is { } action)
+            {
+                <CnButton Label="@action.Label" OnClick="action.Run" />
+            }
+            else
+            {
+                <CnButton Label="@CnLabels.TryAgain" Icon="CnIconKind.ArrowSync" OnClick="ReloadAsync" />
+            }
+        </div>
+    }
+
     @if (ItemsTemplate is not null)
     {
-        @if (_items.Count == 0 && !_loading)
+        @if (IsEmpty)
         {
             <div class="cn-grid-empty">@EmptyText</div>
         }
@@ -66,7 +85,7 @@
                 </tr>
             </thead>
             <tbody>
-                @if (_items.Count == 0 && !_loading)
+                @if (IsEmpty)
                 {
                     <tr><td class="cn-grid-empty" colspan="@Math.Max(1, _columns.Count)">@EmptyText</td></tr>
                 }
@@ -131,7 +150,9 @@
     #pragma warning restore BL0007
 
     /// <summary>Delivers a page of rows and the total number for a search text, a sort
-    /// order and a page number. The grid asks again whenever one of them changes.</summary>
+    /// order and a page number. The grid asks again whenever one of them changes. Let it throw
+    /// when it does not get them: the grid says so and offers to try again. An empty page would
+    /// say that there is nothing.</summary>
     [Parameter, EditorRequired] public Func<CnGridRequest, Task<CnGridPage<TItem>>> Provider { get; set; } = default!;
     /// <summary>The columns, each a <c>CnGridColumn</c>.</summary>
     [Parameter] public RenderFragment? ChildContent { get; set; }
@@ -186,8 +207,11 @@
     private int _pageIndex = 1;
     private int _totalCount;
     private bool _loading;
+    private int _asked;
+    private CnErrorWords? _failed;
     private CancellationTokenSource? _searchDebounce;
 
+    private bool IsEmpty => _items.Count == 0 && !_loading && _failed is null;
     private int TotalPages => Math.Max(1, (int)Math.Ceiling(_totalCount / (double)PageSize));
     private string PagingLabel => $"{_pageIndex}/{TotalPages} — {_totalCount}";
 
@@ -271,19 +295,51 @@
 
     private async Task LoadPageAsync(int pageIndex)
     {
+        var asked = ++_asked;
+        var shown = _pageIndex;
         _loading = true;
         _pageIndex = pageIndex;
 
-        var page = await Provider(new CnGridRequest(
-            string.IsNullOrWhiteSpace(_search) ? null : _search,
-            pageIndex,
-            PageSize,
-            _sortField,
-            _sortDescending));
+        CnGridPage<TItem>? page = null;
+        CnErrorWords? failed = null;
+        try
+        {
+            page = await Provider(new CnGridRequest(
+                string.IsNullOrWhiteSpace(_search) ? null : _search,
+                pageIndex,
+                PageSize,
+                _sortField,
+                _sortDescending));
+        }
+        catch (OperationCanceledException)
+        {
+            // The host asked for something newer, or the page is gone.
+        }
+        catch (Exception exception) when (asked == _asked && !_disposed)
+        {
+            failed = CnErrorHandler.Handle(Services, exception);
+        }
+        catch (Exception)
+        {
+            // Nobody waits for this answer any more.
+        }
 
-        _items = page.Items.ToList();
-        _totalCount = page.TotalCount;
+        // A slow answer to an earlier search does not take the place of the newest one.
+        if (asked != _asked)
+            return;
+
         _loading = false;
+        _failed = failed;
+        if (page is null)
+        {
+            _pageIndex = shown;
+        }
+        else
+        {
+            _items = page.Items.ToList();
+            _totalCount = page.TotalCount;
+        }
+
         StateHasChanged();
     }
 

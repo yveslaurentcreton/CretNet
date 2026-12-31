@@ -1,5 +1,7 @@
 @inherits CnInputBase<Guid?>
 @implements IAsyncDisposable
+@inject IServiceProvider Services
+@using CretNet.Platform.Blazor.Ui.Errors
 @using Microsoft.AspNetCore.Components.Web
 @using Microsoft.JSInterop
 
@@ -64,7 +66,11 @@
                  @onclick:stopPropagation
                  @onmousedown:preventDefault>
                 <ul class="cn-picker-list" id="@($"{_inputId}-list")" role="listbox">
-                    @if (!_loading && _results.Count == 0)
+                    @if (_failed is not null)
+                    {
+                        <li class="cn-picker-empty cn-picker-failed" role="alert">@_failed.Title. @_failed.Text</li>
+                    }
+                    else if (!_loading && _results.Count == 0)
                     {
                         <li class="cn-picker-empty">@NothingFoundLabel</li>
                     }
@@ -408,13 +414,31 @@
 
     private bool _grouped;
     private int _firstNonRecentIndex = -1;
+    private int _asked;
+    private CnErrorWords? _failed;
 
     private async Task LoadResultsAsync(string? search)
     {
+        var asked = ++_asked;
         _loading = true;
+        _failed = null;
         StateHasChanged();
 
-        var results = await Provider(search);
+        IReadOnlyList<CnPickerItem> results = [];
+        try
+        {
+            results = await Provider(search);
+        }
+        catch (Exception exception)
+        {
+            if (asked == _asked && exception is not OperationCanceledException)
+                _failed = CnErrorHandler.Handle(Services, exception);
+        }
+
+        // A slow answer to an earlier search does not take the place of the newest one.
+        if (asked != _asked)
+            return;
+
         var page = results.Take(MaxResults).ToList();
 
         // With an empty query the provider may flag derived-recent items;

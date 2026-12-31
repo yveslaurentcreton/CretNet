@@ -62,6 +62,14 @@ public partial class DialogExample
                 "Past niet alles op het scherm, dan schuift alleen het midden. De titel en de knoppen blijven staan.",
                 "When not everything fits on the screen, only the middle scrolls. The title and the buttons stay in place."))
             { Steps = [GalleryStep.Click(NewButton)], PointsAt = ".cn-dialog-body", Height = 300 },
+            new("phone", new("Op een telefoon", "On a phone"), new(
+                "Daar komt het venster van onderen, bij je duim, en het blijft boven het toetsenbord. Trek het aan de titel naar beneden om het te sluiten. Maak dit scherm smal om het te zien.",
+                "There the window comes from below, near your thumb, and it stays above the keyboard. Pull it down by its title to close it. Make this screen narrow to see it."))
+            { Steps = [GalleryStep.Click(NewButton)], PointsAt = ".cn-dialog-header", Height = 300 },
+            new("broken", new("Als er iets misgaat", "When something goes wrong"), new(
+                "Gaat er in een venster iets mis, dan zegt dat venster het. Het kruisje werkt nog, en de pagina erachter merkt er niets van.",
+                "When something goes wrong in a window, that window says so. Its cross still works, and the page behind it notices nothing."))
+            { Steps = [GalleryStep.Click(".example-broken")], PointsAt = ".cn-broke", Height = 360 },
             new("stacked", new("Venster op een venster", "Window on a window"), new(
                 "Een venster kan er nog een openen, zoals een bevestiging. Sluit je dat, dan sta je weer in het eerste.",
                 "A window can open another one, such as a confirmation. Close that and you are back in the first."))

@@ -29,6 +29,8 @@ public static partial class GalleryOptions
         var instance = TryCreate(closed);
         return [.. closed.GetProperties(BindingFlags.Instance | BindingFlags.Public)
             .Where(property => property.IsDefined(typeof(ParameterAttribute)))
+            // What a control has from Blazor itself is explained there.
+            .Where(property => property.DeclaringType!.Assembly == typeof(CnButton).Assembly)
             .Where(property => DefinitionOf(property.DeclaringType!) == typeof(CnInputBase<>) == (declaring == typeof(CnInputBase<>)))
             .OrderByDescending(property => property.IsDefined(typeof(EditorRequiredAttribute)))
             .ThenBy(property => property.MetadataToken)

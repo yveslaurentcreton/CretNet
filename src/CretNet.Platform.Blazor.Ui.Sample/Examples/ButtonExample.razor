@@ -1,13 +1,20 @@
 @implements IGalleryExample
 
-<div class="demo-row">
-    <CnButton Label="Neutraal" />
-    <CnButton Label="Accent" Role="CnButtonRole.Accent" Icon="CnIconKind.Add" />
-    <CnButton Label="Subtiel" Role="CnButtonRole.Subtle" />
-    <CnButton Label="Gevaar" Role="CnButtonRole.Danger" Icon="CnIconKind.Delete" />
-    <CnButton Label="Stippellijn" Dashed Icon="CnIconKind.Add" />
-    <CnButton Icon="CnIconKind.Edit" Title="Bewerken" />
-    <CnButton Label="Verder" IconEnd="CnIconKind.ArrowRight" />
-    <CnButton Label="Niet beschikbaar" Disabled />
-    <CnButton Label="{0:Bezig…|Bewaren}" Role="CnButtonRole.Accent" OnClick="SaveAsync" Class="example-save" />
-</div>
+@if (Variant == "thumb")
+{
+    <CnButton Label="Nieuwe klant" Role="CnButtonRole.Accent" Icon="CnIconKind.Add" Thumb="CnThumb.Corner" />
+}
+else
+{
+    <div class="demo-row">
+        <CnButton Label="Neutraal" />
+        <CnButton Label="Accent" Role="CnButtonRole.Accent" Icon="CnIconKind.Add" />
+        <CnButton Label="Subtiel" Role="CnButtonRole.Subtle" />
+        <CnButton Label="Gevaar" Role="CnButtonRole.Danger" Icon="CnIconKind.Delete" />
+        <CnButton Label="Stippellijn" Dashed Icon="CnIconKind.Add" />
+        <CnButton Icon="CnIconKind.Edit" Title="Bewerken" />
+        <CnButton Label="Verder" IconEnd="CnIconKind.ArrowRight" />
+        <CnButton Label="Niet beschikbaar" Disabled />
+        <CnButton Label="{0:Bezig…|Bewaren}" Role="CnButtonRole.Accent" OnClick="SaveAsync" Class="example-save" />
+    </div>
+}

@@ -144,6 +144,9 @@ html[lang="en"] .gallery span[lang="nl"] { display: none; }
 .demo-caption { margin: 0; color: var(--cn-text-3); font: 12px/1.4 var(--cn-font); }
 .demo-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 10px; }
 .demo-card-item { display: grid; gap: 3px; padding: 12px; border: 1px solid var(--cn-stroke-soft); border-radius: var(--cn-radius-s); background: var(--cn-ground); font: 13px/1.4 var(--cn-font); }
+/* A finger cannot be shown, so two examples stand still halfway. */
+.example-swipe-near > .cn-swipe.is-moving > .cn-swipe-front { transform: translateX(56px); }
+.example-swipe-far > .cn-swipe.is-moving > .cn-swipe-front { transform: translateX(104px); }
 
 @media (max-width: 860px) {
     html { scroll-padding-top: 12px; }

@@ -1,5 +1,6 @@
 using CretNet.Platform.Blazor.Ui.Components;
 using CretNet.Platform.Blazor.Ui.Sample.Gallery;
+using Microsoft.AspNetCore.Components;
 
 namespace CretNet.Platform.Blazor.Ui.Sample.Examples;
 
@@ -32,12 +33,18 @@ public partial class ButtonExample
                 "Zolang de actie loopt, is de knop uit en kan de tekst veranderen. Een tweede klik doet dus niets dubbel.",
                 "While the action runs the button is off and its text can change, so a second click does nothing twice."))
             { Steps = [GalleryStep.Click(".example-save")], PointsAt = ".example-save" },
+            new("thumb", new("Bij je duim", "Near your thumb"), new(
+                "De ene knop waar een scherm voor dient, kan op een telefoon bij je duim liggen: met alleen zijn icoon in de hoek, of breed onderaan. Op een breder scherm staat hij gewoon op zijn plaats. Maak dit scherm smal om het te zien.",
+                "The one button a screen is for can lie near your thumb on a phone: in the corner with only its icon, or wide at the bottom. On a wider screen it simply stands in its place. Make this screen narrow to see it."))
+            { Variant = "thumb", PointsAt = ".cn-btn--thumb" },
             new("disabled", new("Niet beschikbaar", "Not available"), new(
                 "De knop blijft zichtbaar maar reageert niet. Een titel kan zeggen waarom.",
                 "The button stays visible but does not respond. A title can say why."))
             { PointsAt = ".cn-btn[disabled]" },
         ],
     };
+
+    [Parameter] public string? Variant { get; set; }
 
     private static Task SaveAsync() => Task.Delay(1500);
 }

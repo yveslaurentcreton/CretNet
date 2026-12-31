@@ -16,6 +16,12 @@
         </ItemsTemplate>
     </CnDataGrid>
 }
+else if (Variant == "failed")
+{
+    <CnDataGrid TItem="SampleInvoice" Provider="PageLaterAsync" PageSize="6">
+        <InvoiceColumns />
+    </CnDataGrid>
+}
 else
 {
     <CnDataGrid @ref="_grid" TItem="SampleInvoice" Provider="PageAsync" PageSize="6"

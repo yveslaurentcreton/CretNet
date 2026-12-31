@@ -1,0 +1,28 @@
+@implements IGalleryExample
+
+@if (Variant == "compact")
+{
+    <div class="demo-row">
+        <CnErrorBoundary Part="Timer" Compact><FragileOffer Has="_trouble" /></CnErrorBoundary>
+        <span class="demo-caption">De rest van de balk werkt verder.</span>
+    </div>
+}
+else
+{
+    <div class="demo-card-item">
+        <CnErrorBoundary TryAgainLabel="Opnieuw openen"><FragileOffer Has="_trouble" /></CnErrorBoundary>
+    </div>
+}
+
+@code {
+    [Parameter] public string? Variant { get; set; }
+
+    private readonly FragileOffer.Trouble _trouble = new();
+
+    protected override void OnInitialized() => _trouble.Next = Variant switch
+    {
+        "answer" => new HttpRequestException("Failed to fetch"),
+        "compact" or "broken" => new InvalidOperationException("Sequence contains no elements"),
+        _ => null,
+    };
+}

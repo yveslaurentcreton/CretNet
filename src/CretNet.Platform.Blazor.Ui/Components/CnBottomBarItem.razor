@@ -1,0 +1,34 @@
+@* One place in the bar at the bottom: a link, or a button that opens something such as the whole menu. *@
+
+@if (Href is not null)
+{
+    <a class="cn-bottombar-item @(Current ? "active" : null)" href="@Href" aria-current="@(Current ? "page" : null)">@Inside</a>
+}
+else
+{
+    <button type="button" class="cn-bottombar-item @(Current ? "active" : null)" aria-expanded="@(Current ? "true" : "false")" @onclick="OnClick">@Inside</button>
+}
+
+@code {
+    /// <summary>The name below the icon, one short word.</summary>
+    [Parameter, EditorRequired] public string Label { get; set; } = "";
+    /// <summary>The icon of the place, the same one as in the menu.</summary>
+    [Parameter, EditorRequired] public CnIconKind Icon { get; set; }
+    /// <summary>Where it goes. Without an address it is a button; see <see cref="OnClick"/>.</summary>
+    [Parameter] public string? Href { get; set; }
+    /// <summary>Raised when a button is pressed.</summary>
+    [Parameter] public EventCallback OnClick { get; set; }
+    /// <summary>One is there now, or what the button opens is open.</summary>
+    [Parameter] public bool Current { get; set; }
+    /// <summary>How many things wait there. Zero shows nothing.</summary>
+    [Parameter] public int Count { get; set; }
+
+    private RenderFragment Inside => @<text>
+        <CnIcon Kind="Icon" Role="@(Href is null ? CnIconRole.Action : CnIconRole.Entity)" />
+        <span>@Label</span>
+        @if (Count > 0)
+        {
+            <b class="cn-bottombar-count">@(Count > 99 ? "99+" : Count)</b>
+        }
+    </text>;
+}

@@ -9,6 +9,7 @@ internal static class FeedbackGroup
         MessageBarExample.Entry,
         ToastExample.Entry,
         LoadingExample.Entry,
+        ErrorBoundaryExample.Entry,
         NotificationsExample.Entry,
     ]);
 }
